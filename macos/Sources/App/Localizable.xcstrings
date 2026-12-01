@@ -1,6 +1,5331 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Takes effect after restarting GhosttyCN.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重启 GhosttyCN 后生效。"
+          }
+        }
+      }
+    },
+    "If you have already opened the quick terminal, restart GhosttyCN.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端已打开过时，需重启 GhosttyCN。"
+          }
+        }
+      }
+    },
+    "Applies to new windows after saving.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存后对新建窗口生效。"
+          }
+        }
+      }
+    },
+    "Applies to new terminals after saving.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存后对新建终端生效。"
+          }
+        }
+      }
+    },
+    "Restore Configuration from Backup…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从备份恢复配置…"
+          }
+        }
+      }
+    },
+    "Restore Configuration from Backup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从备份恢复配置"
+          }
+        }
+      }
+    },
+    "No configuration backups yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无配置备份。"
+          }
+        }
+      }
+    },
+    "GhosttyCN backs up the current configuration before restoring.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复前会备份当前配置。"
+          }
+        }
+      }
+    },
+    "Original First-Save Backup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次保存的备份"
+          }
+        }
+      }
+    },
+    "Restoring discards your unsaved settings changes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复会丢弃当前未保存的设置修改。"
+          }
+        }
+      }
+    },
+    "Restore and Reload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复并重新加载"
+          }
+        }
+      }
+    },
+    "Could not restore the configuration: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法恢复配置：%@"
+          }
+        }
+      }
+    },
+    "Could not read the configuration backups: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取配置备份：%@"
+          }
+        }
+      }
+    },
+    "The configuration backup is unavailable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选配置备份不可用。"
+          }
+        }
+      }
+    },
+    "Bell Sound File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "响铃音频文件"
+          }
+        }
+      }
+    },
+    "Bell Sound Volume": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "响铃音量"
+          }
+        }
+      }
+    },
+    "Add audio to Bell Feedback to play this sound.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在响铃反馈中加入 audio，即可播放此声音。"
+          }
+        }
+      }
+    },
+    "Choose App Icon": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择应用图标" } }
+      }
+    },
+    "Colorable Icon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可调色图标"
+          }
+        }
+      }
+    },
+    "Dock": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "程序坞"
+          }
+        }
+      }
+    },
+    "Icon Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标样式"
+          }
+        }
+      }
+    },
+    "Icon File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标文件"
+          }
+        }
+      }
+    },
+    "Icon Frame": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "边框"
+          }
+        }
+      }
+    },
+    "Ghost Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幽灵颜色"
+          }
+        }
+      }
+    },
+    "Screen Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕颜色"
+          }
+        }
+      }
+    },
+    "App Icon Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用图标预览"
+          }
+        }
+      }
+    },
+    "Hidden in Dock": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已从程序坞隐藏"
+          }
+        }
+      }
+    },
+    "Automatic follows the terminal background. System follows macOS. Transparent title bars and title-bar tabs follow the terminal theme.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「自动」根据终端背景判断明暗，「系统」使用 macOS 外观。透明标题栏和标题栏内的标签页随终端主题变化。"
+          }
+        }
+      }
+    },
+    "Title Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题栏"
+          }
+        }
+      }
+    },
+    "Transparent title bars and title-bar tabs follow the terminal theme.": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "透明标题栏和标题栏内的标签页随终端主题变化。" } }
+      }
+    },
+    "Background Preview": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "背景预览" } }
+      }
+    },
+    "Theme Preview Appearance": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主题预览外观" } }
+      }
+    },
+    "Cursor Preview": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "光标预览" } }
+      }
+    },
+    "Choose Path": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择路径"
+          }
+        }
+      }
+    },
+    "Choose Preset": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择预设"
+          }
+        }
+      }
+    },
+    "16-bit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 位"
+          }
+        }
+      }
+    },
+    "8-bit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 位"
+          }
+        }
+      }
+    },
+    "Abnormal Exit Time Threshold": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "异常退出时间阈值"
+          }
+        }
+      }
+    },
+    "Add custom entries using Ghostty’s title and action syntax.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Ghostty 的标题与动作语法添加自定义条目。"
+          }
+        }
+      }
+    },
+    "Additional Configuration Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附加配置文件"
+          }
+        }
+      }
+    },
+    "Allow OSC 8 Hyperlinks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 OSC 8 超链接"
+          }
+        }
+      }
+    },
+    "Allow Space for the Notch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为刘海预留空间"
+          }
+        }
+      }
+    },
+    "Allow Terminal Apps to Lock the Keyboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许终端程序锁定键盘"
+          }
+        }
+      }
+    },
+    "Allow Terminal Checksum Reports": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许终端区块校验和报告"
+          }
+        }
+      }
+    },
+    "Allow macOS Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 macOS 快捷指令"
+          }
+        }
+      }
+    },
+    "Alpha Blending": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明度混合"
+          }
+        }
+      }
+    },
+    "Aluminum": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铝质"
+          }
+        }
+      }
+    },
+    "Always Extend Edge Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终延伸边缘颜色"
+          }
+        }
+      }
+    },
+    "Animate Custom Shaders": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放着色器动画"
+          }
+        }
+      }
+    },
+    "App Icon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用图标"
+          }
+        }
+      }
+    },
+    "App Icon Frame": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用图标边框"
+          }
+        }
+      }
+    },
+    "App Icon Ghost Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用图标幽灵颜色"
+          }
+        }
+      }
+    },
+    "App Icon Screen Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用图标屏幕颜色"
+          }
+        }
+      }
+    },
+    "App Notification Events": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用通知事件"
+          }
+        }
+      }
+    },
+    "Automatic Updates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动更新"
+          }
+        }
+      }
+    },
+    "Automation and Custom Shaders": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动化与自定义着色器"
+          }
+        }
+      }
+    },
+    "Background Blur": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景模糊"
+          }
+        }
+      }
+    },
+    "Background Image": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景图片"
+          }
+        }
+      }
+    },
+    "Background Image Fit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景图片缩放方式"
+          }
+        }
+      }
+    },
+    "Background Image Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景图片不透明度"
+          }
+        }
+      }
+    },
+    "Background Image Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景图片位置"
+          }
+        }
+      }
+    },
+    "Background Image and Effects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景图片与效果"
+          }
+        }
+      }
+    },
+    "Beige": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "米色"
+          }
+        }
+      }
+    },
+    "Bell Feedback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "响铃反馈"
+          }
+        }
+      }
+    },
+    "Blueprint": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝图"
+          }
+        }
+      }
+    },
+    "Bold Text Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体文字颜色"
+          }
+        }
+      }
+    },
+    "Both Keys": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两侧"
+          }
+        }
+      }
+    },
+    "Bottom Center": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下方居中"
+          }
+        }
+      }
+    },
+    "Bottom Left": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左下"
+          }
+        }
+      }
+    },
+    "Bottom Right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右下"
+          }
+        }
+      }
+    },
+    "Box Drawing Thickness Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制表线粗细微调"
+          }
+        }
+      }
+    },
+    "Cell Height Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字符单元高度微调"
+          }
+        }
+      }
+    },
+    "Cell Width Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字符单元宽度微调"
+          }
+        }
+      }
+    },
+    "Center Left": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左侧居中"
+          }
+        }
+      }
+    },
+    "Center Right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右侧居中"
+          }
+        }
+      }
+    },
+    "Chalkboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黑板"
+          }
+        }
+      }
+    },
+    "Character Width Calculation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字符宽度计算方式"
+          }
+        }
+      }
+    },
+    "Check Only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅检查"
+          }
+        }
+      }
+    },
+    "Choose a preset or enter a blur radius from 0 to 255. Glass requires macOS 26 or later.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选用预设或输入 0 至 255 的模糊半径。玻璃效果需要 macOS 26 或更新版本。"
+          }
+        }
+      }
+    },
+    "Chrome": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "镀铬"
+          }
+        }
+      }
+    },
+    "Clear Glass": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明玻璃"
+          }
+        }
+      }
+    },
+    "Clipboard Limits and Substitutions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板上限与字符替换"
+          }
+        }
+      }
+    },
+    "Clipboard Write Limit in Bytes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板写入字节上限"
+          }
+        }
+      }
+    },
+    "Command Completion Actions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令完成后的提醒方式"
+          }
+        }
+      }
+    },
+    "Configuration Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置文件"
+          }
+        }
+      }
+    },
+    "Confirm Before Closing a Terminal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭终端前确认"
+          }
+        }
+      }
+    },
+    "Contain Image": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整显示"
+          }
+        }
+      }
+    },
+    "Current Match Background Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前匹配背景颜色"
+          }
+        }
+      }
+    },
+    "Current Match Text Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前匹配文字颜色"
+          }
+        }
+      }
+    },
+    "Cursor Height Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标高度微调"
+          }
+        }
+      }
+    },
+    "Cursor Thickness Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标粗细微调"
+          }
+        }
+      }
+    },
+    "Custom App Icon File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义应用图标文件"
+          }
+        }
+      }
+    },
+    "Custom Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义颜色"
+          }
+        }
+      }
+    },
+    "Custom Command Palette Entries": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义命令面板条目"
+          }
+        }
+      }
+    },
+    "Custom File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义文件"
+          }
+        }
+      }
+    },
+    "Custom Shader Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义着色器文件"
+          }
+        }
+      }
+    },
+    "Development Builds": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发版"
+          }
+        }
+      }
+    },
+    "Double-Click Interval": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双击间隔"
+          }
+        }
+      }
+    },
+    "Download Automatically": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动下载"
+          }
+        }
+      }
+    },
+    "Enter a byte count or unlimited.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入字节数或 unlimited（无限制）。"
+          }
+        }
+      }
+    },
+    "Enter a duration such as 5s or 500ms.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入带单位的时长，例如 5s 或 500ms。"
+          }
+        }
+      }
+    },
+    "Enter a duration such as 5s.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入带单位的时长，例如 5s。"
+          }
+        }
+      }
+    },
+    "Enter a duration such as 750ms.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入带单位的时长，例如 750ms。"
+          }
+        }
+      }
+    },
+    "Enter a signed pixel adjustment or percentage, such as -1 or 10%.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入带正负号的像素调整量或百分比，例如 -1 或 10%。"
+          }
+        }
+      }
+    },
+    "Enter a signed screen coordinate in points.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入以点为单位的带正负号的屏幕坐标。"
+          }
+        }
+      }
+    },
+    "Enter a whole number or unlimited. The first limit reached takes effect.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入整数或 unlimited（无限制）。两个上限中先达到的生效。"
+          }
+        }
+      }
+    },
+    "Extend Edge Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延伸边缘颜色"
+          }
+        }
+      }
+    },
+    "Fill the Window": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "填满窗口"
+          }
+        }
+      }
+    },
+    "First Terminal Command": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首个终端的启动命令"
+          }
+        }
+      }
+    },
+    "Font Baseline Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体基线微调"
+          }
+        }
+      }
+    },
+    "Font Metrics": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体度量"
+          }
+        }
+      }
+    },
+    "Font Shaping Breaks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体塑形断点"
+          }
+        }
+      }
+    },
+    "Font Shaping and Character Mapping": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体塑形与字符映射"
+          }
+        }
+      }
+    },
+    "Fonts for Unicode Ranges": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定 Unicode 范围的字体"
+          }
+        }
+      }
+    },
+    "Full Screen Behavior": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换全屏时的行为"
+          }
+        }
+      }
+    },
+    "Glass": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玻璃"
+          }
+        }
+      }
+    },
+    "Hide from the Dock and App Switcher": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Dock 和应用切换器中隐藏"
+          }
+        }
+      }
+    },
+    "Holographic": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全息"
+          }
+        }
+      }
+    },
+    "Icon Height Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标高度微调"
+          }
+        }
+      }
+    },
+    "In bytes. Use 0 to disable inline images.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以字节为单位，输入 0 可禁用内联图像。"
+          }
+        }
+      }
+    },
+    "In milliseconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以毫秒为单位。"
+          }
+        }
+      }
+    },
+    "In milliseconds. Use 0 for the system interval.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以毫秒为单位，输入 0 使用系统设置。"
+          }
+        }
+      }
+    },
+    "Initial Window X Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口初始横坐标"
+          }
+        }
+      }
+    },
+    "Initial Window Y Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口初始纵坐标"
+          }
+        }
+      }
+    },
+    "Initial Working Directory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初始工作目录"
+          }
+        }
+      }
+    },
+    "Inline Image Storage Limit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端内联图像存储上限"
+          }
+        }
+      }
+    },
+    "Keep Menu Bar Visible": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留菜单栏"
+          }
+        }
+      }
+    },
+    "Left Option": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左侧 Option"
+          }
+        }
+      }
+    },
+    "Legacy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兼容旧版"
+          }
+        }
+      }
+    },
+    "Linear": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "线性"
+          }
+        }
+      }
+    },
+    "Linear with Text Correction": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "线性并校正文本"
+          }
+        }
+      }
+    },
+    "Link Previews": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接预览"
+          }
+        }
+      }
+    },
+    "Links and Updates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接与更新"
+          }
+        }
+      }
+    },
+    "Load Default Configuration Files": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载默认配置文件"
+          }
+        }
+      }
+    },
+    "Microchip": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "芯片"
+          }
+        }
+      }
+    },
+    "Minimum Command Duration": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触发提醒的最短运行时间"
+          }
+        }
+      }
+    },
+    "Modifier Key Remapping": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修饰键重映射"
+          }
+        }
+      }
+    },
+    "Modifier Keys": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修饰键"
+          }
+        }
+      }
+    },
+    "Mouse and Trackpad Scroll Speed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标与触控板滚动速度"
+          }
+        }
+      }
+    },
+    "Move to Current Space": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到当前空间"
+          }
+        }
+      }
+    },
+    "Native Color Space": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统原生色彩空间"
+          }
+        }
+      }
+    },
+    "Native Full Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原生全屏"
+          }
+        }
+      }
+    },
+    "Neither Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "均不转换"
+          }
+        }
+      }
+    },
+    "Non-native Full Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非原生全屏"
+          }
+        }
+      }
+    },
+    "Notifications and Bell": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知与终端响铃"
+          }
+        }
+      }
+    },
+    "OSC 8 Only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅 OSC 8"
+          }
+        }
+      }
+    },
+    "OSC Color Report Format": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OSC 颜色报告格式"
+          }
+        }
+      }
+    },
+    "Official Icon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "官方图标"
+          }
+        }
+      }
+    },
+    "Open New Windows in Full Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新窗口的全屏模式"
+          }
+        }
+      }
+    },
+    "Original Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始尺寸"
+          }
+        }
+      }
+    },
+    "Overline Position Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上划线位置微调"
+          }
+        }
+      }
+    },
+    "Overline Thickness Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上划线粗细微调"
+          }
+        }
+      }
+    },
+    "Padding Color Source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内边距颜色来源"
+          }
+        }
+      }
+    },
+    "Paper": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纸张"
+          }
+        }
+      }
+    },
+    "Plastic": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "塑料"
+          }
+        }
+      }
+    },
+    "Preserve Split Zoom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留分屏放大状态"
+          }
+        }
+      }
+    },
+    "Quick Terminal Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端尺寸"
+          }
+        }
+      }
+    },
+    "Quick Terminal Size and Spaces": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端的尺寸与空间"
+          }
+        }
+      }
+    },
+    "Quick Terminal Space Behavior": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端的空间行为"
+          }
+        }
+      }
+    },
+    "Regular Glass": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常规玻璃"
+          }
+        }
+      }
+    },
+    "Relative to the terminal background opacity. Values above 1 are supported.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相对于终端背景不透明度，可输入大于 1 的数值。"
+          }
+        }
+      }
+    },
+    "Rendering and Split Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渲染与分屏颜色"
+          }
+        }
+      }
+    },
+    "Replace Characters When Copying": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制时替换字符"
+          }
+        }
+      }
+    },
+    "Resize Overlay Duration": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尺寸提示显示时长"
+          }
+        }
+      }
+    },
+    "Resize Overlay Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尺寸提示位置"
+          }
+        }
+      }
+    },
+    "Retro": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复古"
+          }
+        }
+      }
+    },
+    "Right Option": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右侧 Option"
+          }
+        }
+      }
+    },
+    "Scroll to Bottom Automatically": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动滚动到底部"
+          }
+        }
+      }
+    },
+    "Scrollback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动历史"
+          }
+        }
+      }
+    },
+    "Scrollback Limit in Bytes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动历史容量上限"
+          }
+        }
+      }
+    },
+    "Scrollback Limit in Lines": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动历史行数上限"
+          }
+        }
+      }
+    },
+    "Scrolling and Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动与选择"
+          }
+        }
+      }
+    },
+    "Search Highlight Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索高亮颜色"
+          }
+        }
+      }
+    },
+    "Search Match Background Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索匹配背景颜色"
+          }
+        }
+      }
+    },
+    "Search Match Text Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索匹配文字颜色"
+          }
+        }
+      }
+    },
+    "Shell Command": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell 命令"
+          }
+        }
+      }
+    },
+    "Shell Integration Features": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell 集成功能"
+          }
+        }
+      }
+    },
+    "Shell and Terminal Compatibility": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell 与终端兼容性"
+          }
+        }
+      }
+    },
+    "Specify a percentage or pixels, such as 25% or 400px. Use a comma to set both dimensions.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可用百分比或像素，例如 25% 或 400px。用逗号分隔两个方向的尺寸。"
+          }
+        }
+      }
+    },
+    "Split Divider Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分屏分隔线颜色"
+          }
+        }
+      }
+    },
+    "Split Drag Handle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分屏拖动手柄"
+          }
+        }
+      }
+    },
+    "Split and Resize Appearance": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分屏与调整窗口外观"
+          }
+        }
+      }
+    },
+    "Stable Release": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "稳定版"
+          }
+        }
+      }
+    },
+    "Startup Commands": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动命令"
+          }
+        }
+      }
+    },
+    "Startup Input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动时发送的输入"
+          }
+        }
+      }
+    },
+    "Stay in Original Space": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留在原来的空间"
+          }
+        }
+      }
+    },
+    "Stretch Image": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拉伸图片"
+          }
+        }
+      }
+    },
+    "Strikethrough Position Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除线位置微调"
+          }
+        }
+      }
+    },
+    "Strikethrough Thickness Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除线粗细微调"
+          }
+        }
+      }
+    },
+    "Synthetic Font Styles": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合成字体样式"
+          }
+        }
+      }
+    },
+    "TERM Environment Variable": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TERM 环境变量"
+          }
+        }
+      }
+    },
+    "Terminal Checksum Options": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端校验和扩展选项"
+          }
+        }
+      }
+    },
+    "Terminal Enquiry Response": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端询问应答"
+          }
+        }
+      }
+    },
+    "Tile Background Image": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平铺背景图片"
+          }
+        }
+      }
+    },
+    "Top Center": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上方居中"
+          }
+        }
+      }
+    },
+    "Top Left": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左上"
+          }
+        }
+      }
+    },
+    "Top Right": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右上"
+          }
+        }
+      }
+    },
+    "Underline Position Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下划线位置微调"
+          }
+        }
+      }
+    },
+    "Underline Thickness Adjustment": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下划线粗细微调"
+          }
+        }
+      }
+    },
+    "Unfocused Split Tint": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未聚焦分屏的叠加颜色"
+          }
+        }
+      }
+    },
+    "Unicode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unicode"
+          }
+        }
+      }
+    },
+    "Update Channel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新渠道"
+          }
+        }
+      }
+    },
+    "Use Option as Alt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 Option 用作 Alt"
+          }
+        }
+      }
+    },
+    "Use a leading ? for an optional file. Relative paths resolve from the configuration file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在路径前加 ? 可将文件设为可选。相对路径以配置文件所在目录为基准。"
+          }
+        }
+      }
+    },
+    "When Visible": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可见时"
+          }
+        }
+      }
+    },
+    "While Commands Are Running": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令运行时"
+          }
+        }
+      }
+    },
+    "Window Close Undo Timeout": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销关闭窗口的时限"
+          }
+        }
+      }
+    },
+    "Window Placement and Full Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口位置与全屏"
+          }
+        }
+      }
+    },
+    "Word Selection Delimiters": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单词选择分隔字符"
+          }
+        }
+      }
+    },
+    "X-Ray": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X 光"
+          }
+        }
+      }
+    },
+    "Dedicated Copy Key": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "专用复制键" } }
+      }
+    },
+    "Dedicated Paste Key": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "专用粘贴键" } }
+      }
+    },
+    "Left Side": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左侧"
+          }
+        }
+      }
+    },
+    "Right Side": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右侧"
+          }
+        }
+      }
+    },
+    "Previous Page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一页"
+          }
+        }
+      }
+    },
+    "Next Page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一页"
+          }
+        }
+      }
+    },
+    "Beginning of Buffer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓冲区开头"
+          }
+        }
+      }
+    },
+    "End of Buffer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓冲区末尾"
+          }
+        }
+      }
+    },
+    "Send CSI Sequence": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送 CSI 序列"
+          }
+        }
+      }
+    },
+    "Send Escape Sequence": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送转义序列"
+          }
+        }
+      }
+    },
+    "Send Text": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送文本"
+          }
+        }
+      }
+    },
+    "Send Cursor Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送光标键"
+          }
+        }
+      }
+    },
+    "Copy URL": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制网址"
+          }
+        }
+      }
+    },
+    "Copy Terminal Title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制终端标题"
+          }
+        }
+      }
+    },
+    "Increase Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放大字号"
+          }
+        }
+      }
+    },
+    "Decrease Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩小字号"
+          }
+        }
+      }
+    },
+    "Reset Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置字号"
+          }
+        }
+      }
+    },
+    "Set Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置字号"
+          }
+        }
+      }
+    },
+    "Search Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索选区"
+          }
+        }
+      }
+    },
+    "Navigate Search Results": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换搜索结果"
+          }
+        }
+      }
+    },
+    "Find…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找…"
+          }
+        }
+      }
+    },
+    "Close Search": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭搜索"
+          }
+        }
+      }
+    },
+    "Clear Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清屏"
+          }
+        }
+      }
+    },
+    "Select All": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全选"
+          }
+        }
+      }
+    },
+    "Scroll to Top": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动到顶部"
+          }
+        }
+      }
+    },
+    "Scroll to Bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动到底部"
+          }
+        }
+      }
+    },
+    "Scroll to Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动到选区"
+          }
+        }
+      }
+    },
+    "Scroll to Row": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动到指定行"
+          }
+        }
+      }
+    },
+    "Scroll Page Up": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向上滚动一页"
+          }
+        }
+      }
+    },
+    "Scroll Page Down": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下滚动一页"
+          }
+        }
+      }
+    },
+    "Scroll by Fraction of a Page": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按页面比例滚动"
+          }
+        }
+      }
+    },
+    "Scroll by Lines": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按行滚动"
+          }
+        }
+      }
+    },
+    "Adjust Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整选区"
+          }
+        }
+      }
+    },
+    "Jump to Prompt": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳转到命令提示符"
+          }
+        }
+      }
+    },
+    "Export Scrollback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出滚动历史"
+          }
+        }
+      }
+    },
+    "Export Screen Contents": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出屏幕内容"
+          }
+        }
+      }
+    },
+    "Export Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出选区"
+          }
+        }
+      }
+    },
+    "Last Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后一个标签页"
+          }
+        }
+      }
+    },
+    "Go to Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳转到标签页"
+          }
+        }
+      }
+    },
+    "Move Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移动标签页"
+          }
+        }
+      }
+    },
+    "Move Tab to New Window": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将标签页移到新窗口"
+          }
+        }
+      }
+    },
+    "Toggle Tab Overview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换标签页概览"
+          }
+        }
+      }
+    },
+    "Rename Terminal…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名终端…"
+          }
+        }
+      }
+    },
+    "Rename Window…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名窗口…"
+          }
+        }
+      }
+    },
+    "Set Terminal Title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置终端标题"
+          }
+        }
+      }
+    },
+    "Set Tab Title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置标签页标题"
+          }
+        }
+      }
+    },
+    "Set Window Title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置窗口标题"
+          }
+        }
+      }
+    },
+    "Focus Window": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聚焦窗口"
+          }
+        }
+      }
+    },
+    "Toggle Terminal Read-only": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换终端只读"
+          }
+        }
+      }
+    },
+    "Resize Split": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整分屏大小"
+          }
+        }
+      }
+    },
+    "Equalize Splits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "均分分屏"
+          }
+        }
+      }
+    },
+    "Reset Window Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置窗口大小"
+          }
+        }
+      }
+    },
+    "Terminal Inspector": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端检查器"
+          }
+        }
+      }
+    },
+    "Show GTK Inspector": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 GTK 检查器"
+          }
+        }
+      }
+    },
+    "Show On-Screen Keyboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示屏幕键盘"
+          }
+        }
+      }
+    },
+    "Set Window Theme": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置窗口主题"
+          }
+        }
+      }
+    },
+    "Toggle Maximize": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换最大化"
+          }
+        }
+      }
+    },
+    "Toggle Window Decorations": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换窗口装饰"
+          }
+        }
+      }
+    },
+    "Toggle Always on Top": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换窗口置顶"
+          }
+        }
+      }
+    },
+    "Toggle Secure Input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换安全输入"
+          }
+        }
+      }
+    },
+    "Toggle Mouse Reporting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换鼠标事件报告"
+          }
+        }
+      }
+    },
+    "Toggle App Visibility": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示或隐藏应用"
+          }
+        }
+      }
+    },
+    "Toggle Background Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换背景不透明度"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新…"
+          }
+        }
+      }
+    },
+    "End Key Sequence": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束按键序列"
+          }
+        }
+      }
+    },
+    "Activate Key Table": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用键表"
+          }
+        }
+      }
+    },
+    "Activate Key Table Once": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "临时启用键表"
+          }
+        }
+      }
+    },
+    "Deactivate Key Table": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用当前键表"
+          }
+        }
+      }
+    },
+    "Deactivate All Key Tables": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用所有键表"
+          }
+        }
+      }
+    },
+    "Test Crash": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试崩溃"
+          }
+        }
+      }
+    },
+    "Plain Text": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纯文本"
+          }
+        }
+      }
+    },
+    "ANSI Escape Sequences": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ANSI 转义序列"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开"
+          }
+        }
+      }
+    },
+    "Toggle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        }
+      }
+    },
+    "Hide": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏"
+          }
+        }
+      }
+    },
+    "Configuration": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置"
+          }
+        }
+      }
+    },
+    "Main Thread": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主线程"
+          }
+        }
+      }
+    },
+    "I/O Thread": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I/O 线程"
+          }
+        }
+      }
+    },
+    "Render Thread": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渲染线程"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
+          }
+        }
+      }
+    },
+    "Beginning of Line": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行首"
+          }
+        }
+      }
+    },
+    "End of Line": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行尾"
+          }
+        }
+      }
+    },
+    "Any Key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任意键"
+          }
+        }
+      }
+    },
+    "Numpad %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字键盘 %@"
+          }
+        }
+      }
+    },
+    "Revert Unsaved Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销未保存更改"
+          }
+        }
+      }
+    },
+    "Shortcut Disabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停用"
+          }
+        }
+      }
+    },
+    "Enable Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启用快捷键"
+          }
+        }
+      }
+    },
+    "Enable shortcut %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新启用快捷键 %@"
+          }
+        }
+      }
+    },
+    "Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
+        }
+      }
+    },
+    "New Split": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建分屏"
+          }
+        }
+      }
+    },
+    "Focus Split": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聚焦分屏"
+          }
+        }
+      }
+    },
+    "Toggle Split Zoom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换分屏缩放"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "Above": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上方"
+          }
+        }
+      }
+    },
+    "Below": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下方"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个"
+          }
+        }
+      }
+    },
+    "Previous": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一个"
+          }
+        }
+      }
+    },
+    "Select a key combination to edit its binding.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击某个按键组合即可编辑对应的快捷键。"
+          }
+        }
+      }
+    },
+    "Edit Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑快捷键"
+          }
+        }
+      }
+    },
+    "Edit shortcut %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑快捷键 %@"
+          }
+        }
+      }
+    },
+    "Enter a key combination and a Ghostty action.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入按键组合和 Ghostty 动作。"
+          }
+        }
+      }
+    },
+    "These keys conflict with an existing shortcut. Choose another combination or disable that shortcut first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该按键组合与现有快捷键冲突。请选择其他组合，或先停用冲突的快捷键。"
+          }
+        }
+      }
+    },
+    "Shortcuts were saved. The active shortcuts differ because another configuration source takes precedence.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键已保存。另一个配置来源的优先级更高，当前生效的快捷键与编辑结果有差异。"
+          }
+        }
+      }
+    },
+    "Key Combination": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键组合"
+          }
+        }
+      }
+    },
+    "Record Keys": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录制按键"
+          }
+        }
+      }
+    },
+    "Cancel Recording": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消录制"
+          }
+        }
+      }
+    },
+    "Press the keys for this shortcut. Press Escape to cancel recording.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下要使用的组合键。按 Esc 取消录制。"
+          }
+        }
+      }
+    },
+    "Choose Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择动作"
+          }
+        }
+      }
+    },
+    "Ghostty Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghostty 动作"
+          }
+        }
+      }
+    },
+    "Remove Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除动作"
+          }
+        }
+      }
+    },
+    "Add Chained Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加链式动作"
+          }
+        }
+      }
+    },
+    "Disable Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停用快捷键"
+          }
+        }
+      }
+    },
+    "Apply Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用快捷键"
+          }
+        }
+      }
+    },
+    "Previous Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一个标签页"
+          }
+        }
+      }
+    },
+    "Next Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个标签页"
+          }
+        }
+      }
+    },
+    "Toggle Quick Terminal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换快速终端"
+          }
+        }
+      }
+    },
+    "Command Palette": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令面板"
+          }
+        }
+      }
+    },
+    "Configuration Actions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置操作"
+          }
+        }
+      }
+    },
+    "Filter Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筛选快捷键"
+          }
+        }
+      }
+    },
+    "Global Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全局快捷键"
+          }
+        }
+      }
+    },
+    "No matching shortcuts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到匹配的快捷键。"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Other Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他快捷键"
+          }
+        }
+      }
+    },
+    "Tabs and Splits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签页与分屏"
+          }
+        }
+      }
+    },
+    "Toggle Full Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换全屏"
+          }
+        }
+      }
+    },
+    "Unsaved Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改尚未保存"
+          }
+        }
+      }
+    },
+    "Set both the initial width and height to choose a window size in terminal cells.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时设置初始宽度和高度，按终端字符格指定窗口大小。"
+          }
+        }
+      }
+    },
+    "Colors set here override the corresponding colors in the selected theme.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处设置的颜色会覆盖所选主题中的对应颜色。"
+          }
+        }
+      }
+    },
+    "Ghostty includes JetBrains Mono Nerd Font. Additional families are tried in the order shown.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghostty 内置 JetBrains Mono Nerd Font。添加多个字族时，会按列表顺序使用。"
+          }
+        }
+      }
+    },
+    "Enter a style name such as Heavy, or enter false to disable that style.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 Heavy 等字体样式名称，或输入 false 来禁用该样式。"
+          }
+        }
+      }
+    },
+    "Regular Font Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主要字体样式"
+          }
+        }
+      }
+    },
+    "Bold Font Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体样式"
+          }
+        }
+      }
+    },
+    "Italic Font Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体样式"
+          }
+        }
+      }
+    },
+    "Bold Italic Font Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体样式"
+          }
+        }
+      }
+    },
+    "Font Styles": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体样式"
+          }
+        }
+      }
+    },
+    "Font Variations": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体变体"
+          }
+        }
+      }
+    },
+    "Regular Font Variation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主要字体变体"
+          }
+        }
+      }
+    },
+    "Bold Font Variation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体变体"
+          }
+        }
+      }
+    },
+    "Italic Font Variation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体变体"
+          }
+        }
+      }
+    },
+    "Bold Italic Font Variation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体变体"
+          }
+        }
+      }
+    },
+    "After the First Resize": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次调整之后"
+          }
+        }
+      }
+    },
+    "Allow Terminal Apps to Resize the Window": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许终端程序调整窗口大小"
+          }
+        }
+      }
+    },
+    "Allow Terminal Title Queries": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许查询终端标题"
+          }
+        }
+      }
+    },
+    "Automatically Hide the Quick Terminal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端失焦时自动隐藏"
+          }
+        }
+      }
+    },
+    "Balance Window Padding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平衡窗口边距"
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底部"
+          }
+        }
+      }
+    },
+    "Center": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居中"
+          }
+        }
+      }
+    },
+    "Clear Selection When Copying": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制后清除选区"
+          }
+        }
+      }
+    },
+    "Clear Selection When Typing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键入时清除选区"
+          }
+        }
+      }
+    },
+    "Compress Scrollback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "压缩滚动历史"
+          }
+        }
+      }
+    },
+    "Cursor Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标颜色"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        }
+      }
+    },
+    "Desktop Notifications": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "桌面通知"
+          }
+        }
+      }
+    },
+    "Detect URLs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动识别网址"
+          }
+        }
+      }
+    },
+    "Display P3": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display P3"
+          }
+        }
+      }
+    },
+    "Display with Menu Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带菜单栏的显示器"
+          }
+        }
+      }
+    },
+    "Display with Pointer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标所在的显示器"
+          }
+        }
+      }
+    },
+    "Drop on Dock Icon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖放到程序坞图标时"
+          }
+        }
+      }
+    },
+    "Enable AppleScript": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用 AppleScript"
+          }
+        }
+      }
+    },
+    "Equal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等距分配"
+          }
+        }
+      }
+    },
+    "Faint Text Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色文字不透明度"
+          }
+        }
+      }
+    },
+    "Fixed Window Title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定窗口标题"
+          }
+        }
+      }
+    },
+    "Generate Missing Palette Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成缺失的调色板颜色"
+          }
+        }
+      }
+    },
+    "Ghostty Theme": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghostty 主题"
+          }
+        }
+      }
+    },
+    "Harmonious Palette": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "协调调色板"
+          }
+        }
+      }
+    },
+    "Inactive Split Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未聚焦分屏不透明度"
+          }
+        }
+      }
+    },
+    "Initial Height in Rows": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初始高度（行）"
+          }
+        }
+      }
+    },
+    "Initial Width in Columns": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初始宽度（列）"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色"
+          }
+        }
+      }
+    },
+    "Main Display": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主显示器"
+          }
+        }
+      }
+    },
+    "Middle-Click Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标中键操作"
+          }
+        }
+      }
+    },
+    "Minimum Contrast": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最低对比度"
+          }
+        }
+      }
+    },
+    "Notify When Commands Finish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令完成时通知"
+          }
+        }
+      }
+    },
+    "Paste Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴选区"
+          }
+        }
+      }
+    },
+    "Quick Terminal Animation Duration": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端动画时长（秒）"
+          }
+        }
+      }
+    },
+    "Quick Terminal Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端位置"
+          }
+        }
+      }
+    },
+    "Quick Terminal Screen": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端显示器"
+          }
+        }
+      }
+    },
+    "Scroll Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动条"
+          }
+        }
+      }
+    },
+    "Selection Background": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选区背景色"
+          }
+        }
+      }
+    },
+    "Selection Text Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选区文字颜色"
+          }
+        }
+      }
+    },
+    "Shift Key Mouse Capture": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift 键鼠标捕获"
+          }
+        }
+      }
+    },
+    "Show Size While Resizing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整窗口大小时显示尺寸"
+          }
+        }
+      }
+    },
+    "Show Terminal Progress": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示终端进度"
+          }
+        }
+      }
+    },
+    "Splits Inherit Working Directory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分屏继承工作目录"
+          }
+        }
+      }
+    },
+    "Tabs Inherit Working Directory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签页继承工作目录"
+          }
+        }
+      }
+    },
+    "Text Color Under Cursor": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标下方的文字颜色"
+          }
+        }
+      }
+    },
+    "Top": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顶部"
+          }
+        }
+      }
+    },
+    "Trust Bracketed Paste": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信任括号粘贴"
+          }
+        }
+      }
+    },
+    "Vertical Sync": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "垂直同步"
+          }
+        }
+      }
+    },
+    "Wait After the Command Exits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令退出后等待"
+          }
+        }
+      }
+    },
+    "When Unfocused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未聚焦时"
+          }
+        }
+      }
+    },
+    "Window Appearance": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口主题"
+          }
+        }
+      }
+    },
+    "Window Color Space": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口色彩空间"
+          }
+        }
+      }
+    },
+    "Window Decorations": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口装饰"
+          }
+        }
+      }
+    },
+    "Window Title Font": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口标题字体"
+          }
+        }
+      }
+    },
+    "Window Title Proxy Icon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口标题代理图标"
+          }
+        }
+      }
+    },
+    "sRGB": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sRGB"
+          }
+        }
+      }
+    },
+    "Keyboard Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
+        }
+      }
+    },
+    "Next Section": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一个分类"
+          }
+        }
+      }
+    },
+    "Previous Section": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一个分类"
+          }
+        }
+      }
+    },
+    "Remove Entry": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除条目"
+          }
+        }
+      }
+    },
+    "Use Built-in Default": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用内置默认值"
+          }
+        }
+      }
+    },
+    "Add Entry for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加「%@」条目"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观"
+          }
+        }
+      }
+    },
+    "Base Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "基础颜色"
+          }
+        }
+      }
+    },
+    "Bold Font Family": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗体字族"
+          }
+        }
+      }
+    },
+    "Bold Italic Font Family": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粗斜体字族"
+          }
+        }
+      }
+    },
+    "Clipboard Access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板访问"
+          }
+        }
+      }
+    },
+    "Color Palette": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调色板"
+          }
+        }
+      }
+    },
+    "Command Notifications": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "命令通知"
+          }
+        }
+      }
+    },
+    "Copy and Paste": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制与粘贴"
+          }
+        }
+      }
+    },
+    "Cursor": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标"
+          }
+        }
+      }
+    },
+    "Display": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        }
+      }
+    },
+    "Font Families": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字族"
+          }
+        }
+      }
+    },
+    "Font Features": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体特性"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "常规"
+          }
+        }
+      }
+    },
+    "Italic Font Family": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斜体字族"
+          }
+        }
+      }
+    },
+    "Mouse Buttons": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标按键"
+          }
+        }
+      }
+    },
+    "Palette Overrides": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义调色板颜色"
+          }
+        }
+      }
+    },
+    "Pointer and Focus": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指针与焦点"
+          }
+        }
+      }
+    },
+    "Protocol & Compatibility": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "协议与兼容性"
+          }
+        }
+      }
+    },
+    "Quick Terminal": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速终端"
+          }
+        }
+      }
+    },
+    "Regular Font Family": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主要字族"
+          }
+        }
+      }
+    },
+    "Security and Automation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全与自动化"
+          }
+        }
+      }
+    },
+    "Shutdown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "Sizing & Resizing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口大小与调整"
+          }
+        }
+      }
+    },
+    "Startup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动"
+          }
+        }
+      }
+    },
+    "Title Bar and Dock": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题栏与程序坞"
+          }
+        }
+      }
+    },
+    "Font Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体预览"
+          }
+        }
+      }
+    },
+    "Terminal Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端预览"
+          }
+        }
+      }
+    },
+    "Option-Click to Move the Cursor": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 Option 点击以移动光标"
+          }
+        }
+      }
+    },
+    "Shell Integration": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell 集成"
+          }
+        }
+      }
+    },
+    "Trim Trailing Spaces When Copying": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制时去除行尾空格"
+          }
+        }
+      }
+    },
+    "Maximize New Windows": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大化新窗口"
+          }
+        }
+      }
+    },
+    "Resize in Character Cells": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按字符格调整窗口大小"
+          }
+        }
+      }
+    },
+    "Restore Windows at Launch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动时恢复窗口"
+          }
+        }
+      }
+    },
+    "Never": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从不"
+          }
+        }
+      }
+    },
+    "Always": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始终"
+          }
+        }
+      }
+    },
+    "Show Tab Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示标签栏"
+          }
+        }
+      }
+    },
+    "New Tab Position": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新标签页位置"
+          }
+        }
+      }
+    },
+    "After the Current Tab": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前标签页之后"
+          }
+        }
+      }
+    },
+    "At the End": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签栏末尾"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主题"
+          }
+        }
+      }
+    },
+    "Choose a built-in theme or enter a theme name or path.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择内置主题，或输入主题名称或路径。"
+          }
+        }
+      }
+    },
+    "Background Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景颜色"
+          }
+        }
+      }
+    },
+    "Text Color": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字颜色"
+          }
+        }
+      }
+    },
+    "Font Stroke Strength": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体加粗强度"
+          }
+        }
+      }
+    },
+    "Enter a value from 0 to 255.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 0 到 255 之间的值。"
+          }
+        }
+      }
+    },
+    "Allow Mouse Reporting": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许报告鼠标事件"
+          }
+        }
+      }
+    },
+    "Right-Click Action": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标右键操作"
+          }
+        }
+      }
+    },
+    "Show Context Menu": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示右键菜单"
+          }
+        }
+      }
+    },
+    "Copy or Paste": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制或粘贴"
+          }
+        }
+      }
+    },
+    "Window Buttons": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口按钮"
+          }
+        }
+      }
+    },
+    "Visible": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        }
+      }
+    },
+    "Show Secure Input Indicator": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示安全输入指示"
+          }
+        }
+      }
+    },
+    "Add Shortcut": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加快捷键"
+          }
+        }
+      }
+    },
+    "There are no active shortcuts.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前没有生效的快捷键。"
+          }
+        }
+      }
+    },
+    "Built-in Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置配色"
+          }
+        }
+      }
+    },
+    "Browse Themes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览主题"
+          }
+        }
+      }
+    },
+    "Search Themes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索主题"
+          }
+        }
+      }
+    },
+    "No themes found.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到匹配的主题。"
+          }
+        }
+      }
+    },
+    "Application": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用程序"
+          }
+        }
+      }
+    },
+    "Clipboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板"
+          }
+        }
+      }
+    },
+    "Colors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色"
+          }
+        }
+      }
+    },
+    "Fonts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字体"
+          }
+        }
+      }
+    },
+    "Keyboard Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
+        }
+      }
+    },
+    "Mouse": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
+    "Ask": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "询问"
+          }
+        }
+      }
+    },
+    "Open a Window on Launch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动时打开窗口"
+          }
+        }
+      }
+    },
+    "Quit After Closing the Last Window": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭最后一个窗口后退出"
+          }
+        }
+      }
+    },
+    "In Automatic mode, the cursor blinks by default and terminal apps can control it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动模式下，光标默认闪烁，终端程序可控制其闪烁状态。"
+          }
+        }
+      }
+    },
+    "Clipboard Read Access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取剪贴板"
+          }
+        }
+      }
+    },
+    "Clipboard Write Access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入剪贴板"
+          }
+        }
+      }
+    },
+    "Paste Protection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴保护"
+          }
+        }
+      }
+    },
+    "Copy on Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选中文本时自动复制"
+          }
+        }
+      }
+    },
+    "Ghostty Selection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghostty 专用剪贴板"
+          }
+        }
+      }
+    },
+    "System Clipboard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统剪贴板"
+          }
+        }
+      }
+    },
+    "Both": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两者"
+          }
+        }
+      }
+    },
+    "Inherit Working Directory": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沿用当前工作目录"
+          }
+        }
+      }
+    },
+    "Thicken Font Strokes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加粗字体笔画"
+          }
+        }
+      }
+    },
+    "Window Shadow": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口阴影"
+          }
+        }
+      }
+    },
+    "Automatic Secure Input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动启用安全输入"
+          }
+        }
+      }
+    },
+    "The settings editor shows local values and built-in defaults. Included files and launch arguments can override these values.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处显示当前文件的设置和内置默认值。引用的配置文件和启动参数可能覆盖这些值。"
+          }
+        }
+      }
+    },
+    "Restore Default": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认值"
+          }
+        }
+      }
+    },
+    "Restore Default for %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复「%@」的默认值"
+          }
+        }
+      }
+    },
+    "Could not validate the configuration.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法校验配置。"
+          }
+        }
+      }
+    },
+    "The configuration must be a UTF-8 text file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置必须是 UTF-8 文本文件。"
+          }
+        }
+      }
+    },
+    "The configuration changed on disk. Reload it before saving.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置文件已被修改。请从磁盘重新读取后再保存。"
+          }
+        }
+      }
+    },
+    "Enter a valid value for %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请为 %@ 输入有效值。"
+          }
+        }
+      }
+    },
+    "Could not read the configuration: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取配置：%@"
+          }
+        }
+      }
+    },
+    "Search Results": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索结果"
+          }
+        }
+      }
+    },
+    "Discard unsaved settings?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要丢弃尚未保存的设置吗？"
+          }
+        }
+      }
+    },
+    "Discard Changes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "丢弃更改"
+          }
+        }
+      }
+    },
+    "Search Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索设置"
+          }
+        }
+      }
+    },
+    "Clear Search": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜索"
+          }
+        }
+      }
+    },
+    "No settings found.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有找到匹配的设置。"
+          }
+        }
+      }
+    },
+    "Open Configuration File": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开配置文件"
+          }
+        }
+      }
+    },
+    "Reload from Disk": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从磁盘重新读取"
+          }
+        }
+      }
+    },
+    "Save and Reload": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存并重新加载"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字号"
+          }
+        }
+      }
+    },
+    "In points. Decimal values such as 13.5 are supported.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单位为点，支持 13.5 之类的小数。"
+          }
+        }
+      }
+    },
+    "Background Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景不透明度"
+          }
+        }
+      }
+    },
+    "Apply Opacity to Colored Cells": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将不透明度应用于有色背景的字符"
+          }
+        }
+      }
+    },
+    "Cursor Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标样式"
+          }
+        }
+      }
+    },
+    "Block": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实心方块"
+          }
+        }
+      }
+    },
+    "Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "竖线"
+          }
+        }
+      }
+    },
+    "Underline": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下划线"
+          }
+        }
+      }
+    },
+    "Hollow Block": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空心方块"
+          }
+        }
+      }
+    },
+    "Blink Cursor": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标闪烁"
+          }
+        }
+      }
+    },
+    "Cursor Opacity": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光标不透明度"
+          }
+        }
+      }
+    },
+    "Enter a value from 0 to 1.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 0 到 1 之间的值。"
+          }
+        }
+      }
+    },
+    "Title Bar Style": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标题栏样式"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统"
+          }
+        }
+      }
+    },
+    "Transparent": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透明"
+          }
+        }
+      }
+    },
+    "Tabs in Title Bar": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在标题栏显示标签页"
+          }
+        }
+      }
+    },
+    "Hidden": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏"
+          }
+        }
+      }
+    },
+    "Horizontal Padding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水平内边距"
+          }
+        }
+      }
+    },
+    "Vertical Padding": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "垂直内边距"
+          }
+        }
+      }
+    },
+    "Enter one value or two separated by a comma, in points.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入一个值，或用逗号分隔两个值，单位为点。"
+          }
+        }
+      }
+    },
+    "Inherit Font Size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沿用当前字号"
+          }
+        }
+      }
+    },
+    "Hide Pointer While Typing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键入时隐藏鼠标指针"
+          }
+        }
+      }
+    },
+    "Focus Follows Pointer": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "焦点跟随鼠标指针"
+          }
+        }
+      }
+    },
     "The file browser cannot follow this terminal's SSH connection. It will resume when the terminal connection changes.": {
       "comment": "Automatic-only file browser; unsupported SSH must not fall back to local files",
       "localizations": {
@@ -792,56 +6117,6 @@
         }
       }
     },
-    "GhosttyCN will create a backup, preserve comments and unsupported options, and move supported settings into an automatically managed section.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GhosttyCN 将先创建备份，保留注释和不受支持的选项，并把受支持的设置移入自动管理的区域。"
-          }
-        }
-      }
-    },
-    "Let Visual Settings Manage Your Configuration?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要让可视化设置管理配置吗？"
-          }
-        }
-      }
-    },
-    "Reinstall GhosttyCN and try again.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请重新安装 GhosttyCN 后再试。"
-          }
-        }
-      }
-    },
-    "Saving was cancelled.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已取消保存。"
-          }
-        }
-      }
-    },
-    "Settings resources are missing.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置资源缺失。"
-          }
-        }
-      }
-    },
     "The configuration path is unavailable.": {
       "localizations": {
         "zh-Hans": {
@@ -858,36 +6133,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "生成的配置过大。"
-          }
-        }
-      }
-    },
-    "The settings data is invalid.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置数据无效。"
-          }
-        }
-      }
-    },
-    "The settings editor returned an invalid configuration key.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置编辑器返回了无效的配置键。"
-          }
-        }
-      }
-    },
-    "The settings editor returned an invalid line: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置编辑器返回了无效的配置行：%@"
           }
         }
       }

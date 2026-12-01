@@ -1192,6 +1192,10 @@ GHOSTTY_API bool ghostty_config_key_is_binding(ghostty_config_t, ghostty_input_k
 GHOSTTY_API uint32_t ghostty_config_diagnostics_count(ghostty_config_t);
 GHOSTTY_API ghostty_diagnostic_s ghostty_config_get_diagnostic(ghostty_config_t, uint32_t);
 GHOSTTY_API ghostty_string_s ghostty_config_open_path(void);
+// Returns configured keybind entries. Release the result with ghostty_string_free.
+GHOSTTY_API ghostty_string_s ghostty_config_keybinds(ghostty_config_t);
+// Returns serialized config entries. Release the result with ghostty_string_free.
+GHOSTTY_API ghostty_string_s ghostty_config_format(ghostty_config_t);
 
 GHOSTTY_API ghostty_app_t GHOSTTY_NULLABLE ghostty_app_new(const ghostty_runtime_config_s*,
                                              ghostty_config_t);

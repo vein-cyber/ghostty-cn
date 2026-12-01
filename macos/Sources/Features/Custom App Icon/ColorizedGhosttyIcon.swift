@@ -30,7 +30,8 @@ struct ColorizedGhosttyIcon {
         // Apply our color in various ways to our layers.
         // NOTE: These functions are not built-in, they're implemented as an extension
         // to NSImage in NSImage+Extension.swift.
-        guard let screenGradient = screenMask.gradient(colors: screenColors) else { return nil }
+        let colors = screenColors.count == 1 ? screenColors + screenColors : screenColors
+        guard let screenGradient = screenMask.gradient(colors: colors) else { return nil }
         guard let tintedGhost = ghost.tint(color: ghostColor) else { return nil }
 
         // Combine our layers using the proper blending modes

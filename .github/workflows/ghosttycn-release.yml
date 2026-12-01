@@ -38,7 +38,6 @@ jobs:
       SPARKLE_PUBLIC_KEY: LJbK9TVh5MmcbDO0iNT9P6b6dfaka+x5lr0nDCC1OZQ=
       GHOSTTYCN_SPARKLE_PRIVATE_KEY: ${{ secrets.GHOSTTYCN_SPARKLE_PRIVATE_KEY }}
       GHOSTTY_UPSTREAM_COMMIT: d69f9ed83ca7275fa5afbba0fa968d0d9ada9f5a
-      GHOSTTY_CONFIG_COMMIT: c25fe4c627c056fb25f3f33ac638aef621a2a6d7
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout source
@@ -157,7 +156,7 @@ jobs:
             -configuration Debug \
             "SYMROOT=${GITHUB_WORKSPACE}/macos/build" \
             -skip-testing:GhosttyUITests \
-            -only-testing:GhosttyTests/GhosttyConfigWebViewTests \
+            -only-testing:GhosttyTests/NativeSettingsConfigTests \
             -only-testing:GhosttyTests/FileBrowserTests \
             -only-testing:GhosttyTests/FileBrowserLayoutTests \
             -only-testing:GhosttyTests/TerminalSSHTests \

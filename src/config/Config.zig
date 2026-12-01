@@ -7672,7 +7672,7 @@ pub const Keybinds = struct {
 
             var writer: std.Io.Writer = .fixed(&buf);
             writer.print("{f}", .{k}) catch return error.OutOfMemory;
-            try v.formatEntries(&writer, formatter);
+            try v.formatEntries(&writer, formatter, 0);
         }
 
         // Format table bindings
@@ -7688,7 +7688,7 @@ pub const Keybinds = struct {
 
                 var writer: std.Io.Writer = .fixed(&buf);
                 writer.print("{s}/{f}", .{ table_name, k }) catch return error.OutOfMemory;
-                try v.formatEntries(&writer, formatter);
+                try v.formatEntries(&writer, formatter, table_name.len + 1);
             }
         }
     }

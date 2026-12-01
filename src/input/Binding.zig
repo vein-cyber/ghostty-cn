@@ -2212,6 +2212,7 @@ pub const Set = struct {
             self: Value,
             buffer: *std.Io.Writer,
             formatter: EntryFormatter,
+            table_prefix_len: usize,
         ) !void {
             switch (self) {
                 .leader => |set| {
@@ -2227,7 +2228,7 @@ pub const Set = struct {
                         // fixed-size buffer writer this should work just fine.
                         buffer.end = pos;
                         buffer.print(">{f}", .{binding.key_ptr.*}) catch return error.OutOfMemory;
-                        try binding.value_ptr.*.formatEntries(buffer, formatter);
+                        try binding.value_ptr.*.formatEntries(buffer, formatter, table_prefix_len);
                     }
                 },
 
@@ -2235,7 +2236,7 @@ pub const Set = struct {
                     // When we get to the leaf, the buffer_stream contains
                     // the full sequence of keys needed to reach this action.
                     buffer.print("={f}", .{leaf.action}) catch return error.OutOfMemory;
-                    try formatter.formatEntry([]const u8, buffer.buffer[0..buffer.end]);
+                    try formatFlaggedEntry(formatter, buffer.buffer[0..buffer.end], leaf.flags, table_prefix_len);
                 },
 
                 .leaf_chained => |leaf| {
@@ -2243,15 +2244,29 @@ pub const Set = struct {
                     for (leaf.actions.items, 0..) |action, i| {
                         if (i == 0) {
                             buffer.print("={f}", .{action}) catch return error.OutOfMemory;
+                            try formatFlaggedEntry(formatter, buffer.buffer[0..buffer.end], leaf.flags, table_prefix_len);
                         } else {
                             buffer.end = 0;
                             buffer.print("chain={f}", .{action}) catch return error.OutOfMemory;
+                            try formatter.formatEntry([]const u8, buffer.buffer[0..buffer.end]);
                         }
-                        try formatter.formatEntry([]const u8, buffer.buffer[0..buffer.end]);
                         buffer.end = pos;
                     }
                 },
             }
+        }
+
+        fn formatFlaggedEntry(formatter: EntryFormatter, entry: []const u8, flags: Flags, prefix_len: usize) !void {
+            var buf: [1088]u8 = undefined;
+            const formatted = std.fmt.bufPrint(&buf, "{s}{s}{s}{s}{s}{s}", .{
+                entry[0..prefix_len],
+                if (flags.global) "global:" else "",
+                if (flags.all) "all:" else "",
+                if (!flags.consumed) "unconsumed:" else "",
+                if (flags.performable) "performable:" else "",
+                entry[prefix_len..],
+            }) catch return error.OutOfMemory;
+            try formatter.formatEntry([]const u8, formatted);
         }
     };
 

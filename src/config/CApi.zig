@@ -141,6 +141,29 @@ export fn ghostty_config_open_path() String {
     return .fromSlice(path);
 }
 
+/// Serialize the configured bindings as config entries. Free with ghostty_string_free.
+export fn ghostty_config_keybinds(self: *Config) String {
+    const alloc = global.alloc();
+    var buffer: std.Io.Writer.Allocating = .init(alloc);
+    defer buffer.deinit();
+    self.keybind.formatEntry(@import("formatter.zig").entryFormatter("keybind", &buffer.writer)) catch return .empty;
+    const result = buffer.toOwnedSlice() catch return .empty;
+    return .fromSlice(result);
+}
+
+/// Serialize the configuration using the same format as +show-config.
+export fn ghostty_config_format(self: *Config) String {
+    const alloc = global.alloc();
+    var buffer: std.Io.Writer.Allocating = .init(alloc);
+    defer buffer.deinit();
+    const formatter: @import("formatter_file.zig").FileFormatter = .{
+        .alloc = alloc,
+        .config = self,
+    };
+    formatter.format(&buffer.writer) catch return .empty;
+    return .fromSlice(buffer.toOwnedSlice() catch return .empty);
+}
+
 /// Sync with ghostty_diagnostic_s
 const Diagnostic = extern struct {
     message: [*:0]const u8 = "",
