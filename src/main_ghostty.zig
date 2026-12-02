@@ -80,11 +80,11 @@ pub fn main(minimal: std.process.Init.Minimal) !MainReturn {
         try stdout.print(
             \\This is the Ghostty helper CLI that accompanies the graphical Ghostty app.
             \\To launch the terminal directly, please launch the graphical app
-            \\(i.e. GhosttyCN.app on macOS). This CLI can be used to perform various
+            \\(i.e. PaneJet.app on macOS). This CLI can be used to perform various
             \\actions such as inspecting the version, listing fonts, etc.
             \\
-            \\On macOS, the terminal can also be launched using `open -na GhosttyCN.app`,
-            \\or `open -na GhosttyCN.app --args --foo=bar --baz=qux` to pass arguments.
+            \\On macOS, the terminal can also be launched using `open -na PaneJet.app`,
+            \\or `open -na PaneJet.app --args --foo=bar --baz=qux` to pass arguments.
             \\
             \\We don't have proper help output yet, sorry! Please refer to the
             \\source code or Discord community for help for now. We'll fix this in time.

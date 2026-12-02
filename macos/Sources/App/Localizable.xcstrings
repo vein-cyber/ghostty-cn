@@ -1,22 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Takes effect after restarting GhosttyCN.": {
+    "Takes effect after restarting PaneJet.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重启 GhosttyCN 后生效。"
+            "value": "重启 PaneJet 后生效。"
           }
         }
       }
     },
-    "If you have already opened the quick terminal, restart GhosttyCN.": {
+    "If you have already opened the quick terminal, restart PaneJet.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "快速终端已打开过时，需重启 GhosttyCN。"
+            "value": "快速终端已打开过时，需重启 PaneJet。"
           }
         }
       }
@@ -71,7 +71,7 @@
         }
       }
     },
-    "GhosttyCN backs up the current configuration before restoring.": {
+    "PaneJet backs up the current configuration before restoring.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -5380,10 +5380,10 @@
         "zh-Hans": { "stringUnit": { "state": "translated", "value": "目录跟随需要远程 shell 报告当前目录。暂未收到报告时，仍可正常浏览文件和传输。" } }
       }
     },
-    "After updating, open a new GhosttyCN terminal and reconnect with ssh. Automatic setup supports Bash 4+ and Zsh; custom SSH commands, disabled shell integration, other shells and nested connections may need manual browsing.": {
+    "After updating, open a new PaneJet terminal and reconnect with ssh. Automatic setup supports Bash 4+ and Zsh; custom SSH commands, disabled shell integration, other shells and nested connections may need manual browsing.": {
       "comment": "Remote directory troubleshooting: supported shells and reconnect advice",
       "localizations": {
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "更新后，请新建 GhosttyCN 终端并使用 ssh 重新连接。自动集成支持 Bash 4+ 和 Zsh；自定义 SSH 命令、关闭 shell 集成、其他 shell 及嵌套连接可能需要手动浏览目录。" } }
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "更新后，请新建 PaneJet 终端并使用 ssh 重新连接。自动集成支持 Bash 4+ 和 Zsh；自定义 SSH 命令、关闭 shell 集成、其他 shell 及嵌套连接可能需要手动浏览目录。" } }
       }
     },
     "Manual fallback for an existing session": {
@@ -5392,10 +5392,10 @@
         "zh-Hans": { "stringUnit": { "state": "translated", "value": "已有会话的手动回退方式" } }
       }
     },
-    "Only for Bash or Zsh: review and run this command in the intended remote shell. It enables reports for this session without changing startup files. GhosttyCN never types it into an existing session.": {
+    "Only for Bash or Zsh: review and run this command in the intended remote shell. It enables reports for this session without changing startup files. PaneJet never types it into an existing session.": {
       "comment": "Optional manual hook safety instructions inside troubleshooting disclosure",
       "localizations": {
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "仅适用于 Bash 或 Zsh：确认命令内容后，在目标远程 shell 中运行。只为当前会话启用目录报告，不修改启动文件。GhosttyCN 不会向已有会话自动输入这段命令。" } }
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "仅适用于 Bash 或 Zsh：确认命令内容后，在目标远程 shell 中运行。只为当前会话启用目录报告，不修改启动文件。PaneJet 不会向已有会话自动输入这段命令。" } }
       }
     },
     "Remote folder sync help…": {
@@ -5420,13 +5420,13 @@
         }
       }
     },
-    "New interactive SSH sessions started with ssh in GhosttyCN automatically enable directory reports for Bash 4+ and Zsh. Reconnect from a new GhosttyCN terminal after updating. Existing sessions and custom SSH commands can use the manual fallback below.": {
+    "New interactive SSH sessions started with ssh in PaneJet automatically enable directory reports for Bash 4+ and Zsh. Reconnect from a new PaneJet terminal after updating. Existing sessions and custom SSH commands can use the manual fallback below.": {
       "comment": "Automatic SSH directory integration help",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 GhosttyCN 中正常运行 ssh 新建的交互式连接，会为远程 Bash 4+ 和 Zsh 自动启用目录报告。更新后请从新建的 GhosttyCN 终端重新连接。已有会话或自定义 SSH 命令可使用下面的手动回退方式。"
+            "value": "在 PaneJet 中正常运行 ssh 新建的交互式连接，会为远程 Bash 4+ 和 Zsh 自动启用目录报告。更新后请从新建的 PaneJet 终端重新连接。已有会话或自定义 SSH 命令可使用下面的手动回退方式。"
           }
         }
       }
@@ -6057,12 +6057,12 @@
         }
       }
     },
-    "This file's path contains hidden control characters, which could make GhosttyCN run a different command than the one shown.": {
+    "This file's path contains hidden control characters, which could make PaneJet run a different command than the one shown.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此文件的路径包含不可见的控制字符，可能导致 GhosttyCN 执行与所显示内容不同的命令。"
+            "value": "此文件的路径包含不可见的控制字符，可能导致 PaneJet 执行与所显示内容不同的命令。"
           }
         }
       }
@@ -6107,12 +6107,12 @@
         }
       }
     },
-    "GhosttyCN Settings": {
+    "PaneJet Settings": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 设置"
+            "value": "PaneJet 设置"
           }
         }
       }
@@ -6368,22 +6368,22 @@
         }
       }
     },
-    "Allow GhosttyCN to execute \"%@\"?": {
+    "Allow PaneJet to execute \"%@\"?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "允许 GhosttyCN 执行“%@”吗？"
+            "value": "允许 PaneJet 执行“%@”吗？"
           }
         }
       }
     },
-    "Allow Shortcuts to interact with GhosttyCN?": {
+    "Allow Shortcuts to interact with PaneJet?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "允许“快捷指令”与 GhosttyCN 交互吗？"
+            "value": "允许“快捷指令”与 PaneJet 交互吗？"
           }
         }
       }
@@ -7030,22 +7030,22 @@
         }
       }
     },
-    "Debug builds of GhosttyCN are very slow and you may experience\nperformance problems. Debug builds are only recommended during\ndevelopment.": {
+    "Debug builds of PaneJet are very slow and you may experience\nperformance problems. Debug builds are only recommended during\ndevelopment.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 的调试版本运行很慢，可能会出现性能问题。\n调试版本仅建议用于开发。"
+            "value": "PaneJet 的调试版本运行很慢，可能会出现性能问题。\n调试版本仅建议用于开发。"
           }
         }
       }
     },
-    "Debug builds of GhosttyCN are very slow and you may experience performance problems. Debug builds are only recommended during development.": {
+    "Debug builds of PaneJet are very slow and you may experience performance problems. Debug builds are only recommended during development.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 的调试版本运行很慢，可能会出现性能问题。调试版本仅建议用于开发。"
+            "value": "PaneJet 的调试版本运行很慢，可能会出现性能问题。调试版本仅建议用于开发。"
           }
         }
       }
@@ -7653,62 +7653,62 @@
         }
       }
     },
-    "GhosttyCN": {
+    "PaneJet": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN"
+            "value": "PaneJet"
           }
         }
       }
     },
-    "GhosttyCN Application Icon": {
+    "PaneJet Application Icon": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 应用图标"
+            "value": "PaneJet 应用图标"
           }
         }
       }
     },
-    "GhosttyCN Blocked This Link": {
+    "PaneJet Blocked This Link": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 已阻止此链接"
+            "value": "PaneJet 已阻止此链接"
           }
         }
       }
     },
-    "GhosttyCN can automatically check for updates in the background.": {
+    "PaneJet can automatically check for updates in the background.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 可以在后台自动检查更新。"
+            "value": "PaneJet 可以在后台自动检查更新。"
           }
         }
       }
     },
-    "GhosttyCN could not be set as the default terminal application.\n\nError: %@": {
+    "PaneJet could not be set as the default terminal application.\n\nError: %@": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法将 GhosttyCN 设为默认终端应用。\n\n错误：%@"
+            "value": "无法将 PaneJet 设为默认终端应用。\n\n错误：%@"
           }
         }
       }
     },
-    "GhosttyCN doesn't allow Shortcuts.": {
+    "PaneJet doesn't allow Shortcuts.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 不允许“快捷指令”访问。"
+            "value": "PaneJet 不允许“快捷指令”访问。"
           }
         }
       }
@@ -8881,12 +8881,12 @@
         }
       }
     },
-    "Quit GhosttyCN?": {
+    "Quit PaneJet?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "退出 GhosttyCN 吗？"
+            "value": "退出 PaneJet 吗？"
           }
         }
       }
@@ -9313,12 +9313,12 @@
         }
       }
     },
-    "Secure Input is active. Secure Input is a macOS security feature that\nprevents applications from reading keyboard events. This is enabled\nautomatically whenever GhosttyCN detects a password prompt in the terminal,\nor at all times if `GhosttyCN > Secure Keyboard Entry` is active.": {
+    "Secure Input is active. Secure Input is a macOS security feature that\nprevents applications from reading keyboard events. This is enabled\nautomatically whenever PaneJet detects a password prompt in the terminal,\nor at all times if `PaneJet > Secure Keyboard Entry` is active.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "安全输入已启用。安全输入是 macOS 的一项安全功能，可防止应用读取键盘事件。\n当 GhosttyCN 检测到终端中的密码提示时会自动启用此功能；如果启用了\n“GhosttyCN > 安全键盘输入”，则会始终启用。"
+            "value": "安全输入已启用。安全输入是 macOS 的一项安全功能，可防止应用读取键盘事件。\n当 PaneJet 检测到终端中的密码提示时会自动启用此功能；如果启用了\n“PaneJet > 安全键盘输入”，则会始终启用。"
           }
         }
       }
@@ -9464,12 +9464,12 @@
         }
       }
     },
-    "Something went fatally wrong.\nCheck the logs and restart GhosttyCN.": {
+    "Something went fatally wrong.\nCheck the logs and restart PaneJet.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "发生了严重错误。\n请检查日志并重新启动 GhosttyCN。"
+            "value": "发生了严重错误。\n请检查日志并重新启动 PaneJet。"
           }
         }
       }
@@ -9766,12 +9766,12 @@
         }
       }
     },
-    "The GhosttyCN app isn't properly initialized.": {
+    "The PaneJet app isn't properly initialized.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 应用尚未正确初始化。"
+            "value": "PaneJet 应用尚未正确初始化。"
           }
         }
       }
@@ -10256,12 +10256,12 @@
         }
       }
     },
-    "Update GhosttyCN and Restart": {
+    "Update PaneJet and Restart": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更新 GhosttyCN 并重新启动"
+            "value": "更新 PaneJet 并重新启动"
           }
         }
       }
@@ -10549,12 +10549,12 @@
         }
       }
     },
-    "You're running a debug build of GhosttyCN! Performance will be degraded.": {
+    "You're running a debug build of PaneJet! Performance will be degraded.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你正在运行 GhosttyCN 的调试版本！性能会有所下降。"
+            "value": "你正在运行 PaneJet 的调试版本！性能会有所下降。"
           }
         }
       }

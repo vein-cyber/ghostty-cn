@@ -15,7 +15,7 @@ struct NativeSettingsBackupPicker: View {
             if versions.isEmpty {
                 if error == nil { Text("No configuration backups yet.") }
             } else {
-                Text("GhosttyCN backs up the current configuration before restoring.")
+                Text("PaneJet backs up the current configuration before restoring.")
                     .foregroundStyle(.secondary)
                 List(versions, selection: $selection) { version in
                     HStack {

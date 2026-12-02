@@ -5,9 +5,9 @@ enum GhosttyIntentError: Error, CustomLocalizedStringResourceConvertible {
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .appUnavailable: "The GhosttyCN app isn't properly initialized."
+        case .appUnavailable: "The PaneJet app isn't properly initialized."
         case .surfaceNotFound: "The terminal no longer exists."
-        case .permissionDenied: "GhosttyCN doesn't allow Shortcuts."
+        case .permissionDenied: "PaneJet doesn't allow Shortcuts."
         }
     }
 }

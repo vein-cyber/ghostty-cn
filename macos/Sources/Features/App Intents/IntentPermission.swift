@@ -45,7 +45,7 @@ func requestIntentPermission() async -> Bool {
 
             PermissionRequest.show(
                 "com.vein-cyber.ghostty-cn.shortcutsPermission",
-                message: String(localized: "Allow Shortcuts to interact with GhosttyCN?"),
+                message: String(localized: "Allow Shortcuts to interact with PaneJet?"),
                 allowDuration: .forever,
                 rememberDuration: nil,
             ) { response in

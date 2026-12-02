@@ -91,7 +91,7 @@ struct NativeSettingsPreview: View {
             switch kind {
             case .typography:
                 VStack(alignment: .leading, spacing: max(0, 5 + metric("adjust-cell-height"))) {
-                    Text(verbatim: "❯  printf '%s\\n' 'GhosttyCN'")
+                    Text(verbatim: "❯  printf '%s\\n' 'PaneJet'")
                     Text(verbatim: "Aa  0123456789  →  !=  ===").font(sampleFont(bold: true))
                     Text(verbatim: "中文字体 · 等宽字符")
                 }
@@ -101,8 +101,8 @@ struct NativeSettingsPreview: View {
                 .padding(.bottom, max(0, -metric("adjust-font-baseline")))
             case .terminal:
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(verbatim: "❯  printf '%s\\n' 'GhosttyCN'")
-                    Text(verbatim: "GhosttyCN").font(sampleFont(bold: true))
+                    Text(verbatim: "❯  printf '%s\\n' 'PaneJet'")
+                    Text(verbatim: "PaneJet").font(sampleFont(bold: true))
                     HStack(spacing: 4) {
                         ForEach(colors.indices, id: \.self) { index in
                             RoundedRectangle(cornerRadius: 3).fill(colors[index]).frame(maxWidth: 22).frame(height: 9)

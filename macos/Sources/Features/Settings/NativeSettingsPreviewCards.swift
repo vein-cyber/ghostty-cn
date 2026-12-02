@@ -485,7 +485,7 @@ struct NativeSettingsBackgroundPreview: View {
             .blur(radius: min(max(blurRadius.isFinite ? blurRadius : 0, 0), 18))
             background.opacity(opacity)
             if let image { backgroundImage(image, opacity: opacity) }
-            Text(verbatim: "~/projects ❯ echo GhosttyCN")
+            Text(verbatim: "~/projects ❯ echo PaneJet")
                 .font(.system(size: 13, weight: .medium, design: .monospaced))
                 .foregroundStyle(foreground)
                 .padding(.horizontal, 12)

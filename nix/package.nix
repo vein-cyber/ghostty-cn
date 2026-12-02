@@ -106,7 +106,7 @@ in
     postInstall = ''
       terminfo_src=${
         if stdenv.hostPlatform.isDarwin
-        then ''"$out/Applications/GhosttyCN.app/Contents/Resources/terminfo"''
+        then ''"$out/Applications/PaneJet.app/Contents/Resources/terminfo"''
         else "$out/share/terminfo"
       }
 

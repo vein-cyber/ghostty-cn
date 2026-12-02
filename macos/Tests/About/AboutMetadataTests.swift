@@ -18,9 +18,9 @@ struct AboutMetadataTests {
         #expect(metadata.build == "4000001")
         #expect(metadata.shortCommit == "012345678")
         #expect(metadata.versionURL?.absoluteString ==
-            "https://github.com/vein-cyber/ghostty-cn/releases/tag/v0.4.0-cn.1")
+            "https://github.com/vein-cyber/panejet/releases/tag/v0.4.0-cn.1")
         #expect(metadata.commitURL?.absoluteString ==
-            "https://github.com/vein-cyber/ghostty-cn/commit/0123456789abcdef0123456789abcdef01234567")
+            "https://github.com/vein-cyber/panejet/commit/0123456789abcdef0123456789abcdef01234567")
     }
 
     @Test func developmentMetadataDoesNotLinkToARelease() {

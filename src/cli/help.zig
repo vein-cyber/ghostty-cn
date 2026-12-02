@@ -54,8 +54,8 @@ pub fn run(alloc: Allocator) !u8 {
         \\`ghostty -e top` will run the `top` command inside the terminal.
         \\
         \\On macOS, launching the terminal emulator from the CLI is not
-        \\supported and only actions are supported. Use `open -na GhosttyCN.app`
-        \\instead, or `open -na GhosttyCN.app --args --foo=bar --baz=quz` to pass
+        \\supported and only actions are supported. Use `open -na PaneJet.app`
+        \\instead, or `open -na PaneJet.app --args --foo=bar --baz=quz` to pass
         \\arguments.
         \\
         \\Available actions:

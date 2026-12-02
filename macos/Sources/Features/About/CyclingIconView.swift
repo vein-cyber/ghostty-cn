@@ -26,7 +26,7 @@ struct CyclingIconView: View {
                 }
             }
         }
-        .accessibilityLabel("GhosttyCN Application Icon")
+        .accessibilityLabel("PaneJet Application Icon")
         .accessibilityHint("Click to cycle through icon variants")
     }
 

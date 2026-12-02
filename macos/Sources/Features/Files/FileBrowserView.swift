@@ -238,11 +238,11 @@ struct FileBrowserView: View {
             Text("Remote folder troubleshooting").font(.headline)
             Text("Folder following waits for the remote shell to report its current folder. File browsing and transfers remain available without these reports.")
                 .fixedSize(horizontal: false, vertical: true)
-            Text("After updating, open a new GhosttyCN terminal and reconnect with ssh. Automatic setup supports Bash 4+ and Zsh; custom SSH commands, disabled shell integration, other shells and nested connections may need manual browsing.")
+            Text("After updating, open a new PaneJet terminal and reconnect with ssh. Automatic setup supports Bash 4+ and Zsh; custom SSH commands, disabled shell integration, other shells and nested connections may need manual browsing.")
                 .fixedSize(horizontal: false, vertical: true)
             DisclosureGroup("Manual fallback for an existing session", isExpanded: $showsManualFallback) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Only for Bash or Zsh: review and run this command in the intended remote shell. It enables reports for this session without changing startup files. GhosttyCN never types it into an existing session.")
+                    Text("Only for Bash or Zsh: review and run this command in the intended remote shell. It enables reports for this session without changing startup files. PaneJet never types it into an existing session.")
                         .font(.callout).fixedSize(horizontal: false, vertical: true)
                     ScrollView([.horizontal, .vertical]) {
                         Text(verbatim: RemoteDirectoryIntegration.command)

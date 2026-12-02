@@ -543,7 +543,7 @@ class AppDelegate: NSObject,
                 Self.logger.warning("refusing to execute file with control characters path=\(filename.debugDescription, privacy: .public)")
                 let alert = NSAlert()
                 alert.messageText = String(localized: "Cannot Execute File")
-                alert.informativeText = String(localized: "This file's path contains hidden control characters, which could make GhosttyCN run a different command than the one shown.")
+                alert.informativeText = String(localized: "This file's path contains hidden control characters, which could make PaneJet run a different command than the one shown.")
                 alert.addButton(withTitle: String(localized: "OK"))
                 alert.alertStyle = .warning
                 alert.runModal()
@@ -572,7 +572,7 @@ class AppDelegate: NSObject,
             // may want to show this as a sheet on the focused window (especially if we're
             // opening a tab). I'm not sure.
             let alert = NSAlert()
-            alert.messageText = String(localized: "Allow GhosttyCN to execute \"\(filename)\"?")
+            alert.messageText = String(localized: "Allow PaneJet to execute \"\(filename)\"?")
             alert.addButton(withTitle: String(localized: "Allow"))
             alert.addButton(withTitle: String(localized: "Cancel"))
             alert.alertStyle = .warning
@@ -1359,7 +1359,7 @@ extension AppDelegate {
             Task { @MainActor in
                 let alert = NSAlert()
                 alert.messageText = String(localized: "Failed to Set Default Terminal")
-                alert.informativeText = String(localized: "GhosttyCN could not be set as the default terminal application.\n\nError: \(error.localizedDescription)")
+                alert.informativeText = String(localized: "PaneJet could not be set as the default terminal application.\n\nError: \(error.localizedDescription)")
                 alert.alertStyle = .warning
                 alert.runModal()
             }
@@ -1421,7 +1421,7 @@ extension AppDelegate {
         if controllersNeedConfirmation.count == 1 {
             Task {
                 let response = await controllersNeedConfirmation[0].confirmCloseAsync(
-                    messageText: String(localized: "Quit GhosttyCN?"),
+                    messageText: String(localized: "Quit PaneJet?"),
                     informativeText: String(localized: "The terminal still has a running process. If you quit, the process will be killed."),
                     confirmButtonTitle: String(localized: "Terminate"),
                 )
@@ -1455,7 +1455,7 @@ extension AppDelegate {
         Task {
             for controller in controllers {
                 let response = await controller.confirmCloseAsync(
-                    messageText: String(localized: "Quit GhosttyCN?"),
+                    messageText: String(localized: "Quit PaneJet?"),
                     informativeText: String(localized: "The terminal still has a running process. If you quit, the process will be killed."),
                     confirmButtonTitle: String(localized: "Terminate"),
                 )

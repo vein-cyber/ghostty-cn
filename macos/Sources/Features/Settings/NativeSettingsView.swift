@@ -20,7 +20,7 @@ final class SettingsController: NSWindowController {
 
         window.contentView = NSHostingView(rootView: NativeSettingsView(model: model))
         window.contentMinSize = NSSize(width: 760, height: 520)
-        window.title = String(localized: "GhosttyCN Settings")
+        window.title = String(localized: "PaneJet Settings")
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true

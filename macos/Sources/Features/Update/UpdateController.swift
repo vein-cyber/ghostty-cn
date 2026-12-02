@@ -9,7 +9,7 @@ import SwiftUI
 /// for managing updates with Ghostty's custom driver and delegate. It handles
 /// initialization, starting the updater, and provides the check for updates action.
 class UpdateController {
-    /// GhosttyCN publishes independently signed updates from its own GitHub Releases.
+    /// PaneJet publishes independently signed updates from its own GitHub Releases.
     static let isEnabled = true
 
     private(set) var updater: SPUUpdater

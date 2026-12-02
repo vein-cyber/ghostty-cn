@@ -11,7 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG_ROOT = ROOT / "macos" / "Sources"
-UNCHANGED_VALUES = {"%@", "%lld%%", "-/%llu", "Ghostty", "GhosttyCN", "GitHub", "PID", "TTY"}
+UNCHANGED_VALUES = {
+    "%@", "%lld%%", "-/%llu", "Ghostty", "PaneJet", "GitHub", "PID", "TTY",
+    "Unicode", "Display P3", "sRGB",
+}
 XIB_TABLES = (
     "App/MainMenu",
     "Features/About/About",

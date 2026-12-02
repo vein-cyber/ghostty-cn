@@ -1,4 +1,4 @@
-name: GhosttyCN Release
+name: PaneJet Release
 
 on:
   push:
@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   release:
-    if: github.repository == 'vein-cyber/ghostty-cn'
+    if: github.repository == 'vein-cyber/panejet'
     runs-on: macos-26
     timeout-minutes: 90
     environment:
@@ -86,7 +86,7 @@ jobs:
           echo "build=${build}" >> "${GITHUB_OUTPUT}"
           echo "upstream_version=${upstream_version}" >> "${GITHUB_OUTPUT}"
           echo "publish=${publish}" >> "${GITHUB_OUTPUT}"
-          echo "archive=GhosttyCN-${tag}-macos-universal.zip" >> "${GITHUB_OUTPUT}"
+          echo "archive=PaneJet-${tag}-macos-universal.zip" >> "${GITHUB_OUTPUT}"
 
       - name: Verify release secret
         run: |
@@ -106,7 +106,7 @@ jobs:
           xcode_version=$(xcodebuild -version | awk '/Xcode/ { print $2 }')
           IFS=. read -r xcode_major xcode_minor _ <<< "${xcode_version}"
           if (( xcode_major < 26 || (xcode_major == 26 && xcode_minor < 5) )); then
-            echo "GhosttyCN requires Xcode 26.5 or newer" >&2
+            echo "PaneJet requires Xcode 26.5 or newer" >&2
             exit 1
           fi
 
@@ -133,7 +133,7 @@ jobs:
             -Demit-macos-app=false \
             -Dversion-string="${{ steps.version.outputs.upstream_version }}"
 
-      - name: Build GhosttyCN.app
+      - name: Build PaneJet.app
         run: |
           xcodebuild \
             -project macos/Ghostty.xcodeproj \
@@ -156,6 +156,7 @@ jobs:
             -configuration Debug \
             "SYMROOT=${GITHUB_WORKSPACE}/macos/build" \
             -skip-testing:GhosttyUITests \
+            -only-testing:GhosttyTests/AboutMetadataTests \
             -only-testing:GhosttyTests/NativeSettingsConfigTests \
             -only-testing:GhosttyTests/FileBrowserTests \
             -only-testing:GhosttyTests/FileBrowserLayoutTests \
@@ -170,20 +171,21 @@ jobs:
       - name: Verify SSH directory integration
         run: |
           python3 .github/scripts/test-ssh-directory-integration.py \
-            --ghostty macos/build/ReleaseLocal/GhosttyCN.app/Contents/MacOS/ghostty
+            --ghostty macos/build/ReleaseLocal/PaneJet.app/Contents/MacOS/ghostty
 
       - name: Verify application bundle
         env:
-          APP: macos/build/ReleaseLocal/GhosttyCN.app
+          APP: macos/build/ReleaseLocal/PaneJet.app
         run: |
           set -euo pipefail
           test -d "${APP}"
           plist="${APP}/Contents/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "${plist}")" = "PaneJet"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "${plist}")" = "com.vein-cyber.ghostty-cn"
           test "$(/usr/libexec/PlistBuddy -c 'Print :GhosttyCNVersion' "${plist}")" = "${{ steps.version.outputs.version }}"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "${plist}")" = "${{ steps.version.outputs.build }}"
           test "$(/usr/libexec/PlistBuddy -c 'Print :GhosttyCommit' "${plist}")" = "${GITHUB_SHA}"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "${plist}")" = "https://vein-cyber.github.io/ghostty-cn/appcast.xml"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "${plist}")" = "https://vein-cyber.github.io/panejet/appcast.xml"
           test "$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "${plist}")" = "${SPARKLE_PUBLIC_KEY}"
           test "$(/usr/libexec/PlistBuddy -c 'Print :SURequireSignedFeed' "${plist}")" = "true"
           test "$(/usr/libexec/PlistBuddy -c 'Print :SUVerifyUpdateBeforeExtraction' "${plist}")" = "true"
@@ -206,7 +208,7 @@ jobs:
           set -euo pipefail
           mkdir -p release pages
           ditto -c -k --sequesterRsrc --keepParent \
-            macos/build/ReleaseLocal/GhosttyCN.app "release/${ARCHIVE}"
+            macos/build/ReleaseLocal/PaneJet.app "release/${ARCHIVE}"
           (
             cd release
             shasum -a 256 "${ARCHIVE}" > "${ARCHIVE}.sha256"
@@ -215,7 +217,7 @@ jobs:
           notes="release/${ARCHIVE%.zip}.md"
           curated_notes=".github/release-notes/${{ steps.version.outputs.tag }}.md"
           {
-            echo "# GhosttyCN ${{ steps.version.outputs.version }}"
+            echo "# PaneJet ${{ steps.version.outputs.version }}"
             echo
             echo "基于 Ghostty ${{ steps.version.outputs.upstream_version }}。"
             echo
@@ -260,7 +262,7 @@ jobs:
             "release/${ARCHIVE}.sha256" \
             "release/appcast.xml" \
             --draft \
-            --title "GhosttyCN ${{ steps.version.outputs.tag }}" \
+            --title "PaneJet ${{ steps.version.outputs.tag }}" \
             --notes-file "release/${ARCHIVE%.zip}.md"
 
       - name: Publish GitHub Release
@@ -286,7 +288,7 @@ jobs:
         if: steps.version.outputs.publish != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: GhosttyCN-${{ steps.version.outputs.version }}-dry-run
+          name: PaneJet-${{ steps.version.outputs.version }}-dry-run
           path: |
             release/${{ steps.version.outputs.archive }}
             release/${{ steps.version.outputs.archive }}.sha256

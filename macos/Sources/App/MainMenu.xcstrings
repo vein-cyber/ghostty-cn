@@ -188,13 +188,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "About GhosttyCN"
+            "value": "About PaneJet"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "关于 GhosttyCN"
+            "value": "关于 PaneJet"
           }
         }
       }
@@ -588,13 +588,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "Make GhosttyCN the Default Terminal"
+            "value": "Make PaneJet the Default Terminal"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将 GhosttyCN 设为默认终端"
+            "value": "将 PaneJet 设为默认终端"
           }
         }
       }
@@ -668,13 +668,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "GhosttyCN"
+            "value": "PaneJet"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN"
+            "value": "PaneJet"
           }
         }
       }
@@ -748,13 +748,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "Quit GhosttyCN"
+            "value": "Quit PaneJet"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "退出 GhosttyCN"
+            "value": "退出 PaneJet"
           }
         }
       }
@@ -780,13 +780,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "Hide GhosttyCN"
+            "value": "Hide PaneJet"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "隐藏 GhosttyCN"
+            "value": "隐藏 PaneJet"
           }
         }
       }
@@ -892,13 +892,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "GhosttyCN"
+            "value": "PaneJet"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN"
+            "value": "PaneJet"
           }
         }
       }
@@ -1068,13 +1068,13 @@
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "GhosttyCN Help"
+            "value": "PaneJet Help"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "GhosttyCN 帮助"
+            "value": "PaneJet 帮助"
           }
         }
       }

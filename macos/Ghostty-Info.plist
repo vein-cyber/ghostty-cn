@@ -108,7 +108,7 @@
 	</array>
 	<key>SUFeedURL</key>
 	<!-- Escape slashes because this plist is passed through the C preprocessor. -->
-	<string>https:&#47;&#47;vein-cyber.github.io&#47;ghostty-cn&#47;appcast.xml</string>
+	<string>https:&#47;&#47;vein-cyber.github.io&#47;panejet&#47;appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>LJbK9TVh5MmcbDO0iNT9P6b6dfaka+x5lr0nDCC1OZQ=</string>
 	<key>SURequireSignedFeed</key>
@@ -121,7 +121,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>com.vein-cyber.ghostty-cn.surface-id</string>
 			<key>UTTypeDescription</key>
-			<string>GhosttyCN Surface Identifier</string>
+			<string>PaneJet Surface Identifier</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

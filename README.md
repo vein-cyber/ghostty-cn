@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fe853809-ba8b-400b-83ab-a9a0da25be8a" alt="GhosttyCN" width="128">
+  <img src="https://github.com/user-attachments/assets/fe853809-ba8b-400b-83ab-a9a0da25be8a" alt="PaneJet" width="128">
 </p>
 
-<h1 align="center">GhosttyCN</h1>
+<h1 align="center">PaneJet</h1>
 
 <p align="center">
-  适用于 macOS 的 Ghostty 中文增强版
+  内置本地与 SSH 文件侧栏的原生 macOS 终端
   <br>
-  简体中文界面 · 可视化设置 · 终端文件侧栏
+  简体中文界面 · 可视化设置 · 标签页与分屏
 </p>
 
 <p align="center">
-  <a href="https://github.com/vein-cyber/ghostty-cn/releases/latest">下载最新版</a>
+  <a href="https://github.com/vein-cyber/panejet/releases/latest">下载最新版</a>
   ·
-  <a href="https://github.com/vein-cyber/ghostty-cn/releases">更新记录</a>
+  <a href="https://github.com/vein-cyber/panejet/releases">更新记录</a>
   ·
   <a href="https://ghostty.org/docs">使用文档</a>
 </p>
@@ -31,23 +31,23 @@
 
 支持 **macOS 13 及以上版本**，安装包同时适用于 Apple Silicon 和 Intel Mac。
 
-1. 在 [Releases](https://github.com/vein-cyber/ghostty-cn/releases/latest) 下载通用版 ZIP 并解压。
-2. 退出旧版，将 `GhosttyCN.app` 放入“应用程序”后打开。
+1. 在 [Releases](https://github.com/vein-cyber/panejet/releases/latest) 下载通用版 ZIP 并解压。
+2. 退出旧版，将 `PaneJet.app` 放入“应用程序”后打开。若手动从 GhosttyCN 升级，确认 PaneJet 可以正常打开后，即可移除旧的 `GhosttyCN.app`。
 
 应用未经过 Apple 公证，首次启动若被拦截，请在“系统设置 → 隐私与安全性”中确认打开。
-后续可通过“GhosttyCN → 检查更新”升级；`v0.2.x` 用户需手动安装一次。
+后续可通过“PaneJet → 检查更新”升级；`v0.2.x` 用户需手动安装一次。
 
 请从本仓库下载；Ghostty 官方下载页面提供的是原版，不包含本项目的增强功能。
 
 ## 快速使用
 
-- **打开设置**：按 `⌘,` 或选择“GhosttyCN → 设置”，修改后点击“应用并重新加载”；也可编辑原始配置。
+- **打开设置**：按 `⌘,` 或选择“PaneJet → 设置”，修改后点击“应用并重新加载”；也可编辑原始配置。
 - **打开文件侧栏**：点击窗口右上角的侧栏图标，或选择“显示 → 文件管理”。支持左右放置、调整宽度，并保存偏好。
-- **切换中文**：在“系统设置 → 通用 → 语言与地区 → 应用程序”中为 GhosttyCN 选择“简体中文”，退出并重新启动后生效。
+- **切换中文**：在“系统设置 → 通用 → 语言与地区 → 应用程序”中为 PaneJet 选择“简体中文”，退出并重新启动后生效。
 
 ## 项目来源与开发
 
-GhosttyCN 基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发，
+PaneJet 原名 GhosttyCN，基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发，
 原生设置的侧栏图标来自 [Ghostty Config](https://github.com/zerebos/ghostty-config)。感谢上游项目及贡献者。
 
 - [Ghostty 使用文档](https://ghostty.org/docs)

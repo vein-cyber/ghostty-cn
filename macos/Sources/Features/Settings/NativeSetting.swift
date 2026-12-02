@@ -139,9 +139,9 @@ struct NativeSetting: Identifiable {
     static func activationHint(for key: String) -> String? {
         switch key {
         case "background-opacity", "initial-window":
-            String(localized: "Takes effect after restarting GhosttyCN.")
+            String(localized: "Takes effect after restarting PaneJet.")
         case "quick-terminal-position":
-            String(localized: "If you have already opened the quick terminal, restart GhosttyCN.")
+            String(localized: "If you have already opened the quick terminal, restart PaneJet.")
         case "macos-titlebar-style", "macos-window-buttons", "maximize", "fullscreen",
              "window-width", "window-height", "window-position-x", "window-position-y":
             String(localized: "Applies to new windows after saving.")
