@@ -187,6 +187,30 @@ struct NativeSettingsConfigTests {
         }
     }
 
+    @MainActor @Test(.enabled(if: ProcessInfo.processInfo.environment["PANEJET_CONFIG_TEST_ROOT"] != nil))
+    func savesToPaneJetWhenTheOldXDGDirectoryIsReadOnly() throws {
+        let rootPath = try #require(ProcessInfo.processInfo.environment["PANEJET_CONFIG_TEST_ROOT"])
+        let root = URL(fileURLWithPath: rootPath, isDirectory: true)
+        let legacy = root.appendingPathComponent("xdg/ghostty/config.ghostty")
+        let paneJet = root.appendingPathComponent("home/Library/Application Support/com.vein-cyber.panejet/config.panejet")
+        let original = try Data(contentsOf: legacy)
+        let ghostty = Ghostty.App()
+        let selected = try #require(ghostty.configFileURL)
+        try #require(selected.resolvingSymlinksInPath() == paneJet.resolvingSymlinksInPath())
+
+        let model = NativeSettingsModel()
+        model.open(for: ghostty)
+        let fontSize = try #require(NativeSetting.all.first { $0.id == "font-size" })
+        #expect(model.value(for: fontSize) == "39")
+        model.setValue("41", for: fontSize)
+        model.save()
+
+        #expect(model.saved)
+        #expect(try String(contentsOf: paneJet, encoding: .utf8) == "font-size = 41\n")
+        #expect(try Data(contentsOf: legacy) == original)
+        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("xdg/panejet").path))
+    }
+
     @MainActor @Test func restoreDefaultOnlyChangesTheSelectedSettingOnSave() throws {
         try withTemporaryDirectory { directory in
             let url = directory.appendingPathComponent("config.ghostty")

@@ -1,9 +1,9 @@
 const std = @import("std");
 const builtin = @import("builtin");
 const Allocator = std.mem.Allocator;
-const internal_os = @import("../os/main.zig");
 const cli = @import("../cli.zig");
 const global = @import("../global.zig");
+const file_load = @import("file_load.zig");
 
 /// Location of possible themes. The order of this enum matters because it
 /// defines the priority of theme search (from top to bottom).
@@ -24,19 +24,18 @@ pub const Location = enum {
         self: Location,
         arena_alloc: Allocator,
     ) error{ OutOfMemory, Unexpected }!?[]const u8 {
-        var environ_map = try global.environMap();
-        defer environ_map.deinit();
         return switch (self) {
             .user => user: {
-                const subdir = std.fs.path.join(arena_alloc, &.{
-                    "ghostty", "themes",
-                }) catch return error.OutOfMemory;
-
-                break :user internal_os.xdg.config(
-                    global.io(),
+                if (comptime builtin.os.tag == .macos) {
+                    const directory = file_load.MacOSConfigTree.xdg.readDirectory(arena_alloc) catch |err| {
+                        if (err == error.OutOfMemory) return error.OutOfMemory;
+                        return null;
+                    };
+                    return try std.fs.path.join(arena_alloc, &.{ directory, "themes" });
+                }
+                break :user file_load.xdgPath(
                     arena_alloc,
-                    &environ_map,
-                    .{ .subdir = subdir },
+                    file_load.xdg_config_dir ++ "/themes",
                 ) catch |err| {
                     // We need to do some comptime tricks to get the right
                     // error set since some platforms don't support some

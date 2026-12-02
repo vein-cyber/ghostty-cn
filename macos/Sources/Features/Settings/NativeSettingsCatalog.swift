@@ -14,7 +14,7 @@ enum NativeSettingsCatalog {
         group(.application, String(localized: "Configuration Files"), [
             .init("config-default-files", .application, String(localized: "Load Default Configuration Files"), format: .toggle),
         ], note: String(localized: "Use a leading ? for an optional file. Relative paths resolve from the configuration file."), repeated: [
-            .init(id: "config-file", title: String(localized: "Additional Configuration Files"), example: "?~/.config/ghostty/local.ghostty"),
+            .init(id: "config-file", title: String(localized: "Additional Configuration Files"), example: "?~/.config/panejet/local.ghostty"),
         ]),
         group(.application, String(localized: "Notifications and Bell"), [
             .init("bell-features", .application, String(localized: "Bell Feedback"), format: .text),
@@ -256,7 +256,7 @@ enum NativeSettingsCatalog {
                 .init("always", String(localized: "Always")),
             ]),
         ], repeated: [
-            .init(id: "custom-shader", title: String(localized: "Custom Shader Files"), example: "~/.config/ghostty/effect.glsl"),
+            .init(id: "custom-shader", title: String(localized: "Custom Shader Files"), example: "~/.config/panejet/effect.glsl"),
         ]),
     ]
 

@@ -560,8 +560,9 @@ language: ?[:0]const u8 = null,
 /// include path separators unless it is an absolute pathname.
 ///
 /// The first directory is the `themes` subdirectory of your Ghostty
-/// configuration directory. This is `$XDG_CONFIG_HOME/ghostty/themes` or
-/// `~/.config/ghostty/themes`.
+/// configuration directory. On macOS this is `$XDG_CONFIG_HOME/panejet/themes`
+/// (usually `~/.config/panejet/themes`). On other platforms it is
+/// `$XDG_CONFIG_HOME/ghostty/themes`.
 ///
 /// The second directory is the `themes` subdirectory of the Ghostty resources
 /// directory. Ghostty ships with a multitude of themes that will be installed
@@ -2612,7 +2613,8 @@ keybind: Keybinds = .{},
 
 /// When this is true, the default configuration file paths will be loaded.
 /// The default configuration file paths are currently only the XDG
-/// config path ($XDG_CONFIG_HOME/ghostty/config.ghostty).
+/// config path (`$XDG_CONFIG_HOME/panejet/config.panejet` on macOS,
+/// `$XDG_CONFIG_HOME/ghostty/config.ghostty` elsewhere).
 ///
 /// If this is false, the default configuration paths will not be loaded.
 /// This is targeted directly at using Ghostty from the CLI in a way
@@ -3635,7 +3637,8 @@ keybind: Keybinds = .{},
 /// The absolute path to the custom icon file.
 /// Supported formats include PNG, JPEG, and ICNS.
 ///
-/// Defaults to `~/.config/ghostty/Ghostty.icns`
+/// Defaults to `$XDG_CONFIG_HOME/panejet/Ghostty.icns` (usually
+/// `~/.config/panejet/Ghostty.icns`).
 @"macos-custom-icon": ?[:0]const u8 = null,
 
 /// The material to use for the frame of the macOS app icon.
@@ -4225,99 +4228,80 @@ pub fn loadOptionalFile(
 
 fn writeConfigTemplate(path: []const u8) !void {
     log.info("creating template config file: path={s}", .{path});
-    if (std.fs.path.dirname(path)) |dir_path| {
-        try std.Io.Dir.cwd().createDirPath(global.io(), dir_path);
-    }
-    const file = try std.Io.Dir.createFileAbsolute(global.io(), path, .{});
-    defer file.close(global.io());
+    const io = global.io();
+    var template = try std.Io.Dir.cwd().createFileAtomic(io, path, .{ .make_path = true });
+    defer template.deinit(io);
     var buf: [4096]u8 = undefined;
-    var file_writer = file.writer(global.io(), &buf);
+    var file_writer = template.file.writer(io, &buf);
     const writer = &file_writer.interface;
     try writer.print(
         @embedFile("./config-template"),
         .{ .path = path },
     );
     try writer.flush();
+    template.link(io) catch |err| switch (err) {
+        error.PathAlreadyExists => {},
+        else => return err,
+    };
 }
 
 /// Load configurations from the default configuration files. The default
 /// configuration file is at `$XDG_CONFIG_HOME/ghostty/config.ghostty`.
 ///
-/// On macOS, `$HOME/Library/Application Support/$CFBundleIdentifier/`
-/// is also loaded.
+/// On macOS, PaneJet loads the `panejet` XDG directory followed by
+/// `$HOME/Library/Application Support/com.vein-cyber.panejet/`.
 ///
 /// The legacy `config` file (without extension) is first loaded,
-/// then `config.ghostty`.
+/// then the platform’s primary configuration file.
 pub fn loadDefaultFiles(self: *Config, alloc: Allocator) !void {
-    // Load XDG first
-    const legacy_xdg_path = try file_load.legacyDefaultXdgPath(alloc);
-    defer alloc.free(legacy_xdg_path);
-    const xdg_path = try file_load.defaultXdgPath(alloc);
-    defer alloc.free(xdg_path);
-    const xdg_loaded: bool = xdg_loaded: {
-        const legacy_xdg_action = self.loadOptionalFile(alloc, legacy_xdg_path);
-        const xdg_action = self.loadOptionalFile(alloc, xdg_path);
-        if (xdg_action != .not_found and legacy_xdg_action != .not_found) {
-            log.warn("both config files `{s}` and `{s}` exist.", .{ legacy_xdg_path, xdg_path });
-            log.warn("loading them both in that order", .{});
-            break :xdg_loaded true;
-        }
+    if (comptime builtin.os.tag == .macos) return self.loadMacOSDefaultFiles(alloc);
 
-        break :xdg_loaded xdg_action != .not_found or
-            legacy_xdg_action != .not_found;
-    };
-
-    // On macOS load the app support directory as well
-    if (comptime builtin.target.os.tag == .macos) {
-        const legacy_app_support_path = try file_load.legacyDefaultAppSupportPath(alloc);
-        defer alloc.free(legacy_app_support_path);
-        const app_support_path = try file_load.preferredAppSupportPath(alloc);
-        defer alloc.free(app_support_path);
-        const app_support_loaded: bool = loaded: {
-            const legacy_app_support_action = self.loadOptionalFile(
-                alloc,
-                legacy_app_support_path,
-            );
-
-            // The app support path and legacy may be the same, since we
-            // use the `preferred` call above. If its the same, avoid
-            // a double-load.
-            const app_support_action: OptionalFileAction = if (!std.mem.eql(
-                u8,
-                legacy_app_support_path,
-                app_support_path,
-            )) self.loadOptionalFile(
-                alloc,
-                app_support_path,
-            ) else .not_found;
-
-            if (app_support_action != .not_found and legacy_app_support_action != .not_found) {
-                log.warn(
-                    "both config files `{s}` and `{s}` exist.",
-                    .{ legacy_app_support_path, app_support_path },
-                );
-                log.warn("loading them both in that order", .{});
-                break :loaded true;
-            }
-
-            break :loaded app_support_action != .not_found or
-                legacy_app_support_action != .not_found;
+    const legacy_path = try file_load.legacyDefaultXdgPath(alloc);
+    defer alloc.free(legacy_path);
+    const path = try file_load.defaultXdgPath(alloc);
+    defer alloc.free(path);
+    if (!self.loadDefaultFilePair(alloc, legacy_path, path)) {
+        writeConfigTemplate(path) catch |err| {
+            log.warn("error creating template config file err={}", .{err});
         };
-
-        // If both files are not found, then we create a template file.
-        // For macOS, we only create the template file in the app support
-        if (!app_support_loaded and !xdg_loaded) {
-            writeConfigTemplate(app_support_path) catch |err| {
-                log.warn("error creating template config file err={}", .{err});
-            };
-        }
-    } else {
-        if (!xdg_loaded) {
-            writeConfigTemplate(xdg_path) catch |err| {
-                log.warn("error creating template config file err={}", .{err});
-            };
-        }
     }
+}
+
+fn loadMacOSDefaultFiles(self: *Config, alloc: Allocator) !void {
+    var loaded = false;
+    for (file_load.macos_trees) |tree| {
+        const directory = tree.readDirectory(alloc) catch |err| {
+            log.warn("could not resolve the {t} configuration directory: {}", .{ tree, err });
+            continue;
+        };
+        defer alloc.free(directory);
+        const legacy_path = try std.fs.path.join(alloc, &.{ directory, "config" });
+        defer alloc.free(legacy_path);
+        const path = try file_load.macOSReadPrimaryPath(alloc, directory);
+        defer alloc.free(path);
+        if (self.loadDefaultFilePair(alloc, legacy_path, path)) loaded = true;
+    }
+
+    if (!loaded) {
+        const path = file_load.defaultAppSupportPath(alloc) catch |err| {
+            log.warn("could not resolve the Application Support configuration path: {}", .{err});
+            return;
+        };
+        defer alloc.free(path);
+        writeConfigTemplate(path) catch |err| {
+            log.warn("error creating template config file err={}", .{err});
+        };
+    }
+}
+
+fn loadDefaultFilePair(self: *Config, alloc: Allocator, legacy_path: []const u8, path: []const u8) bool {
+    const legacy_exists = self.loadOptionalFile(alloc, legacy_path) != .not_found;
+    const exists = self.loadOptionalFile(alloc, path) != .not_found;
+    if (legacy_exists and exists) {
+        log.warn("both config files `{s}` and `{s}` exist.", .{ legacy_path, path });
+        log.warn("loading them both in that order", .{});
+    }
+    return legacy_exists or exists;
 }
 
 /// Load and parse the CLI args.

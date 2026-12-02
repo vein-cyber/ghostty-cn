@@ -4,6 +4,23 @@ import GhosttyKit
 extension Ghostty {
     /// Maps to a `ghostty_config_t` and the various operations on that.
     class Config: ObservableObject {
+        static var userConfigDirectory: URL {
+            let xdg = ProcessInfo.processInfo.environment["XDG_CONFIG_HOME"]
+            let base = xdg.flatMap { $0.hasPrefix("/") ? URL(fileURLWithPath: $0) : nil }
+                ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config")
+            let paneJet = base.appendingPathComponent("panejet", isDirectory: true)
+            do {
+                _ = try FileManager.default.attributesOfItem(atPath: paneJet.path)
+                return paneJet
+            } catch let error as NSError where error.domain == NSCocoaErrorDomain &&
+                (error.code == NSFileNoSuchFileError || error.code == NSFileReadNoSuchFileError) {
+                // Resource reads can follow the same legacy fallback as the terminal.
+                return base.appendingPathComponent("ghostty", isDirectory: true)
+            } catch {
+                return paneJet
+            }
+        }
+
         // The underlying C pointer to the Ghostty config structure. This
         // should never be accessed directly. Any operations on this should
         // be called from the functions on this or another class.
@@ -403,7 +420,7 @@ extension Ghostty {
         }
 
         var macosCustomIcon: String {
-            let defaultValue = NSString("~/.config/ghostty/Ghostty.icns").expandingTildeInPath
+            let defaultValue = Self.userConfigDirectory.appendingPathComponent("Ghostty.icns").path
             guard let config = self.config else { return defaultValue }
             var v: UnsafePointer<Int8>?
             let key = "macos-custom-icon"
