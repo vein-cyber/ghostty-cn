@@ -212,10 +212,8 @@ struct NativeSettingsPreview: View {
         let path = NSString(string: name).expandingTildeInPath
         if path.hasPrefix("/") { return loadTheme(at: URL(fileURLWithPath: path)) }
         guard !name.contains("/") else { return nil }
-        let xdg = ProcessInfo.processInfo.environment["XDG_CONFIG_HOME"]
-        let directory = xdg.flatMap { $0.hasPrefix("/") ? URL(fileURLWithPath: $0) : nil }
-            ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config")
-        if let userTheme = loadTheme(at: directory.appendingPathComponent("ghostty/themes").appendingPathComponent(name)) {
+        let themeFile = Ghostty.Config.userConfigDirectory.appendingPathComponent("themes").appendingPathComponent(name)
+        if let userTheme = loadTheme(at: themeFile) {
             return userTheme
         }
         return bundledTheme(named: name)

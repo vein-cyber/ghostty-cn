@@ -32,8 +32,8 @@ pub const Options = struct {
 ///
 /// The filepath opened is the default user-specific configuration
 /// file, which is typically located at `$XDG_CONFIG_HOME/ghostty/config.ghostty`.
-/// On macOS, this may also be located at
-/// `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`.
+/// On macOS, PaneJet uses `$XDG_CONFIG_HOME/panejet/config.panejet` and
+/// `~/Library/Application Support/com.vein-cyber.panejet/config.panejet`.
 /// On macOS, whichever path exists and is non-empty will be prioritized,
 /// prioritizing the Application Support directory if neither are
 /// non-empty.
@@ -80,7 +80,10 @@ fn runInner(alloc: Allocator, stderr: *std.Io.Writer) !u8 {
     defer config.deinit();
 
     // Find the preferred path.
-    const path = try configpkg.preferredDefaultFilePath(alloc);
+    const path = if (comptime builtin.os.tag == .macos)
+        try configpkg.edit.openPath(alloc)
+    else
+        try configpkg.preferredDefaultFilePath(alloc);
     defer alloc.free(path);
 
     // We don't currently support Windows because we use the exec syscall.

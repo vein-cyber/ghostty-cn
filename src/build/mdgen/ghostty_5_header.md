@@ -11,10 +11,10 @@ is on the roadmap but not yet supported. The configuration file must be placed
 at `$XDG_CONFIG_HOME/ghostty/config.ghostty`, which defaults to `~/.config/ghostty/config.ghostty`
 if the [XDG environment is not set](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).
 
-**If you are using macOS, the configuration file can also be placed at
-`$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty`.** This is the
-default configuration location for macOS. It will be searched before any of the
-XDG environment locations listed above.
+On macOS, PaneJet reads `$XDG_CONFIG_HOME/panejet/config.panejet` (usually
+`~/.config/panejet/config.panejet`) and then
+`$HOME/Library/Application Support/com.vein-cyber.panejet/config.panejet`. The Application Support
+file is the default for a fresh installation and takes precedence when both exist.
 
 The file format is documented below as an example:
 

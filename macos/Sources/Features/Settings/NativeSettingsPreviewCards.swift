@@ -262,7 +262,10 @@ private struct NativeIconArtwork: View {
         switch icon {
         case "custom":
             let path = model.localValue("macos-custom-icon") ?? ""
-            return .file(NSString(string: path.isEmpty ? "~/.config/ghostty/Ghostty.icns" : path).expandingTildeInPath)
+            if path.isEmpty {
+                return .file(Ghostty.Config.userConfigDirectory.appendingPathComponent("Ghostty.icns").path)
+            }
+            return .file(NSString(string: path).expandingTildeInPath)
         case "custom-style":
             return .style(frame: model.localValue("macos-icon-frame") ?? "aluminum",
                           ghost: model.localValue("macos-icon-ghost-color") ?? "",

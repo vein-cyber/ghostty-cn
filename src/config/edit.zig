@@ -5,6 +5,7 @@ const Allocator = std.mem.Allocator;
 const ArenaAllocator = std.heap.ArenaAllocator;
 const file_load = @import("file_load.zig");
 const global = @import("../global.zig");
+const log = std.log.scoped(.config);
 
 /// The path to the configuration that should be opened for editing.
 ///
@@ -23,6 +24,8 @@ pub fn openPath(alloc_gpa: Allocator) ![:0]const u8 {
     var arena = ArenaAllocator.init(alloc_gpa);
     defer arena.deinit();
     const alloc_arena = arena.allocator();
+
+    if (comptime builtin.os.tag == .macos) file_load.migrateMacOSConfig(alloc_gpa);
 
     // Get the path we should open
     const config_path = try configPath(alloc_arena);
@@ -48,16 +51,16 @@ pub fn openPath(alloc_gpa: Allocator) ![:0]const u8 {
         }
 
         // Try to create file and go on if it already exists
-        _ = std.Io.Dir.createFileAbsolute(
+        if (std.Io.Dir.createFileAbsolute(
             global.io(),
             config_path.name,
             .{ .exclusive = true },
-        ) catch |err| {
-            switch (err) {
-                error.PathAlreadyExists => {},
-                else => return err,
-            }
-        };
+        )) |file| {
+            file.close(global.io());
+        } else |err| switch (err) {
+            error.PathAlreadyExists => {},
+            else => return err,
+        }
     }
 
     return try alloc_gpa.dupeSentinel(u8, config_path.name, 0);
@@ -86,14 +89,24 @@ fn configPath(alloc_arena: Allocator) !ConfigPathResult {
                 // File doesn't exist, continue.
                 error.BadPathName, error.FileNotFound => continue,
 
-                // Some other error, assume it exists and return it.
-                else => return err,
+                else => {
+                    if (comptime builtin.os.tag != .macos) return err;
+                    log.warn("could not open configuration for editing at {s}: {}", .{ path, err });
+                    continue;
+                },
             }
         };
         defer f.close(global.io());
 
         // We expect stat to succeed because we just opened the file.
-        const stat = try f.stat(global.io());
+        const stat = f.stat(global.io()) catch |err| {
+            if (comptime builtin.os.tag != .macos) return err;
+            log.warn("could not inspect configuration for editing at {s}: {}", .{ path, err });
+            continue;
+        };
+        if (comptime builtin.os.tag == .macos) {
+            if (stat.kind != .file) continue;
+        }
 
         // If the file is non-empty, return it.
         if (stat.size > 0) return .{
@@ -125,8 +138,17 @@ fn configPathCandidates(alloc_arena: Allocator) ![]const []const u8 {
     errdefer paths.deinit(alloc_arena);
 
     if (comptime builtin.target.os.tag == .macos) {
-        paths.appendAssumeCapacity(try file_load.defaultAppSupportPath(alloc_arena));
-        paths.appendAssumeCapacity(try file_load.legacyDefaultAppSupportPath(alloc_arena));
+        for ([_]*const fn (Allocator) anyerror![]const u8{
+            &file_load.defaultAppSupportPath, &file_load.legacyDefaultAppSupportPath,
+            &file_load.defaultXdgPath,        &file_load.legacyDefaultXdgPath,
+        }) |getPath| {
+            paths.appendAssumeCapacity(getPath(alloc_arena) catch |err| {
+                log.warn("could not resolve a PaneJet configuration path for editing: {}", .{err});
+                continue;
+            });
+        }
+        if (paths.items.len == 0) return error.ConfigPathUnavailable;
+        return paths.items;
     }
 
     paths.appendAssumeCapacity(try file_load.defaultXdgPath(alloc_arena));

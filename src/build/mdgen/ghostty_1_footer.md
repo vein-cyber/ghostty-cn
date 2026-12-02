@@ -2,9 +2,13 @@
 
 _\$XDG_CONFIG_HOME/ghostty/config.ghostty_
 
-: Location of the default configuration file.
+: Location of the default configuration file on platforms other than macOS.
 
-_\$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty_
+_\$XDG_CONFIG_HOME/panejet/config.panejet_
+
+: **On macOS**, PaneJet’s XDG configuration file.
+
+_\$HOME/Library/Application Support/com.vein-cyber.panejet/config.panejet_
 
 : **On macOS**, location of the default configuration file. This location takes
 precedence over the XDG environment locations.
@@ -28,7 +32,7 @@ for configuration files.
 
 : Default location for configuration files.
 
-**$HOME/Library/Application Support/com.mitchellh.ghostty**
+**$HOME/Library/Application Support/com.vein-cyber.panejet**
 
 : **MACOS ONLY** default location for configuration files. This location takes
 precedence over the XDG environment locations.
