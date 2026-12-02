@@ -15,7 +15,7 @@ for ghosttycn_tool in mktemp cat rm rmdir od tr sed; do
 done
 # Restrict only file creation, never the interactive session or fallback shell.
 # Subshells also preserve non-default masks and changes made by startup files.
-ghosttycn_dir=$(umask 077; mktemp -d "${TMPDIR:-/tmp}/ghosttycn-ssh-XXXXXXXXXX") || exec "$ghosttycn_shell" -l
+ghosttycn_dir=$(umask 077; mktemp -d "${TMPDIR:-/tmp}/panejet-ssh-XXXXXXXXXX") || exec "$ghosttycn_shell" -l
 ghosttycn_cleanup() {
   # Exact files in the directory we just created; no recursive deletion.
   rm -f -- "$ghosttycn_dir/report" "$ghosttycn_dir/bash-env" "$ghosttycn_dir/.zshenv"

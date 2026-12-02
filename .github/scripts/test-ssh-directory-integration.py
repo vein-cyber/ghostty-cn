@@ -95,8 +95,8 @@ class BootstrapTests(unittest.TestCase):
                         status, output, errors = run_process(
                             ["/bin/sh", "-c", f"umask {initial:03o}; " + command], env=env, cwd=home,
                             commands=b'printf "FINAL_MASK:%s\\n" "$(umask)"\n: > "$HOME/probe-file"\n'
-                                     b'ls -ld "$TMPDIR"/ghosttycn-ssh-* 2>/dev/null\n'
-                                     b'ls -lA "$TMPDIR"/ghosttycn-ssh-* 2>/dev/null\nexit 0\n')
+                                     b'ls -ld "$TMPDIR"/panejet-ssh-* 2>/dev/null\n'
+                                     b'ls -lA "$TMPDIR"/panejet-ssh-* 2>/dev/null\nexit 0\n')
                         self.assertEqual(status, 0, errors.decode(errors="replace"))
                         masks = re.findall(rb"(?:PROFILE|FINAL)_MASK:([0-7]+)", output)
                         self.assertEqual(len(masks), 2, output)
@@ -104,7 +104,7 @@ class BootstrapTests(unittest.TestCase):
                         # Each run must create its own file, not reuse the native probe.
                         (home / "probe-file").unlink()
                         if command == COMMAND:
-                            self.assertRegex(output, rb"drwx------[^\n]*ghosttycn-ssh-")
+                            self.assertRegex(output, rb"drwx------[^\n]*panejet-ssh-")
                             private_files = set()
                             for line in output.splitlines():
                                 if line.endswith((b" report", b" bash-env", b" .zshenv")):
@@ -226,7 +226,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(status, 9)
             self.assertIn(b"FALLBACK_STDIN_OK", output)
             self.assertNotIn(b"\x1b]7;", output)
-            self.assertEqual(list(root.glob("ghosttycn-ssh-*")), [])
+            self.assertEqual(list(root.glob("panejet-ssh-*")), [])
 
     def test_missing_decoder_preserves_login(self):
         with tempfile.TemporaryDirectory(prefix="ghosttycn-no-decoder-") as directory:
@@ -348,7 +348,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(status, 6)
             self.assertIn(b"FALLBACK_OK", output)
             self.assertNotIn(b"\x1b]7;", output)
-            self.assertEqual(list(Path(directory).glob("ghosttycn-ssh-*")), [])
+            self.assertEqual(list(Path(directory).glob("panejet-ssh-*")), [])
 
     @unittest.skipUnless(subprocess.check_output(["/bin/bash", "--version"]).startswith(b"GNU bash, version 3."), "macOS Bash 3 fallback")
     def test_old_bash_keeps_normal_login(self):
@@ -361,7 +361,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(status, 6)
             self.assertIn(b"old-bash-login", output)
             self.assertNotIn(b"\x1b]7;", output)
-            self.assertEqual(list(Path(directory).glob("ghosttycn-ssh-*")), [])
+            self.assertEqual(list(Path(directory).glob("panejet-ssh-*")), [])
 
 
 class LocalShellIntegrationTests(unittest.TestCase):
