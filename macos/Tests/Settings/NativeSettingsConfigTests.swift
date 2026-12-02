@@ -343,9 +343,14 @@ struct NativeSettingsConfigTests {
         }
     }
 
-    @MainActor @Test func bundledPreviewUsesClassicNavigationArtworkAndThemeColors() throws {
+    @MainActor @Test func bundledSettingsArtworkAndPreviewThemeColorsAreAvailable() throws {
         for category in NativeSetting.Category.allCases {
-            #expect(NSImage(named: category.artwork) != nil)
+            let artwork = try #require(NSImage(named: category.artwork))
+            #expect(!artwork.isTemplate)
+        }
+        for control in ["back", "forward", "more", "search", "clear"] {
+            let artwork = try #require(NSImage(named: "settings-\(control)"))
+            #expect(artwork.isTemplate)
         }
         let light = try #require(NativeSettingsPreview.bundledTheme(named: "Catppuccin Latte"))
         let dark = try #require(NativeSettingsPreview.bundledTheme(named: "Catppuccin Mocha"))

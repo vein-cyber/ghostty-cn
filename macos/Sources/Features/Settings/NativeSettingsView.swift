@@ -538,7 +538,7 @@ private struct NativeSettingsView: View {
                         category = previous
                         search = ""
                     }
-                } label: { Image(systemName: "chevron.left").frame(width: 28, height: 28) }
+                } label: { navigationIcon("back", size: 16).frame(width: 28, height: 28) }
                 .foregroundStyle(back.isEmpty ? theme.secondary.opacity(0.55) : theme.foreground)
                 .disabled(back.isEmpty)
                 .accessibilityLabel("Previous Section")
@@ -549,13 +549,12 @@ private struct NativeSettingsView: View {
                         category = next
                         search = ""
                     }
-                } label: { Image(systemName: "chevron.right").frame(width: 28, height: 28) }
+                } label: { navigationIcon("forward", size: 16).frame(width: 28, height: 28) }
                 .foregroundStyle(forward.isEmpty ? theme.secondary.opacity(0.55) : theme.foreground)
                 .disabled(forward.isEmpty)
                 .accessibilityLabel("Next Section")
             }
             .buttonStyle(.plain)
-            .font(.system(size: 12, weight: .medium))
             .background(theme.control, in: Capsule())
 
             Text(query.isEmpty ? category.title : String(localized: "Search Results"))
@@ -571,8 +570,7 @@ private struct NativeSettingsView: View {
                 Button("Restore Configuration from Backup…") { showBackups = true }
                     .disabled(model.snapshot == nil)
             } label: {
-                Image(systemName: "ellipsis.circle")
-                    .font(.system(size: 18))
+                navigationIcon("more", size: 19)
                     .frame(width: 28, height: 28)
             }
             .menuStyle(.borderlessButton)
@@ -609,11 +607,11 @@ private struct NativeSettingsView: View {
 
     private func searchField(_ title: LocalizedStringKey, text: Binding<String>) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass").foregroundStyle(theme.secondary).accessibilityHidden(true)
+            navigationIcon("search", size: 16).foregroundStyle(theme.secondary)
             TextField(title, text: text, prompt: Text(title).foregroundColor(theme.secondary))
                 .textFieldStyle(.plain)
             if !text.wrappedValue.isEmpty {
-                Button { text.wrappedValue = "" } label: { Image(systemName: "xmark.circle.fill") }
+                Button { text.wrappedValue = "" } label: { navigationIcon("clear", size: 15) }
                     .buttonStyle(.plain)
                     .foregroundStyle(theme.secondary)
                     .accessibilityLabel("Clear Search")
@@ -623,6 +621,14 @@ private struct NativeSettingsView: View {
         .padding(.horizontal, 10)
         .frame(height: 30)
         .background(theme.control, in: Capsule())
+    }
+
+    private func navigationIcon(_ name: String, size: CGFloat) -> some View {
+        Image("settings-\(name)")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 
     private func sidebarItem(_ item: NativeSetting.Category) -> some View {

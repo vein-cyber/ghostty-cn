@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#DBE8F1"/>
+      <stop offset="1" stop-color="#7898BA"/>
+    </linearGradient>
+    <clipPath id="shell-clip">
+      <rect x="13" y="13" width="102" height="102" rx="24"/>
+    </clipPath>
+  </defs>
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="url(#shell)"/>
+  <g clip-path="url(#shell-clip)">
+    <path d="M14 39c0-14 10-25 25-25h48L14 90Z" fill="#FFFFFF" opacity=".25"/>
+    <path d="M42 114h44c15 0 28-11 28-27V44Z" fill="#E1F6FF" opacity=".32"/>
+    <path d="M17 39c0-13 9-22 22-22h46" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity=".78"/>
+  </g>
+  <rect x="13.5" y="13.5" width="101" height="101" rx="23.5" fill="none" stroke="#E8F5FC"/>
+  <rect x="29.5" y="35.5" width="65" height="51" rx="11.5" fill="#719AB7" stroke="#CDEDFB" stroke-width="2.5"/>
+  <rect x="35" y="41" width="66" height="55" rx="12" fill="#101626" opacity=".20" transform="translate(0 2.5)"/>
+  <rect x="35" y="41" width="66" height="55" rx="12" fill="#F3FAFF"/>
+  <rect x="37.5" y="43.5" width="61" height="50" rx="9.5" fill="#244059"/>
+  <path d="M47 43.5h8v50h-8a9.5 9.5 0 0 1-9.5-9.5V53a9.5 9.5 0 0 1 9.5-9.5Z" fill="#5C849E"/>
+  <path d="M44.5 54h5m-5 5h3" fill="none" stroke="#D1F3FA" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="m63 61 7.5 7.5L63 76" fill="none" stroke="#F8FDFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 76h11" fill="none" stroke="#A5EEF2" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

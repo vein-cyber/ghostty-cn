@@ -9,11 +9,6 @@
       "filename" : "macOS-AppIcon-512px.png",
       "idiom" : "universal",
       "scale" : "2x"
-    },
-    {
-      "filename" : "macOS-AppIcon-1024px.png",
-      "idiom" : "universal",
-      "scale" : "3x"
     }
   ],
   "info" : {

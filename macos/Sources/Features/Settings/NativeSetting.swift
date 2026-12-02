@@ -12,11 +12,7 @@ struct NativeSetting: Identifiable {
         ]
 
         var artwork: String {
-            switch self {
-            case .shortcuts: "settings-keybinds"
-            case .advanced: "settings-macos"
-            default: "settings-\(rawValue)"
-            }
+            "settings-\(rawValue)"
         }
 
         var title: String {
