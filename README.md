@@ -32,12 +32,12 @@
 支持 **macOS 13 及以上版本**，安装包同时适用于 Apple Silicon 和 Intel Mac。
 
 1. 在 [Releases](https://github.com/vein-cyber/panejet/releases/latest) 下载通用版 ZIP 并解压。
-2. 退出旧版，将 `PaneJet.app` 放入“应用程序”后打开。手动升级时，确认 PaneJet 可以正常打开后，即可移除旧版应用。
+2. 退出旧版，将 `PaneJet.app` 放入“应用程序”后打开。若手动从 GhosttyCN 升级，确认 PaneJet 可以正常打开后，即可移除旧的 `GhosttyCN.app`。
 
 应用未经过 Apple 公证，首次启动若被拦截，请在“系统设置 → 隐私与安全性”中确认打开。
 后续可通过“PaneJet → 检查更新”升级；`v0.2.x` 用户需手动安装一次。
 
-从旧版应用内升级后，Finder 可能保留原来的文件名。退出应用后可将它改为 `PaneJet.app`。
+从 GhosttyCN 应用内升级后，Finder 中的文件可能仍叫 `GhosttyCN.app`。如需统一文件名，退出应用后可将它改为 `PaneJet.app`。
 
 请从本仓库下载；Ghostty 官方下载页面提供的是原版，不包含本项目的增强功能。
 
@@ -49,7 +49,7 @@
 
 ## 项目来源与开发
 
-PaneJet 基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
+PaneJet 原名 GhosttyCN，基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
 原生设置图标改编自 [Reicon](https://github.com/dqev/reicon)，见[图标授权与署名](macos/ThirdParty/reicon/Reicon-NOTICES.txt)。
 
 - [Ghostty 使用文档](https://ghostty.org/docs)

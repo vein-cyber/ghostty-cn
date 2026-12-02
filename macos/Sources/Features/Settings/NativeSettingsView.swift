@@ -570,7 +570,10 @@ private struct NativeSettingsView: View {
                 Button("Restore Configuration from Backup…") { showBackups = true }
                     .disabled(model.snapshot == nil)
             } label: {
-                navigationIcon("more", size: 19)
+                Image("settings-more", label: Text("Configuration Actions"))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 19, height: 19)
                     .frame(width: 28, height: 28)
             }
             .menuStyle(.borderlessButton)
