@@ -2,7 +2,7 @@ import SwiftUI
 import GhosttyKit
 import Combine
 
-/// A view that cycles through Ghostty's official icon variants.
+/// A view that cycles through PaneJet's built-in app icons.
 struct CyclingIconView: View {
     @EnvironmentObject var viewModel: AboutViewModel
 
@@ -30,14 +30,8 @@ struct CyclingIconView: View {
         .accessibilityHint("Click to cycle through icon variants")
     }
 
-    @ViewBuilder
     private func iconView(for icon: Ghostty.MacOSIcon?) -> some View {
-        let iconImage: Image = switch icon?.assetName {
-        case let assetName?: Image(assetName)
-        case nil: ghosttyIconImage()
-        }
-
-        iconImage
+        Image(icon?.assetName ?? "AppIconImage")
             .resizable()
             .scaledToFit()
     }

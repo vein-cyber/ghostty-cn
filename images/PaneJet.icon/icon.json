@@ -1,0 +1,51 @@
+{
+  "color-space-for-untagged-svg-colors" : "display-p3",
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:0.23137,0.28235,0.60784,1.00000",
+      "srgb:0.06275,0.08235,0.20784,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "03-Prompt.svg",
+          "name" : "Prompt"
+        }
+      ],
+      "name" : "Prompt",
+      "specular" : false
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "02-Terminal.svg",
+          "name" : "Terminal"
+        }
+      ],
+      "name" : "Terminal",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.35
+      },
+      "specular" : false
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "01-Back-Pane.svg",
+          "name" : "Back Pane"
+        }
+      ],
+      "name" : "Back Pane",
+      "specular" : false
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : ["macOS"]
+  }
+}

@@ -226,12 +226,12 @@
         }
       }
     },
-    "Ghost Color": {
+    "Icon Mark Color": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "幽灵颜色"
+            "value": "图标标记颜色"
           }
         }
       }

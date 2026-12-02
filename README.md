@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fe853809-ba8b-400b-83ab-a9a0da25be8a" alt="PaneJet" width="128">
+  <img src="macos/Assets.xcassets/AppIconImage.imageset/macOS-AppIcon-256px-128pt@2x.png" alt="PaneJet" width="128">
 </p>
 
 <h1 align="center">PaneJet</h1>
@@ -49,8 +49,8 @@
 
 ## 项目来源与开发
 
-PaneJet 原名 GhosttyCN，基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发，
-原生设置的侧栏图标来自 [Ghostty Config](https://github.com/zerebos/ghostty-config)。感谢上游项目及贡献者。
+PaneJet 原名 GhosttyCN，基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
+原生设置图标改编自 [Reicon](https://github.com/dqev/reicon)，见[图标授权与署名](macos/ThirdParty/reicon/Reicon-NOTICES.txt)。
 
 - [Ghostty 使用文档](https://ghostty.org/docs)
 - [开发说明](HACKING.md) · [贡献指南](CONTRIBUTING.md) · [许可证](LICENSE)

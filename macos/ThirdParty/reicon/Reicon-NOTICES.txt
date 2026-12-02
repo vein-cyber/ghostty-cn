@@ -1,0 +1,36 @@
+PaneJet settings icons adapted from Reicon
+https://github.com/dqev/reicon/tree/079eab01f9a783550ce9c3af8659a4e72edd3339
+
+Sidebar artwork (Duotone, except terminal-square in Outline):
+sidebar, terminal-square, clipboard-text, window, palette2, text, keyboard,
+mouse, settings. PaneJet recolored the artwork and applied rounded tiles.
+
+Navigation artwork (Outline, except x-circle in Filled):
+arrow-left2, arrow-right2, more-circle, search, x-circle.
+PaneJet adapted the artwork as macOS template images.
+
+Reicon credits Solar Icons by 480 Design and Zappicon for its base artwork.
+Solar Icons: https://solar-icons.vercel.app/
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+Zappicon: https://zappicon.com/
+
+MIT License
+
+Copyright (c) 2025 REICON
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

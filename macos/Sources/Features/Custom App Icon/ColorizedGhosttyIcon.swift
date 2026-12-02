@@ -4,18 +4,18 @@ struct ColorizedGhosttyIcon {
     /// The colors that make up the gradient of the screen.
     let screenColors: [NSColor]
 
-    /// The color of the ghost.
+    /// The color of the mark (stored under the legacy ghost color key).
     let ghostColor: NSColor
 
     /// The frame type to use
     let frame: Ghostty.MacOSIconFrame
 
-    /// Make a custom colorized ghostty icon.
+    /// Make a colorized PaneJet icon.
     func makeImage(in bundle: Bundle) -> NSImage? {
         // All of our layers (not in order)
         guard let screen = bundle.image(forResource: "CustomIconScreen") else { return nil }
         guard let screenMask = bundle.image(forResource: "CustomIconScreenMask") else { return nil }
-        guard let ghost = bundle.image(forResource: "CustomIconGhost") else { return nil }
+        guard let mark = bundle.image(forResource: "CustomIconMark") else { return nil }
         guard let crt = bundle.image(forResource: "CustomIconCRT") else { return nil }
         guard let gloss = bundle.image(forResource: "CustomIconGloss") else { return nil }
 
@@ -32,15 +32,15 @@ struct ColorizedGhosttyIcon {
         // to NSImage in NSImage+Extension.swift.
         let colors = screenColors.count == 1 ? screenColors + screenColors : screenColors
         guard let screenGradient = screenMask.gradient(colors: colors) else { return nil }
-        guard let tintedGhost = ghost.tint(color: ghostColor) else { return nil }
+        guard let tintedMark = mark.tint(color: ghostColor) else { return nil }
 
         // Combine our layers using the proper blending modes
         return.combine(images: [
             base,
             screen,
             screenGradient,
-            ghost,
-            tintedGhost,
+            mark,
+            tintedMark,
             crt,
             gloss,
         ], blendingModes: [
