@@ -57,7 +57,7 @@ PaneJet 在 macOS 上使用 `~/Library/Application Support/com.vein-cyber.paneje
 
 ## 项目来源与开发
 
-PaneJet 原名 GhosttyCN，基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
+PaneJet基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
 原生设置图标改编自 [Reicon](https://github.com/dqev/reicon)，见[图标授权与署名](macos/ThirdParty/reicon/Reicon-NOTICES.txt)。
 
 - [Ghostty 使用文档](https://ghostty.org/docs)
