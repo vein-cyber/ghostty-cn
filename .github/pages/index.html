@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta
+      name="description"
+      content="PaneJet 是一款原生 macOS 终端，内置本地与 SSH 文件侧栏，支持简体中文和可视化设置。"
+    />
+    <title>PaneJet · 原生 macOS 终端</title>
+    <link rel="icon" href="panejet.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand" href="./">
+        <img src="panejet.png" width="34" height="34" alt="" />
+        PaneJet
+      </a>
+      <nav aria-label="项目链接">
+        <a href="https://github.com/vein-cyber/panejet/releases">更新记录</a>
+        <a href="https://github.com/vein-cyber/panejet">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" aria-labelledby="headline">
+        <img class="app-icon" src="panejet.png" width="92" height="92" alt="" />
+        <h1 id="headline">终端与文件，<span>同一个窗口。</span></h1>
+        <p class="tagline">原生 macOS 终端，内置本地与 SSH 文件侧栏。</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/vein-cyber/panejet/releases/latest">
+            <span aria-hidden="true">↓</span> 下载 macOS 版
+          </a>
+          <a class="install-link" href="https://github.com/vein-cyber/panejet#下载与安装">
+            安装说明 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="compatibility">macOS 13+ <span aria-hidden="true">·</span> Apple Silicon 和 Intel</p>
+      </section>
+
+      <section class="demo" aria-label="界面演示">
+        <input class="demo-choice" type="radio" name="demo" id="show-terminal" checked />
+        <input class="demo-choice" type="radio" name="demo" id="show-settings" />
+        <div class="demo-switch">
+          <label for="show-terminal">终端与文件</label>
+          <label for="show-settings">原生设置</label>
+        </div>
+        <figure class="preview terminal-preview">
+          <div class="preview-stage">
+            <div class="terminal-window" aria-hidden="true">
+              <div class="window-bar">
+                <div class="traffic-lights"><i></i><i></i><i></i></div>
+                <span>PaneJet</span>
+                <div class="sidebar-symbol"></div>
+              </div>
+              <div class="window-content">
+                <div class="file-pane">
+                  <div class="pane-title">文件<span>↻</span></div>
+                  <div class="path">~/Projects/atlas</div>
+                  <ul class="files">
+                    <li><i class="folder"></i> <span>docs</span></li>
+                    <li class="selected"><i class="folder"></i> <span>src</span></li>
+                    <li><i class="folder"></i> <span>tests</span></li>
+                    <li><i class="file"></i> <span>README.md</span></li>
+                    <li><i class="file"></i> <span>package.json</span></li>
+                  </ul>
+                </div>
+                <div class="terminal-pane">
+                  <div>
+                    <span class="prompt">❯</span> <span class="command">git status --short</span>
+                  </div>
+                  <div class="output">
+                    <div><span class="modified">M</span> src/index.ts</div>
+                    <div><span class="modified">M</span> README.md</div>
+                  </div>
+                  <div><span class="prompt">❯</span> <span class="cursor"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>终端与文件侧栏示意</figcaption>
+        </figure>
+
+        <figure class="preview settings-preview">
+          <div class="preview-stage">
+            <div class="terminal-window settings-window">
+              <div class="window-bar">
+                <div class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>PaneJet 设置</span>
+              </div>
+              <div class="window-content">
+                <div class="settings-sidebar" aria-hidden="true">
+                  <span class="settings-search">搜索设置</span>
+                  <ul>
+                    <li>应用程序</li>
+                    <li>窗口</li>
+                    <li class="selected">颜色</li>
+                    <li>字体</li>
+                    <li>快捷键</li>
+                  </ul>
+                </div>
+                <div class="settings-pane">
+                  <h2>颜色</h2>
+                  <div class="theme-card">
+                    <div class="theme-row">
+                      <label for="demo-theme">主题</label>
+                      <select id="demo-theme" aria-describedby="theme-caption">
+                        <option value="mocha">Catppuccin Mocha</option>
+                        <option value="latte">Catppuccin Latte</option>
+                      </select>
+                    </div>
+                    <div class="theme-sample" aria-hidden="true">
+                      <div><span class="theme-prompt">❯</span> git status</div>
+                      <div><span class="theme-note">On branch</span> main</div>
+                      <div><span class="theme-prompt">❯</span> <span class="cursor"></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption id="theme-caption">切换主题，实时预览终端配色</figcaption>
+        </figure>
+      </section>
+
+      <section class="features" aria-label="主要功能">
+        <article>
+          <h2>本地与 SSH 文件</h2>
+          <p>侧栏跟随终端目录，可预览本地文件，也能上传和下载远程文件。</p>
+        </article>
+        <article>
+          <h2>简体中文与原生设置</h2>
+          <p>菜单跟随系统语言。在设置窗口调整主题、字体和快捷键。</p>
+        </article>
+        <article>
+          <h2>标签页与分屏</h2>
+          <p>在同一个窗口并排运行多个终端，或用标签页切换会话。</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <span>PaneJet</span>
+      <p>基于 <a href="https://github.com/ghostty-org/ghostty">Ghostty</a> 开发</p>
+    </footer>
+  </body>
+</html>
