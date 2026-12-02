@@ -311,6 +311,7 @@ jobs:
 
   deploy-appcast:
     needs: prepare-appcast
+    if: always() && needs.prepare-appcast.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
