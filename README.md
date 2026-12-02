@@ -5,60 +5,59 @@
 <h1 align="center">PaneJet</h1>
 
 <p align="center">
-  内置本地与 SSH 文件侧栏的原生 macOS 终端
-  <br>
-  简体中文界面 · 可视化设置 · 标签页与分屏
+  原生 macOS 终端，在同一窗口中浏览本地目录和管理 SSH 文件
 </p>
 
 <p align="center">
   <a href="https://github.com/vein-cyber/panejet/releases/latest">下载最新版</a>
   ·
   <a href="https://github.com/vein-cyber/panejet/releases">更新记录</a>
-  ·
-  <a href="https://ghostty.org/docs">使用文档</a>
 </p>
 
 ## 主要功能
 
-- **简体中文界面**：菜单、设置、提示和命令面板支持中文，跟随 macOS 语言设置。
-- **原生设置**：在 macOS 设置窗口搜索和编辑配置、主题与快捷键，实时预览外观，并可恢复最近 7 份配置备份。
-- **文件侧栏**：浏览本地及当前 SSH 主机的文件，自动跟随终端目录，支持预览、上传下载、新建、重命名和删除。
-- **原生终端体验**：支持多窗口、标签页、分屏，以及主题、终端字体和透明背景设置。
-- **应用内更新**：通过本仓库的 GitHub Release 获取更新，不会替换为官方原版。
-- **与原版并存**：可与 Ghostty 同时安装，终端配置、应用偏好和系统权限各自独立。
+- **终端工作区**支持多窗口、标签页和分屏，可自定义主题、字体、快捷键与窗口透明度。
+- **文件侧栏**可跟随当前终端的工作目录，浏览和预览本地与远程文件，并支持新建文件夹、重命名和删除。通过 SSH 连接时，可在侧栏上传和下载文件。
+- **可视化设置**支持搜索配置项、预览外观和恢复最近 7 份配置备份。
+- **简体中文界面**覆盖菜单、设置、提示和命令面板，跟随 macOS 的应用语言设置。
 
 ## 下载与安装
 
-支持 **macOS 13 及以上版本**，安装包同时适用于 Apple Silicon 和 Intel Mac。
+PaneJet 支持 **macOS 13 及以上版本**。通用版安装包适用于 Apple Silicon 和 Intel Mac。
 
-1. 在 [Releases](https://github.com/vein-cyber/panejet/releases/latest) 下载通用版 ZIP 并解压。
-2. 退出旧版，将 `PaneJet.app` 放入“应用程序”后打开。若手动从 GhosttyCN 升级，确认 PaneJet 可以正常打开后，即可移除旧的 `GhosttyCN.app`。
+1. 从 [GitHub Releases](https://github.com/vein-cyber/panejet/releases/latest) 下载 macOS 通用版 ZIP 并解压。
+2. 将 `PaneJet.app` 拖入“应用程序”文件夹，然后打开。手动更新时，先退出正在运行的应用，再替换应用文件。
 
-应用未经过 Apple 公证，首次启动若被拦截，请在“系统设置 → 隐私与安全性”中确认打开。
-后续可通过“PaneJet → 检查更新”升级；`v0.2.x` 用户需手动安装一次。
+安装包未经过 Apple 公证。首次打开时若被 macOS 拦截，可在“系统设置 → 隐私与安全性”中选择“仍要打开”。
 
-从 GhosttyCN 应用内升级后，Finder 中的文件可能仍叫 `GhosttyCN.app`。如需统一文件名，退出应用后可将它改为 `PaneJet.app`。
-
-请从本仓库下载；Ghostty 官方下载页面提供的是原版，不包含本项目的增强功能。
+后续可通过“PaneJet → 检查更新”升级。从 `v0.2.x` 升级时，需按上述步骤手动安装一次。
 
 ## 快速使用
 
-- **打开设置**：按 `⌘,` 或选择“PaneJet → 设置”，修改后点击“应用并重新加载”；也可编辑原始配置。
-- **打开文件侧栏**：点击窗口右上角的侧栏图标，或选择“显示 → 文件管理”。支持左右放置、调整宽度，并保存偏好。
-- **切换中文**：在“系统设置 → 通用 → 语言与地区 → 应用程序”中为 PaneJet 选择“简体中文”，退出并重新启动后生效。
+- 按 `⌘,` 打开设置，修改后点击“保存并重新加载”。也可在设置窗口的更多菜单中选择“打开配置文件”。
+- 点击窗口右上角的侧栏按钮，或选择“显示 → 文件管理”。侧栏可放在窗口左侧或右侧，并可调整宽度。
+- 在终端中用 `ssh` 连接远程主机后，可在侧栏浏览远程文件。远程目录跟随依赖远程 shell 报告当前目录，自动设置支持 Bash 4 及以上版本和 Zsh。没有目录报告时，仍可在已连接的侧栏中手动浏览和传输文件。
+- 如需单独为 PaneJet 选择简体中文，在“系统设置 → 通用 → 语言与地区 → 应用程序”中设置语言，然后重新启动 PaneJet。
 
-### 配置文件
+### 配置文件与命令
 
-PaneJet 在 macOS 上使用 `~/Library/Application Support/com.vein-cyber.panejet/config.panejet`，也读取 `$XDG_CONFIG_HOME/panejet/config.panejet`（通常是 `~/.config/panejet/config.panejet`）。两处同时存在时，Application Support 的配置后加载。自定义主题放在 `$XDG_CONFIG_HOME/panejet/themes`。
+PaneJet 按以下顺序读取配置。两处都设定了同一个配置项时，Application Support 中的值优先。
 
-首次使用独立配置时，PaneJet 会从对应的旧 Ghostty 目录复制配置和自定义文件，并将导入的主配置命名为 `config.panejet`。若 PaneJet 的目标目录已经存在，就沿用该目录。指向文件的符号链接会复制为独立文件，指向目录的符号链接需要手动处理。若配置明确引用目录外的文件，仍会按配置中的路径读取。
+1. `$XDG_CONFIG_HOME/panejet/config.panejet`，默认是 `~/.config/panejet/config.panejet`
+2. `~/Library/Application Support/com.vein-cyber.panejet/config.panejet`
 
-如果目标目录尚不存在且迁移失败，PaneJet 会暂时读取对应位置的旧配置。可视化设置与 `+edit-config` 继续使用 PaneJet 的独立路径。
+自定义主题放在 `$XDG_CONFIG_HOME/panejet/themes`，默认是 `~/.config/panejet/themes`。升级后，如果目标配置目录尚未创建，PaneJet 会尝试导入旧配置和自定义主题。
 
-## 项目来源与开发
+从终端编辑配置时，可调用应用包内的命令：
 
-PaneJet基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发。
-原生设置图标改编自 [Reicon](https://github.com/dqev/reicon)，见[图标授权与署名](macos/ThirdParty/reicon/Reicon-NOTICES.txt)。
+```sh
+/Applications/PaneJet.app/Contents/MacOS/ghostty +edit-config
+```
 
-- [Ghostty 使用文档](https://ghostty.org/docs)
-- [开发说明](HACKING.md) · [贡献指南](CONTRIBUTING.md) · [许可证](LICENSE)
+命令使用 `$VISUAL` 或 `$EDITOR` 指定的编辑器。保存后，在 PaneJet 中选择“重新加载配置”使修改生效。
+
+## 许可证与署名
+
+PaneJet 基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发，项目采用 [MIT 许可证](LICENSE)。
+
+设置界面图标改编自 [Reicon](https://github.com/dqev/reicon)，详见[第三方授权与署名](macos/ThirdParty/reicon/Reicon-NOTICES.txt)。
