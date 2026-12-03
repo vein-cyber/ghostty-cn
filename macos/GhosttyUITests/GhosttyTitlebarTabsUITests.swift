@@ -15,13 +15,20 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
             """
             macos-titlebar-style = tabs
             title = "GhosttyTitlebarTabsUITests"
+            window-save-state = never
             """
         )
     }
 
+    private func titlebarApplication() throws -> XCUIApplication {
+        let app = try ghosttyApplication(defaultsSuite: "PaneJet.TitlebarTabs." + UUID().uuidString)
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        return app
+    }
+
     @MainActor
     func testCustomTitlebar() throws {
-        let app = try ghosttyApplication()
+        let app = try titlebarApplication()
         app.launch()
         // create a split
         app.groups["Terminal pane"].typeKey("d", modifierFlags: .command)
@@ -35,7 +42,7 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
 
     @MainActor
     func testTabsGeometryInNormalWindow() throws {
-        let app = try ghosttyApplication()
+        let app = try titlebarApplication()
         app.launch()
         app.groups["Terminal pane"].typeKey("t", modifierFlags: .command)
         XCTAssertEqual(app.tabs.count, 2, "There should be 2 tabs")
@@ -44,7 +51,7 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
 
     @MainActor
     func testTabsGeometryInFullscreen() throws {
-        let app = try ghosttyApplication()
+        let app = try titlebarApplication()
         app.launch()
         app.typeKey("f", modifierFlags: [.command, .control])
         // using app to type ⌘+t might not be able to create tabs
@@ -55,7 +62,7 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
 
     @MainActor
     func testTabsGeometryAfterMovingTabs() throws {
-        let app = try ghosttyApplication()
+        let app = try titlebarApplication()
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 1), "Main window should exist")
         // create another 2 tabs
@@ -93,7 +100,7 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
 
     @MainActor
     func testTabsGeometryAfterMergingAllWindows() throws {
-        let app = try ghosttyApplication()
+        let app = try titlebarApplication()
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 1), "Main window should exist")
 
