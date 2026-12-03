@@ -46,6 +46,10 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
     /// changes in the list.
     private var tabWindowsHash: Int = 0
 
+    private(set) lazy var verticalTabList = VerticalTabListModel()
+    @Published private(set) var tabBarPosition = TerminalTabBarPosition.preferred()
+    private var hintedWindows: [Weak<TerminalWindow>] = []
+
     /// The initial window presentation is deferred by one runloop turn in a few places so
     /// AppKit can settle tab/window state first. Close actions must cancel it to avoid
     /// re-showing a tab/window that was already closed.
@@ -593,26 +597,36 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
     /// changes, when a window is closed, and when tabs are reordered
     /// with the mouse.
     func relabelTabs() {
+        (window as? TerminalWindow)?.refreshTitlebarTabStrip()
         // We only listen for frame changes if we have more than 1 window,
         // otherwise the accessory view doesn't matter.
-        tabListenForFrame = window?.tabbedWindows?.count ?? 0 > 1
-
-        if let windows = window?.tabbedWindows as? [TerminalWindow] {
-            for (tab, window) in zip(1..., windows) {
-                // We need to clear any windows beyond this because they have had
-                // a keyEquivalent set previously.
-                guard tab <= 9 else {
-                    window.keyEquivalent = ""
-                    continue
-                }
-
-                if let equiv = ghostty.config.keyboardShortcut(for: "goto_tab:\(tab)") {
-                    window.keyEquivalent = "\(equiv)"
-                } else {
-                    window.keyEquivalent = ""
-                }
-            }
+        let windows = tabWindows
+        tabListenForFrame = windows.count > 1
+        for (index, window) in windows.enumerated() {
+            window.keyEquivalent = windows.count > 1
+                ? ghostty.config.keyboardShortcut(for: "goto_tab:\(index + 1)").map { "\($0)" }
+                : nil
         }
+        refreshVerticalTabList()
+    }
+
+    private var tabWindows: [TerminalWindow] {
+        guard let window = window as? TerminalWindow else { return [] }
+        return (window.tabGroup?.windows ?? [window]).compactMap { $0 as? TerminalWindow }
+    }
+
+    func showTabShortcutHints(_ visible: Bool) {
+        hintedWindows.forEach { $0.value?.showsTabShortcutHint = false }
+        hintedWindows.removeAll()
+        if visible {
+            relabelTabs()
+            let windows = tabWindows
+            for window in windows {
+                window.showsTabShortcutHint = true
+            }
+            hintedWindows = windows.map { Weak($0) }
+        }
+        verticalTabList.showsShortcutHints = visible
     }
 
     private func fixTabBar() {
@@ -1096,6 +1110,12 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
         super.windowDidLoad()
         guard let window else { return }
 
+        let center = NotificationCenter.default
+        for name in [NSWindow.didEnterFullScreenNotification, NSWindow.didExitFullScreenNotification] {
+            center.addObserver(self, selector: #selector(syncTabBarPosition), name: name, object: window)
+        }
+        syncTabBarPosition()
+
         // I copy this because we may change the source in the future but also because
         // I regularly audit our codebase for "ghostty.config" access because generally
         // you shouldn't use it. Its safe in this case because for a new window we should
@@ -1266,8 +1286,33 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
 
     override func windowDidBecomeKey(_ notification: Notification) {
         super.windowDidBecomeKey(notification)
+        syncTabBarPosition()
         self.relabelTabs()
         self.fixTabBar()
+    }
+
+    override func windowDidResignKey(_ notification: Notification) {
+        super.windowDidResignKey(notification)
+        (NSApp.delegate as? AppDelegate)?.cancelTabShortcutHold()
+    }
+
+    @objc private func syncTabBarPosition() {
+        let position = TerminalTabBarPosition.preferred()
+        if tabBarPosition != position { tabBarPosition = position }
+        (window as? TerminalWindow)?.syncNativeTabBarVisibility()
+        refreshVerticalTabList()
+    }
+
+    func refreshVerticalTabList() {
+        verticalTabList.attach(to: tabBarPosition == .left ? window : nil)
+    }
+
+    @IBAction func toggleVerticalTabs(_ sender: Any?) {
+        let position: TerminalTabBarPosition = TerminalTabBarPosition.preferred() == .left ? .top : .left
+        UserDefaults.ghostty.set(position.rawValue, forKey: TerminalTabBarPosition.key)
+        for window in NSApp.windows {
+            (window.windowController as? TerminalController)?.syncTabBarPosition()
+        }
     }
 
     override func windowDidMove(_ notification: Notification) {
@@ -1285,6 +1330,7 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
         LastWindowPosition.shared.save(window)
 
         if let window = self.window as? TerminalWindow {
+            window.refreshTitlebarTabStrip()
             // Expand the title frame to new width.
             // This is needed because when the new window size becomes bigger,
             // window's title will be clipped again.
@@ -1748,6 +1794,10 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
 extension TerminalController {
     override func validateMenuItem(_ item: NSMenuItem) -> Bool {
         switch item.action {
+        case #selector(toggleVerticalTabs):
+            item.state = TerminalTabBarPosition.preferred() == .left ? .on : .off
+            return true
+
         case #selector(closeTabsOnTheRight):
             guard let window, let tabGroup = window.tabGroup else { return false }
             guard let currentIndex = tabGroup.windows.firstIndex(of: window) else { return false }

@@ -5,6 +5,7 @@ class TitlebarTabsVenturaTerminalWindow: TerminalWindow {
     /// Titlebar tabs can't support the update accessory because of the way we layout
     /// the native tabs back into the menu bar.
     override var supportsUpdateAccessory: Bool { false }
+    override var usesCustomTitlebarTabLayout: Bool { titlebarTabs }
 
     /// This is used to determine if certain elements should be drawn light or dark and should
     /// be updated whenever the window background color or surrounding elements changes.
@@ -340,6 +341,13 @@ class TitlebarTabsVenturaTerminalWindow: TerminalWindow {
         }
     }
 
+    override func nativeTabBarPositionDidChange() {
+        guard titlebarTabs, titlebarAccessoryViewControllers.contains(where: isTabBar) else { return }
+        windowButtonsBackdrop?.isHidden = usesVerticalTabs
+        windowDragHandle?.isHidden = usesVerticalTabs
+        (toolbar as? TerminalToolbar)?.titleIsHidden = !usesVerticalTabs
+    }
+
     // To be called immediately after the tab bar is disabled.
     private func resetCustomTabBarViews() {
         // Hide the window buttons backdrop.
@@ -362,7 +370,7 @@ class TitlebarTabsVenturaTerminalWindow: TerminalWindow {
 
         // The main title conflicts with titlebar tabs, so hide it
         if let toolbar = toolbar as? TerminalToolbar {
-            toolbar.titleIsHidden = true
+            toolbar.titleIsHidden = !usesVerticalTabs
         }
 
         // HACK: wait a tick before doing anything, to avoid edge cases during startup... :/
@@ -378,28 +386,26 @@ class TitlebarTabsVenturaTerminalWindow: TerminalWindow {
             }) else { return }
 
             self?.addWindowButtonsBackdrop(titlebarView: titlebarView, toolbarView: toolbarView)
-            guard let windowButtonsBackdrop = self?.windowButtonsBackdrop else { return }
 
             self?.addWindowDragHandle(titlebarView: titlebarView, toolbarView: toolbarView)
+            self?.nativeTabBarPositionDidChange()
 
-            accessoryClipView.translatesAutoresizingMaskIntoConstraints = false
-            accessoryClipView.leftAnchor.constraint(equalTo: windowButtonsBackdrop.rightAnchor).isActive = true
-            accessoryClipView.rightAnchor.constraint(equalTo: toolbarView.rightAnchor,
-                                                     constant: -(self?.fileBrowserTitlebarWidth ?? 0)).isActive = true
-            accessoryClipView.topAnchor.constraint(equalTo: toolbarView.topAnchor).isActive = true
-            accessoryClipView.heightAnchor.constraint(equalTo: toolbarView.heightAnchor).isActive = true
-            accessoryClipView.needsLayout = true
-
-            accessoryView.translatesAutoresizingMaskIntoConstraints = false
-            accessoryView.leftAnchor.constraint(equalTo: accessoryClipView.leftAnchor).isActive = true
-            accessoryView.rightAnchor.constraint(equalTo: accessoryClipView.rightAnchor).isActive = true
-            accessoryView.topAnchor.constraint(equalTo: accessoryClipView.topAnchor).isActive = true
-            accessoryView.heightAnchor.constraint(equalTo: accessoryClipView.heightAnchor).isActive = true
-            accessoryView.needsLayout = true
+            self?.refreshTitlebarTabStrip()
 
             self?.hideToolbarOverflowButton()
             self?.hideTitleBarSeparators()
         }
+    }
+
+    override func refreshTitlebarTabStrip() {
+        guard titlebarTabs,
+              let accessory = titlebarAccessoryViewControllers.first(where: isTabBar)?.view,
+              let clip = accessory.superview,
+              let toolbar = clip.superview?.firstDescendant(withClassName: "NSToolbarView") else { return }
+        titlebarTabStripLayout.apply(
+            to: clip, accessory: accessory, in: toolbar,
+            insets: NSEdgeInsets(top: 0, left: titlebarTabStripLeadingSpace, bottom: 0, right: titlebarTabStripTrailingSpace),
+            width: titlebarTabStripPreferredWidth)
     }
 
     private func addWindowButtonsBackdrop(titlebarView: NSView, toolbarView: NSView) {

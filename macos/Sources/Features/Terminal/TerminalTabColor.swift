@@ -181,5 +181,7 @@ private struct TabColorSwatch: View {
         }
         .buttonStyle(.plain)
         .help(color.localizedName)
+        .accessibilityLabel(color.localizedName)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

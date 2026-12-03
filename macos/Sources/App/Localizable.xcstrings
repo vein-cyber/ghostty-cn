@@ -5542,17 +5542,6 @@
         }
       }
     },
-    "Show file browser in new windows": {
-      "comment": "File browser appearance and SSH following",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新窗口默认显示文件管理"
-          }
-        }
-      }
-    },
     "SFTP folders are browsed independently of the terminal's remote working directory.": {
       "comment": "File browser appearance and SSH following",
       "localizations": {
@@ -5738,6 +5727,16 @@
             "value": "刷新文件"
           }
         }
+      }
+    },
+    "Hide hidden files": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "不显示隐藏文件" } }
+      }
+    },
+    "Show All Tabs": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示所有标签页" } }
       }
     },
     "Show hidden files": {
@@ -9592,6 +9591,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "青色"
+          }
+        }
+      }
+    },
+    "Move tabs to the left": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "将标签页移到左侧" } }
+      }
+    },
+    "Move tabs to the top": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "将标签页移到顶部" } }
+      }
+    },
+    "Tabs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签页"
           }
         }
       }

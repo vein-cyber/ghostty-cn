@@ -17,6 +17,8 @@ class AppDelegate: NSObject,
         category: String(describing: AppDelegate.self)
     )
 
+    @MainActor private lazy var tabShortcutHold = TabShortcutHold()
+
     enum Appearance {
         case system
         case light
@@ -259,8 +261,11 @@ class AppDelegate: NSObject,
         // Setup a local event monitor for app-level keyboard shortcuts. See
         // localEventHandler for more info why.
         _ = NSEvent.addLocalMonitorForEvents(
-            matching: [.keyDown],
-            handler: localEventHandler)
+            matching: [.flagsChanged, .keyDown, .leftMouseDown, .rightMouseDown]
+        ) { [weak self] event in
+            guard let self else { return event }
+            return MainActor.assumeIsolated { self.localEventHandler(event) }
+        }
 
         // Notifications
         NotificationCenter.default.addObserver(
@@ -381,7 +386,12 @@ class AppDelegate: NSObject,
         self.hiddenState = .init()
     }
 
+    func applicationDidResignActive(_ notification: Notification) {
+        tabShortcutHold.reset(to: NSEvent.modifierFlags)
+    }
+
     func applicationDidBecomeActive(_ notification: Notification) {
+        tabShortcutHold.reset(to: NSEvent.modifierFlags)
         // If we're back manually then clear the hidden state because macOS handles it.
         self.hiddenState = nil
 
@@ -630,14 +640,34 @@ class AppDelegate: NSObject,
 
     /// This handles events from the NSEvent.addLocalEventMonitor. We use this so we can get
     /// events without any terminal windows open.
+    @MainActor
     private func localEventHandler(_ event: NSEvent) -> NSEvent? {
-        return switch event.type {
+        switch event.type {
+        case .flagsChanged:
+            let controller = NSApp.keyWindow?.windowController as? TerminalController
+            if tabShortcutHold.modifiersChanged(event.modifierFlags, eligible: { controller != nil }),
+               let controller {
+                tabShortcutHold.start(while: { [weak controller] in
+                    guard let window = controller?.window, NSApp.isActive, window.isKeyWindow else { return false }
+                    // The system's application switcher consumes this key.
+                    return !CGEventSource.keyState(.combinedSessionState, key: 0x30)
+                }, visibility: { [weak controller] in controller?.showTabShortcutHints($0) })
+            }
+            return event
+
         case .keyDown:
-            localEventKeyDown(event)
+            tabShortcutHold.cancel()
+            return localEventKeyDown(event)
 
         default:
-            event
+            tabShortcutHold.cancel()
+            return event
         }
+    }
+
+    @MainActor
+    func cancelTabShortcutHold() {
+        tabShortcutHold.cancel()
     }
 
     private func localEventKeyDown(_ event: NSEvent) -> NSEvent? {

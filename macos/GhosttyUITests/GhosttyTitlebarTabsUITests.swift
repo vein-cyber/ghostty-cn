@@ -133,10 +133,8 @@ final class GhosttyTitlebarTabsUITests: GhosttyCustomConfigCase {
             previousTabHeight = currentTab.frame.height
 
             let titleFrame = currentTab.frame
-            let shortcutLabelFrame = window.staticTexts.element(matching: NSPredicate(format: "value CONTAINS[c] '⌘\(idx + 1)'")).firstMatch.frame
             let closeButtonFrame = closeTabButtons.element(boundBy: idx).frame
 
-            XCTAssertEqual(titleFrame.midY, shortcutLabelFrame.midY, accuracy: 1, "Tab title should be vertically centered with its shortcut label: \(titleFrame.midY) != \(shortcutLabelFrame.midY)")
             XCTAssertEqual(titleFrame.midY, closeButtonFrame.midY, accuracy: 1, "Tab title should be vertically centered with its close button: \(titleFrame.midY) != \(closeButtonFrame.midY)")
         }
     }

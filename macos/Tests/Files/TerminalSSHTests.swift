@@ -78,12 +78,13 @@ struct TerminalSSHTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         #expect(!FileBrowserPreferences.initiallyVisible(in: defaults))
-        defaults.set(true, forKey: FileBrowserPreferences.defaultVisibleKey)
-        defaults.set("right", forKey: FileBrowserPreferences.positionKey)
+        FileBrowserPreferences.saveVisibility(true, in: defaults)
+        defaults.set("right", forKey: "fileBrowser.position")
         let reopened = try #require(UserDefaults(suiteName: suite))
         #expect(FileBrowserPreferences.initiallyVisible(in: reopened))
-        #expect(reopened.string(forKey: FileBrowserPreferences.positionKey) == "right")
-        #expect(FileBrowserPreferences.Position.allCases.count == 2)
+        #expect(reopened.string(forKey: "fileBrowser.position") == "right")
+        FileBrowserPreferences.saveVisibility(false, in: reopened)
+        #expect(!FileBrowserPreferences.initiallyVisible(in: defaults))
     }
 
     @MainActor @Test func followsSSHAndReturnsToLocalOnExit() async throws {

@@ -173,6 +173,9 @@ struct NativeSetting: Identifiable {
             if ["1", "t", "T"].contains(value) { return "true" }
             if ["0", "f", "F"].contains(value) { return "false" }
         case .choice:
+            // Legacy files keep their value and still load through Ghostty. If
+            // the setting is edited, the corresponding appearance is Transparent.
+            if id == "macos-titlebar-style" && value == "tabs" { return "transparent" }
             if id == "copy-on-select" && value == "true" { return "primary" }
             if id == "copy-on-select" && value == "false" { return "none" }
         case .theme, .text, .literal, .mixed, .file, .directory:
@@ -276,7 +279,6 @@ struct NativeSetting: Identifiable {
         .init("macos-titlebar-style", .advanced, String(localized: "Title Bar Style"), choices: [
             .init("native", String(localized: "System")),
             .init("transparent", String(localized: "Transparent")),
-            .init("tabs", String(localized: "Tabs in Title Bar")),
             .init("hidden", String(localized: "Hidden")),
         ]),
         .init("macos-window-shadow", .advanced, String(localized: "Window Shadow"), format: .toggle),

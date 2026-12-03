@@ -54,8 +54,11 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
     /// The most recently focused surface, equal to `focusedSurface` when it is non-nil.
     @State private var lastFocusedSurface: Weak<Ghostty.SurfaceView>?
 
+    private var tabBarPosition: TerminalTabBarPosition {
+        (viewModel as? TerminalController)?.tabBarPosition ?? .top
+    }
+
     @StateObject private var fileBrowser = FileBrowserModel()
-    @AppStorage(FileBrowserPreferences.positionKey, store: .ghostty) private var fileBrowserPosition = "left"
     @AppStorage(FileBrowserPreferences.widthKey, store: .ghostty)
     private var fileBrowserWidth = FileBrowserPreferences.defaultWidth
 
@@ -88,9 +91,7 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
                         DebugBuildWarningView()
                     }
 
-                    FileBrowserSplitLayout(
-                        isVisible: viewModel.fileBrowserIsShowing, position: fileBrowserPosition,
-                        preferredWidth: $fileBrowserWidth, sidebar: fileBrowserPane, terminal: terminalPane)
+                    paneLayout
                 }
                 // Ignore safe area to extend up in to the titlebar region if we have the "hidden" titlebar style
                 .ignoresSafeArea(.container, edges: ghostty.config.macosTitlebarStyle == .hidden ? .top : [])
@@ -134,26 +135,48 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
         }
     }
 
+    private var paneLayout: some View {
+        let config = ghostty.config
+        let appearance = FileBrowserAppearance(
+            color: config.backgroundColor, opacity: config.backgroundOpacity,
+            usesWindowGlass: config.backgroundBlur.isGlassStyle && FileBrowserAppearance.windowGlassAvailable,
+            forceOpaque: viewModel.isBackgroundOpaque)
+        return terminalAndSidebars
+            .modifier(TerminalSidebarSurfaceAppearance(
+                surface: lastFocusedSurface?.value ?? focusedSurface,
+                forceOpaque: viewModel.isBackgroundOpaque, fallback: appearance))
+    }
+
+    private var terminalAndSidebars: some View {
+        GeometryReader { geometry in
+            let sidebarRoom = max(0, geometry.size.width - FileBrowserPreferences.minimumTerminalWidth - 1)
+            let tabRoom = viewModel.fileBrowserIsShowing ? sidebarRoom / 2 : sidebarRoom
+            let tabWidth = tabBarPosition == .left ? min(168, tabRoom) : 0
+            HStack(spacing: 0) {
+                if tabWidth > 0, let controller = viewModel as? TerminalController {
+                    VerticalTabList(model: controller.verticalTabList, controller: controller)
+                        .frame(width: tabWidth)
+                        .clipped()
+                }
+                FileBrowserSplitLayout(
+                    isVisible: viewModel.fileBrowserIsShowing,
+                    preferredWidth: $fileBrowserWidth, sidebar: fileBrowserPane, terminal: terminalPane)
+            }
+        }
+    }
+
     private var fileBrowserPane: some View {
         let controller = viewModel as? BaseTerminalController
         let hasTitlebarAction = (controller?.window as? TerminalWindow).map {
             $0.supportsFileBrowserAccessory && $0.styleMask.contains(.titled)
         } ?? false
-        let browser = FileBrowserView(model: fileBrowser, closeWithoutTitlebar: hasTitlebarAction ? nil : {
-            viewModel.fileBrowserIsShowing = false
-            if let surface = lastFocusedSurface?.value { surface.window?.makeFirstResponder(surface) }
-        })
-        return Group {
-            if let surface = lastFocusedSurface?.value ?? focusedSurface {
-                browser.modifier(FileBrowserSurfaceAppearance(surface: surface, forceOpaque: viewModel.isBackgroundOpaque))
-            } else {
-                let appearance = FileBrowserAppearance(
-                    color: ghostty.config.backgroundColor, opacity: ghostty.config.backgroundOpacity,
-                    usesWindowGlass: ghostty.config.backgroundBlur.isGlassStyle && FileBrowserAppearance.windowGlassAvailable,
-                    forceOpaque: viewModel.isBackgroundOpaque)
-                browser.background(Color(nsColor: appearance.background)).environment(\.colorScheme, appearance.colorScheme)
-            }
-        }
+        let browser = FileBrowserView(
+            model: fileBrowser,
+            closeWithoutTitlebar: hasTitlebarAction ? nil : {
+                viewModel.fileBrowserIsShowing = false
+                if let surface = lastFocusedSurface?.value { surface.window?.makeFirstResponder(surface) }
+            })
+        return browser.modifier(TerminalSidebarStyle())
     }
 
     private var terminalPane: some View {
