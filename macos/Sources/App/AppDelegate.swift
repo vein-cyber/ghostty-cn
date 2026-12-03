@@ -264,7 +264,7 @@ class AppDelegate: NSObject,
             matching: [.flagsChanged, .keyDown, .leftMouseDown, .rightMouseDown]
         ) { [weak self] event in
             guard let self else { return event }
-            return MainActor.assumeIsolated { self.localEventHandler(event) }
+            return self.localEventHandler(event)
         }
 
         // Notifications
