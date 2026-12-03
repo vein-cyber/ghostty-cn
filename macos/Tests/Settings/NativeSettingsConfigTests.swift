@@ -5,6 +5,12 @@ import Testing
 @testable import Ghostty
 
 struct NativeSettingsConfigTests {
+    @Test func titleBarSettingsKeepAppearanceChoicesAndReadLegacyTabs() throws {
+        let setting = try #require(NativeSetting.all.first { $0.id == "macos-titlebar-style" })
+        #expect(setting.choices.map(\.id) == ["native", "transparent", "hidden"])
+        #expect(setting.normalized("tabs") == "transparent")
+    }
+
     @MainActor @Test func changingIconStylePreservesInactiveCustomization() throws {
         try withTemporaryDirectory { directory in
             let url = directory.appendingPathComponent("config.ghostty")

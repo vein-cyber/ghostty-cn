@@ -4,8 +4,8 @@ import SwiftUI
 /// Only a completed user drag changes the persisted preference. Stable pane IDs
 /// keep the terminal and SFTP session alive when moving/hiding the browser.
 struct FileBrowserSplitLayout<Sidebar: View, Terminal: View>: View {
+    @Environment(\.terminalSidebarAppearance) private var appearance
     var isVisible: Bool
-    var position: String
     @Binding var preferredWidth: Double
     let sidebar: Sidebar
     let terminal: Terminal
@@ -24,16 +24,15 @@ struct FileBrowserSplitLayout<Sidebar: View, Terminal: View>: View {
                         sidebar
                             .frame(width: width, height: geometry.size.height)
                             .clipped()
-                            .offset(x: position == "right" ? terminalWidth + divider : 0)
+                            .offset(x: terminalWidth + divider)
                     } else {
                         terminal
                             .frame(width: terminalWidth, height: geometry.size.height)
-                            .offset(x: isVisible && position != "right" ? width + divider : 0)
                     }
                 }
                 if isVisible {
                     resizeHandle(available: geometry.size.width, width: width)
-                        .position(x: position == "right" ? terminalWidth + 0.5 : width + 0.5,
+                        .position(x: terminalWidth + 0.5,
                                   y: geometry.size.height / 2)
                 }
             }
@@ -41,13 +40,12 @@ struct FileBrowserSplitLayout<Sidebar: View, Terminal: View>: View {
             .coordinateSpace(name: "fileBrowserSplit")
         }
         .onChange(of: isVisible) { _ in resetDrag() }
-        .onChange(of: position) { _ in resetDrag() }
     }
 
     private func resizeHandle(available: Double, width: Double) -> some View {
         ZStack {
             Color.clear.contentShape(Rectangle())
-            Rectangle().fill(Color.primary.opacity(0.12)).frame(width: 1)
+            Rectangle().fill(appearance?.border ?? Color.primary.opacity(0.12)).frame(width: 1)
         }
         .frame(width: 9)
         .backport.pointerStyle(.resizeLeftRight)
@@ -58,8 +56,8 @@ struct FileBrowserSplitLayout<Sidebar: View, Terminal: View>: View {
         .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .named("fileBrowserSplit"))
             .onChanged { gesture in
                 if dragStart == nil { dragStart = width }
-                let delta = gesture.translation.width * (position == "right" ? -1 : 1)
-                dragWidth = FileBrowserPreferences.effectiveWidth((dragStart ?? width) + delta, available: available)
+                dragWidth = FileBrowserPreferences.effectiveWidth(
+                    (dragStart ?? width) - gesture.translation.width, available: available)
             }
             .onEnded { _ in
                 if let dragWidth { preferredWidth = FileBrowserPreferences.normalizedWidth(dragWidth) }

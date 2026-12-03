@@ -4,6 +4,7 @@ class HiddenTitlebarTerminalWindow: TerminalWindow {
     // No titlebar, we don't support accessories.
     override var supportsUpdateAccessory: Bool { false }
     override var supportsFileBrowserAccessory: Bool { false }
+    override var supportsTitlebarTabs: Bool { false }
 
     override func awakeFromNib() {
         super.awakeFromNib()

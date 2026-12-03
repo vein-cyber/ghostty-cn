@@ -57,7 +57,11 @@ class BaseTerminalController: NSWindowController,
     @Published var commandPaletteIsShowing: Bool = false
 
     @Published var fileBrowserIsShowing: Bool = FileBrowserPreferences.initiallyVisible() {
-        didSet { (window as? TerminalWindow)?.fileBrowserAccessory.sync(isVisible: fileBrowserIsShowing) }
+        didSet {
+            guard fileBrowserIsShowing != oldValue else { return }
+            FileBrowserPreferences.saveVisibility(fileBrowserIsShowing)
+            (window as? TerminalWindow)?.fileBrowserAccessory.sync(isVisible: fileBrowserIsShowing)
+        }
     }
 
     /// Set if the terminal view should show the update overlay.
@@ -389,6 +393,12 @@ class BaseTerminalController: NSWindowController,
         // since we'll never be able to show the modal.
         guard let window else {
             return .OK
+        }
+
+        if (window as? TerminalWindow)?.usesVerticalTabs == true,
+           let group = window.tabGroup, group.windows.count > 1, group.selectedWindow !== window {
+            group.selectedWindow = window
+            window.makeKeyAndOrderFront(nil)
         }
 
         // If we need confirmation by any, show one confirmation for all windows

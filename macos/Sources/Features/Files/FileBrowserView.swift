@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 /// A native, opt-in companion to the terminal. Navigating here never sends shell input.
 struct FileBrowserView: View {
+    @Environment(\.terminalSidebarAppearance) private var appearance
     @ObservedObject var model: FileBrowserModel
     private var closeWithoutTitlebar: (() -> Void)?
     @FocusState private var pathFocused: Bool
@@ -12,11 +13,11 @@ struct FileBrowserView: View {
     @State private var removing: BrowserFile?
     @State private var showsRemoteIntegration = false
     @State private var showsManualFallback = false
-    @AppStorage(FileBrowserPreferences.positionKey, store: .ghostty) private var position = "left"
-    @AppStorage(FileBrowserPreferences.defaultVisibleKey, store: .ghostty) private var defaultVisible = false
     @AppStorage(FileBrowserPreferences.showsHiddenKey) private var showsHidden = false
 
-    init(model: FileBrowserModel, closeWithoutTitlebar: (() -> Void)? = nil, preferences: UserDefaults = .ghostty) {
+    init(
+        model: FileBrowserModel, closeWithoutTitlebar: (() -> Void)? = nil, preferences: UserDefaults = FileBrowserPreferences.defaults
+    ) {
         self.model = model
         self.closeWithoutTitlebar = closeWithoutTitlebar
         _showsHidden = AppStorage(wrappedValue: false, FileBrowserPreferences.showsHiddenKey, store: preferences)
@@ -38,14 +39,14 @@ struct FileBrowserView: View {
                 HStack(spacing: 6) {
                     Image(systemName: icon(file)).symbolRenderingMode(.monochrome)
                         .font(.system(size: 13, weight: .regular)).frame(width: 16)
-                        .foregroundStyle(Color(nsColor: .secondaryLabelColor))
+                        .foregroundStyle(appearance?.secondaryText ?? Color(nsColor: .secondaryLabelColor))
                     Text(verbatim: file.name).lineLimit(1).truncationMode(.middle)
                         .font(.system(size: 13, weight: .regular))
-                        .foregroundStyle(Color(nsColor: .labelColor))
+                        .foregroundStyle(appearance?.text ?? Color(nsColor: .labelColor))
                     Spacer(minLength: 0)
                     if let size = file.displayedSize {
                         Text(verbatim: size)
-                            .font(.system(size: 11, weight: .regular)).foregroundStyle(Color(nsColor: .secondaryLabelColor))
+                            .font(.system(size: 11, weight: .regular)).foregroundStyle(appearance?.secondaryText ?? Color(nsColor: .secondaryLabelColor))
                     }
                 }
                 .frame(minHeight: 24)
@@ -55,7 +56,7 @@ struct FileBrowserView: View {
                 .accessibilityAction { model.activateFiles([file.id]) }
                 .listRowBackground(
                     RoundedRectangle(cornerRadius: 5)
-                        .fill(Color(nsColor: .labelColor).opacity(model.selectedFileID == file.id ? FileBrowserSelection.opacity : 0)))
+                        .fill(model.selectedFileID == file.id ? appearance?.selection ?? Color.primary.opacity(0.12) : .clear))
                 .listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                 .tag(file.id)
@@ -163,24 +164,18 @@ struct FileBrowserView: View {
                 Image(systemName: "arrow.clockwise").frame(width: 20, height: 24).contentShape(Rectangle())
             }
                 .help("Refresh files").accessibilityLabel("Refresh files").disabled(!model.canRefresh)
-            Menu {
-                Section("Sidebar position") {
-                    Button { position = "left" } label: {
-                        if position == "left" { Label("Left side", systemImage: "checkmark") } else { Text("Left side") }
-                    }
-                    Button { position = "right" } label: {
-                        if position == "right" { Label("Right side", systemImage: "checkmark") } else { Text("Right side") }
-                    }
-                }
-                Toggle("Show file browser in new windows", isOn: $defaultVisible)
-                Divider()
-                Toggle("Show hidden files", isOn: $showsHidden)
-            } label: { Image(systemName: "ellipsis").frame(width: 20, height: 24).contentShape(Rectangle()) }
-                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().disabled(model.busy)
-                .accessibilityLabel("File browser options")
+            let hiddenFilesAction = showsHidden ? String(localized: "Hide hidden files") : String(localized: "Show hidden files")
+            Button { showsHidden.toggle() } label: {
+                Image(systemName: showsHidden ? "eye" : "eye.slash")
+                    .frame(width: 20, height: 24).contentShape(Rectangle())
+            }
+            .help(hiddenFilesAction)
+            .accessibilityLabel(hiddenFilesAction)
+            .accessibilityAddTraits(showsHidden ? .isSelected : [])
+            .accessibilityIdentifier("fileBrowserHiddenFiles")
             // Hidden-titlebar and quick terminals have no window action to close the pane.
             if let closeWithoutTitlebar {
-                Button(action: closeWithoutTitlebar) { Image(systemName: position == "right" ? "sidebar.right" : "sidebar.left") }
+                Button(action: closeWithoutTitlebar) { Image(systemName: "sidebar.right") }
                     .help("Hide file browser")
             }
         }.buttonStyle(.plain).font(.system(size: 13, weight: .regular))

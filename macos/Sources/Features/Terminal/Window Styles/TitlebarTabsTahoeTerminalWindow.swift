@@ -12,6 +12,7 @@ class TitlebarTabsTahoeTerminalWindow: TransparentTitlebarTerminalWindow, NSTool
     /// Titlebar tabs can't support the update accessory because of the way we layout
     /// the native tabs back into the menu bar.
     override var supportsUpdateAccessory: Bool { false }
+    override var usesCustomTitlebarTabLayout: Bool { true }
 
     deinit {
         tabBarObserver = nil
@@ -133,8 +134,6 @@ class TitlebarTabsTahoeTerminalWindow: TransparentTitlebarTerminalWindow, NSTool
         }
     }
 
-    private var tabBarConstraints: [NSLayoutConstraint] = []
-
     /// Take the NSTabBar that is on the window and convert it into titlebar tabs.
     ///
     /// Let me explain more background on what is happening here. When a tab bar is created, only the
@@ -151,19 +150,21 @@ class TitlebarTabsTahoeTerminalWindow: TransparentTitlebarTerminalWindow, NSTool
     /// this function which is idempotent to call.
     ///
     /// There are more scenarios to look out for and they're documented within the method.
-    func setupTabBar() {
-        // We only want to setup the observer once
-        guard tabBarObserver == nil else { return }
+    override func nativeTabBarPositionDidChange() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.viewModel.hasTabBar = !self.usesVerticalTabs && self.tabBarView != nil
+        }
+        setupTabBar()
+    }
 
+    override func refreshTitlebarTabStrip() { setupTabBar() }
+
+    func setupTabBar() {
         guard
             let titlebarView,
             let tabBarView = self.tabBarView
         else { return }
-
-        // View model updates must happen on their own ticks.
-        DispatchQueue.main.async { [weak self] in
-            self?.viewModel.hasTabBar = true
-        }
 
         // Find our clip view
         // macOS 26: NSTitlebarAccessoryClipView
@@ -180,37 +181,16 @@ class TitlebarTabsTahoeTerminalWindow: TransparentTitlebarTerminalWindow, NSTool
             tabBarView.frame.size.height = newTabButton.frame.width
         }
 
-        // The container is the view that we'll constrain our tab bar within.
-        let container = toolbarView
+        titlebarTabStripLayout.apply(
+            to: clipView, accessory: accessoryView, in: toolbarView, insets: NSEdgeInsets(top: 2, left: titlebarTabStripLeadingSpace, bottom: 0, right: titlebarTabStripTrailingSpace),
+            width: titlebarTabStripPreferredWidth)
 
-        // The padding for the tab bar. If we're showing window buttons then
-        // we need to offset the window buttons.
-        let leftPadding: CGFloat = switch self.derivedConfig.macosWindowButtons {
-        case .hidden: 0
-        case .visible: 70
+        guard tabBarObserver == nil else { return }
+        // View model updates must happen on their own ticks.
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.viewModel.hasTabBar = !self.usesVerticalTabs
         }
-
-        // Constrain the accessory clip view (the parent of the accessory view
-        // usually that clips the children) to the container view.
-        clipView.translatesAutoresizingMaskIntoConstraints = false
-        accessoryView.translatesAutoresizingMaskIntoConstraints = false
-
-        // Setup all our constraints
-        NSLayoutConstraint.deactivate(tabBarConstraints)
-        tabBarConstraints = [
-            clipView.leftAnchor.constraint(equalTo: container.leftAnchor, constant: leftPadding),
-            clipView.rightAnchor.constraint(equalTo: container.rightAnchor, constant: -fileBrowserTitlebarWidth),
-            clipView.topAnchor.constraint(equalTo: container.topAnchor, constant: 2),
-            clipView.heightAnchor.constraint(equalTo: container.heightAnchor),
-            accessoryView.leftAnchor.constraint(equalTo: clipView.leftAnchor),
-            accessoryView.rightAnchor.constraint(equalTo: clipView.rightAnchor),
-            accessoryView.topAnchor.constraint(equalTo: clipView.topAnchor),
-            accessoryView.heightAnchor.constraint(equalTo: clipView.heightAnchor),
-        ]
-        NSLayoutConstraint.activate(tabBarConstraints)
-
-        clipView.needsLayout = true
-        accessoryView.needsLayout = true
 
         if #available(macOS 27.0, *) {
             // Add some delay to cover the case where:
@@ -251,8 +231,7 @@ class TitlebarTabsTahoeTerminalWindow: TransparentTitlebarTerminalWindow, NSTool
 
         // Clear our observations
         self.tabBarObserver = nil
-        NSLayoutConstraint.deactivate(tabBarConstraints)
-        tabBarConstraints = []
+        titlebarTabStripLayout.reset()
     }
 
     // MARK: NSToolbarDelegate

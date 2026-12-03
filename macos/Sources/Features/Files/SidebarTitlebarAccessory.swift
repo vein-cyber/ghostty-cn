@@ -1,23 +1,26 @@
 import AppKit
 
 /// A window-level action, not a tab: it remains available when the sidebar is closed.
-final class FileBrowserTitlebarAccessory: NSTitlebarAccessoryViewController {
+final class SidebarTitlebarAccessory: NSTitlebarAccessoryViewController {
     /// Keep the action clear of the native window corner; the inner gap is independent.
     static let outerInset: CGFloat = 16
     static let accessorySpacing: CGFloat = 12
     static let rowHeight: CGFloat = 32
     let button: NSButton
     private let action: () -> Void
-    private let preferences: UserDefaults
-    private var preferencesObserver: NSObjectProtocol?
-    private(set) var symbolName = ""
+    private let kind: Kind
+    private var tracksTitlebarClick = false
 
-    init(preferences: UserDefaults = .ghostty, action: @escaping () -> Void) {
-        self.preferences = preferences
+    enum Kind {
+        case files, tabs
+    }
+
+    init(kind: Kind = .files, action: @escaping () -> Void) {
+        self.kind = kind
         self.action = action
-        button = FileBrowserToggleButton(title: "", target: nil, action: nil)
+        button = SidebarToggleButton(title: "", target: nil, action: nil)
         super.init(nibName: nil, bundle: nil)
-        layoutAttribute = .right
+        layoutAttribute = kind == .files ? .right : .left
         button.setButtonType(.pushOnPushOff)
         button.bezelStyle = .accessoryBarAction
         button.isBordered = false
@@ -27,45 +30,61 @@ final class FileBrowserTitlebarAccessory: NSTitlebarAccessoryViewController {
         button.font = .systemFont(ofSize: FileBrowserButtonLayout.fontSize, weight: .regular)
         button.target = self
         button.action = #selector(toggle)
-        button.setAccessibilityIdentifier("fileBrowserToggle")
-        button.setAccessibilityLabel(String(localized: "File Browser"))
-        let width = button.fittingSize.width + Self.accessorySpacing + Self.outerInset
+        button.setAccessibilityIdentifier(kind == .files ? "fileBrowserToggle" : "verticalTabsToggle")
+        button.image = NSImage(systemSymbolName: kind == .files ? "sidebar.right" : "sidebar.left", accessibilityDescription: nil)
+        let leading: CGFloat = kind == .files ? Self.accessorySpacing : 4
+        let trailing: CGFloat = kind == .files ? Self.outerInset : 8
+        let width = button.fittingSize.width + leading + trailing
         // AppKit sizes this transparent container to its native titlebar row.
         view = NSView(frame: NSRect(x: 0, y: 0, width: width, height: Self.rowHeight))
         view.addSubview(button)
         button.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             button.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            button.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: Self.accessorySpacing),
-            button.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -Self.outerInset),
+            button.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: leading),
+            button.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -trailing),
             button.heightAnchor.constraint(equalToConstant: FileBrowserButtonLayout.height),
         ])
         sync(isVisible: false)
-        preferencesObserver = NotificationCenter.default.addObserver(
-            forName: UserDefaults.didChangeNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor [weak self] in self?.syncSymbol() }
-        }
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    deinit {
-        if let preferencesObserver { NotificationCenter.default.removeObserver(preferencesObserver) }
-    }
-
     func sync(isVisible: Bool) {
-        syncSymbol()
         button.state = isVisible ? .on : .off
-        button.toolTip = isVisible ? String(localized: "Hide file browser") : String(localized: "Show file browser")
+        button.setAccessibilityValue(NSNumber(value: isVisible))
+        let hint: String
+        switch kind {
+        case .files:
+            hint = isVisible ? String(localized: "Hide file browser") : String(localized: "Show file browser")
+            button.setAccessibilityLabel(String(localized: "File Browser"))
+        case .tabs:
+            hint = isVisible ? String(localized: "Move tabs to the top") : String(localized: "Move tabs to the left")
+            button.setAccessibilityLabel(hint)
+        }
+        button.toolTip = hint
+        button.setAccessibilityHelp(hint)
     }
 
-    private func syncSymbol() {
-        let name = preferences.string(forKey: FileBrowserPreferences.positionKey) == "right" ? "sidebar.right" : "sidebar.left"
-        guard symbolName != name else { return }
-        symbolName = name
-        button.image = NSImage(systemSymbolName: name, accessibilityDescription: nil)
-        button.needsDisplay = true
+    /// Embedded AppKit tabs can sit in front of the accessory's hit-test view.
+    /// Route clicks over this control only, and activate on release inside it.
+    func handleTitlebarMouseEvent(_ event: NSEvent) -> Bool {
+        guard event.type == .leftMouseDown || event.type == .leftMouseUp else { return false }
+        let wasTracking = tracksTitlebarClick
+        tracksTitlebarClick = false
+        guard let window = button.window, event.window === window,
+              button.isEnabled, !isHidden, !button.isHiddenOrHasHiddenAncestor else { return wasTracking }
+
+        // AppKit's titlebar alignment can report a slightly taller AX frame
+        // than the icon's button. Use the full height of its titlebar slot.
+        let rect = button.bounds.insetBy(dx: 0, dy: (FileBrowserButtonLayout.height - Self.rowHeight) / 2)
+        let inside = rect.contains(button.convert(event.locationInWindow, from: nil))
+        if event.type == .leftMouseDown {
+            tracksTitlebarClick = inside
+            return inside
+        }
+        if wasTracking && inside { button.performClick(nil) }
+        return wasTracking
     }
 
     @objc private func toggle() { action() }
@@ -85,7 +104,7 @@ struct FileBrowserButtonLayout {
     }
 }
 
-private final class FileBrowserToggleButton: NSButton {
+private final class SidebarToggleButton: NSButton {
     override var state: NSControl.StateValue {
         didSet { needsDisplay = true }
     }

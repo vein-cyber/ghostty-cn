@@ -66,32 +66,27 @@ struct FileBrowserLayoutTests {
         #expect(size.width == 28)
     }
 
-    @Test func iconOnlyButtonTracksSidebarPositionWithoutLosingItsState() async throws {
-        let suite = "GhosttyCN-Sidebar-Icon-" + UUID().uuidString
-        let preferences = try #require(UserDefaults(suiteName: suite))
-        defer { preferences.removePersistentDomain(forName: suite) }
-        let accessory = FileBrowserTitlebarAccessory(preferences: preferences) {}
-        accessory.sync(isVisible: true)
-        #expect(accessory.button.title.isEmpty)
-        #expect(accessory.button.accessibilityLabel() == String(localized: "File Browser"))
-        #expect(accessory.symbolName == "sidebar.left")
-        preferences.set("right", forKey: FileBrowserPreferences.positionKey)
-        let deadline = ContinuousClock.now + .seconds(2)
-        while accessory.symbolName != "sidebar.right", ContinuousClock.now < deadline {
-            try await Task.sleep(for: .milliseconds(10))
-        }
-        #expect(accessory.symbolName == "sidebar.right")
-        #expect(accessory.button.state == .on)
-        #expect(accessory.button.toolTip == String(localized: "Hide file browser"))
-        preferences.set("left", forKey: FileBrowserPreferences.positionKey)
-        accessory.sync(isVisible: false)
-        #expect(accessory.symbolName == "sidebar.left")
-        #expect(accessory.button.state == .off)
+    @Test func titlebarSidebarActionsKeepIndependentStates() {
+        let files = SidebarTitlebarAccessory {}
+        let tabs = SidebarTitlebarAccessory(kind: .tabs) {}
+        #expect(files.layoutAttribute == .right)
+        #expect(tabs.layoutAttribute == .left)
+        #expect(tabs.button.toolTip == String(localized: "Move tabs to the left"))
+        #expect(files.button.accessibilityLabel() == String(localized: "File Browser"))
+
+        files.sync(isVisible: true)
+        #expect(files.button.toolTip == String(localized: "Hide file browser"))
+        #expect(tabs.button.state == .off)
+        tabs.sync(isVisible: true)
+        files.sync(isVisible: false)
+        #expect((tabs.button.accessibilityValue() as? NSNumber)?.boolValue == true)
+        #expect(tabs.button.accessibilityLabel() == String(localized: "Move tabs to the top"))
+        #expect(files.button.state == .off)
     }
 
     @Test(arguments: [false, true])
     func fileButtonBackgroundRemainsTransparentInEveryState(light: Bool) async throws {
-        let accessory = FileBrowserTitlebarAccessory {}
+        let accessory = SidebarTitlebarAccessory {}
         let background = light ? NSColor(white: 0.94, alpha: 1) : NSColor(white: 0.13, alpha: 1)
         let host = NSView(frame: NSRect(x: 0, y: 0, width: 180, height: 60))
         host.wantsLayer = true
@@ -137,7 +132,7 @@ struct FileBrowserLayoutTests {
     @Test func titlebarButtonRemainsAvailableWhenTheSidebarCloses() throws {
         var visible = false
         var clicks = 0
-        let accessory = FileBrowserTitlebarAccessory { visible.toggle(); clicks += 1 }
+        let accessory = SidebarTitlebarAccessory { visible.toggle(); clicks += 1 }
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 500),
                               styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -183,6 +178,17 @@ struct FileBrowserLayoutTests {
                 #expect(window.updateAccessory.view.frame.width <= 1, "Idle updates must not reserve empty titlebar space")
             }
         }
+    }
+
+    @Test func preferredTitlebarWidthTracksTextAndCapsLargeGroups() {
+        let font = NSFont.systemFont(ofSize: 13)
+        let short = TitlebarTabStripLayout.preferredWidth(titles: ["one", "two"], font: font)
+        let long = TitlebarTabStripLayout.preferredWidth(
+            titles: ["An exceptionally long terminal title", "Another long title"], font: font)
+        let many = TitlebarTabStripLayout.preferredWidth(titles: Array(repeating: "tab", count: 20), font: font)
+        #expect(short == 286)
+        #expect(short < long)
+        #expect(many == TitlebarTabStripLayout.maximumWidth)
     }
 
     @Test(arguments: [false, true])
@@ -239,7 +245,7 @@ struct FileBrowserLayoutTests {
                 selected.contentView?.superview?.layoutSubtreeIfNeeded()
                 let accessory = selected.fileBrowserAccessory
                 #expect(selected.fileBrowserTitlebarWidth == FileBrowserButtonLayout.size.width +
-                        FileBrowserTitlebarAccessory.accessorySpacing + FileBrowserTitlebarAccessory.outerInset)
+                        SidebarTitlebarAccessory.accessorySpacing + SidebarTitlebarAccessory.outerInset)
                 let button = accessory.button.convert(accessory.button.bounds, to: nil)
                 #expect(button.maxX <= selected.frame.width)
                 #expect(button.maxX >= selected.frame.width - 40)
@@ -508,7 +514,7 @@ struct FileBrowserLayoutTests {
         #expect(FileBrowserPreferences.savedWidth(in: preferences) == 300)
         FileBrowserPreferences.saveWidth(417, in: preferences)
         for side in ["left", "right"] {
-            preferences.set(side, forKey: FileBrowserPreferences.positionKey)
+            preferences.set(side, forKey: "fileBrowser.position")
             let newWindow = try #require(UserDefaults(suiteName: suite))
             #expect(FileBrowserPreferences.savedWidth(in: newWindow) == 417)
             #expect(FileBrowserPreferences.effectiveWidth(417, available: 1000) == 417)
@@ -561,7 +567,7 @@ struct FileBrowserLayoutTests {
         model.selectedFileID = model.files.first?.id
         let background = light ? Color(red: 0.97, green: 0.95, blue: 0.91) : Color(red: 0.15, green: 0.11, blue: 0.18)
         let view = FileBrowserSplitLayout(
-            isVisible: true, position: light ? "right" : "left", preferredWidth: .constant(320),
+            isVisible: true, preferredWidth: .constant(320),
             sidebar: FileBrowserView(model: model).background(background),
             terminal: background.overlay(Text(verbatim: "❯  cd ~/Projects\n❯  ").font(.system(.body, design: .monospaced)).padding(), alignment: .topLeading))
             .environment(\.locale, Locale(identifier: "zh-Hans"))

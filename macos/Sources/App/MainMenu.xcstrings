@@ -1,6 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "pJT-VT-001.title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Vertical Tabs" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "垂直标签页" } }
+      }
+    },
     "cnF-LE-001.title": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "File Browser" } },

@@ -25,13 +25,17 @@ class TerminalWindow: NSWindow {
     /// Update notification UI in titlebar
     private(set) var updateAccessory = NSTitlebarAccessoryViewController()
 
-    private(set) lazy var fileBrowserAccessory = FileBrowserTitlebarAccessory { [weak self] in
+    private(set) lazy var fileBrowserAccessory = SidebarTitlebarAccessory { [weak self] in
         (self?.windowController as? BaseTerminalController)?.toggleFileBrowser(self)
+    }
+
+    private(set) lazy var verticalTabsAccessory = SidebarTitlebarAccessory(kind: .tabs) { [weak self] in
+        self?.terminalController?.toggleVerticalTabs(self)
     }
 
     /// Our tab styles manually lay tabs over the toolbar. Leave the persistent action unobstructed.
     var fileBrowserTitlebarWidth: CGFloat {
-        titlebarAccessoryViewControllers.contains(where: { $0 === fileBrowserAccessory }) ? fileBrowserAccessory.view.frame.width : 0
+        titlebarAccessoryViewControllers.contains { $0 === fileBrowserAccessory } ? fileBrowserAccessory.view.frame.width : 0
     }
 
     var supportsFileBrowserAccessory: Bool { true }
@@ -48,6 +52,12 @@ class TerminalWindow: NSWindow {
 
     /// Sets up our tab context menu
     private var tabMenuObserver: NSObjectProtocol?
+    private weak var hiddenNativeTabAccessory: NSTitlebarAccessoryViewController?
+    let titlebarTabStripLayout = TitlebarTabStripLayout()
+    var usesCustomTitlebarTabLayout: Bool { false }
+    var supportsTitlebarTabs: Bool { true }
+    private var previousTitleVisibility: NSWindow.TitleVisibility?
+    private(set) var usesVerticalTabs = false
 
     /// Handles inline tab title editing for this host window.
     private(set) lazy var tabTitleEditor = TabTitleEditor(
@@ -76,6 +86,8 @@ class TerminalWindow: NSWindow {
         didSet {
             guard tabColor != oldValue else { return }
             tabColorIndicator.rootView = TabColorIndicatorView(tabColor: tabColor)
+            let selected = tabGroup?.selectedWindow ?? self
+            (selected.windowController as? TerminalController)?.refreshVerticalTabList()
             invalidateRestorableState()
         }
     }
@@ -149,6 +161,9 @@ class TerminalWindow: NSWindow {
             if supportsFileBrowserAccessory {
                 addTitlebarAccessoryViewController(fileBrowserAccessory)
             }
+            if supportsTitlebarTabs {
+                addTitlebarAccessoryViewController(verticalTabsAccessory)
+            }
             resetZoomAccessory.layoutAttribute = .right
             resetZoomAccessory.view = NSHostingView(rootView: ResetZoomAccessoryView(
                 viewModel: viewModel,
@@ -187,8 +202,9 @@ class TerminalWindow: NSWindow {
     }
 
     func makeUpdateAccessoryView(model: UpdateViewModel) -> NSView {
-        UpdateAccessoryContainer(model: model,
-                                 trailingInset: supportsFileBrowserAccessory ? 0 : FileBrowserTitlebarAccessory.outerInset)
+        UpdateAccessoryContainer(
+            model: model, trailingInset: supportsFileBrowserAccessory ? 0 : SidebarTitlebarAccessory.outerInset
+        ) { [weak self] in self?.refreshTitlebarTabStrip() }
     }
 
     // Both of these must be true for windows without decorations to be able to
@@ -196,7 +212,28 @@ class TerminalWindow: NSWindow {
     override var canBecomeKey: Bool { return true }
     override var canBecomeMain: Bool { return true }
 
+    override func update() {
+        super.update()
+        updateNativeTabTitles()
+    }
+
     override func sendEvent(_ event: NSEvent) {
+        let isContextClick = event.type == .rightMouseDown ||
+            (event.type == .leftMouseDown && event.modifierFlags.contains(.control))
+        if usesVerticalTabs, let contentView {
+            if isContextClick {
+                if VerticalTabRowAnchor.showMenu(for: event, in: contentView) { return }
+            } else if event.type == .leftMouseDown, event.clickCount == 2 {
+                // The first click may have selected another NSWindow in the tab group.
+                let selected = tabGroup?.selectedWindow ?? self
+                let point = selected.convertPoint(fromScreen: convertPoint(toScreen: event.locationInWindow))
+                if let root = selected.contentView, VerticalTabRowAnchor.rename(at: point, in: root) { return }
+            }
+        }
+        if usesCustomTitlebarTabLayout {
+            if supportsFileBrowserAccessory, fileBrowserAccessory.handleTitlebarMouseEvent(event) { return }
+            if supportsTitlebarTabs, verticalTabsAccessory.handleTitlebarMouseEvent(event) { return }
+        }
         if tabTitleEditor.handleMouseDown(event) {
             return
         }
@@ -227,6 +264,8 @@ class TerminalWindow: NSWindow {
 
     override func becomeMain() {
         super.becomeMain()
+        syncNativeTabBarVisibility()
+        refreshTitlebarTabStrip()
 
         // Its possible we miss the accessory titlebar call so we check again
         // whenever the window becomes main. Both of these are idempotent.
@@ -250,11 +289,12 @@ class TerminalWindow: NSWindow {
 
     @objc private func renameTabFromContextMenu(_ sender: NSMenuItem) {
         let targetWindow = sender.representedObject as? NSWindow ?? self
-        if beginInlineTabTitleEdit(for: targetWindow) {
+        if !usesVerticalTabs, beginInlineTabTitleEdit(for: targetWindow) {
             return
         }
 
         guard let targetController = targetWindow.windowController as? BaseTerminalController else { return }
+        if usesVerticalTabs { targetWindow.makeKeyAndOrderFront(nil) }
         targetController.promptTabTitle()
     }
 
@@ -269,24 +309,103 @@ class TerminalWindow: NSWindow {
     }
 
     override func addTitlebarAccessoryViewController(_ childViewController: NSTitlebarAccessoryViewController) {
-        super.addTitlebarAccessoryViewController(childViewController)
-
-        // Tab bar is attached as a titlebar accessory view controller (layout bottom). We
-        // can detect when it is shown or hidden by overriding add/remove and searching for
-        // it. This has been verified to work on macOS 12 to 26
-        if isTabBar(childViewController) {
+        let isNativeTabs = isTabBar(childViewController)
+        if isNativeTabs {
             childViewController.identifier = Self.tabBarIdentifier
-            tabBarDidAppear()
+            if supportsTitlebarTabs && styleMask.contains(.titled) {
+                childViewController.layoutAttribute = .right
+            }
         }
+        super.addTitlebarAccessoryViewController(childViewController)
+        guard isNativeTabs else { return }
+        syncNativeTabBarVisibility()
+        terminalController?.refreshVerticalTabList()
+        tabBarDidAppear()
+        DispatchQueue.main.async { [weak self] in self?.refreshTitlebarTabStrip() }
     }
 
     override func removeTitlebarAccessoryViewController(at index: Int) {
-        if let childViewController = titlebarAccessoryViewControllers[safe: index], isTabBar(childViewController) {
-            tabBarDidDisappear()
-        }
-
+        let isNativeTabs = titlebarAccessoryViewControllers[safe: index].map(isTabBar) ?? false
+        if isNativeTabs { tabBarDidDisappear() }
         super.removeTitlebarAccessoryViewController(at: index)
+        if isNativeTabs {
+            titlebarTabStripLayout.reset()
+            refreshTitlebarTabStrip()
+        }
     }
+
+    var titlebarTabStripPreferredWidth: CGFloat {
+        let windows = tabGroup?.windows ?? [self]
+        return TitlebarTabStripLayout.preferredWidth(
+            titles: windows.map { $0.tab.title }, font: titlebarFont ?? .systemFont(ofSize: 13))
+    }
+
+    var titlebarTabStripTrailingSpace: CGFloat {
+        titlebarAccessoryViewControllers.reduce(CGFloat.zero) { width, item in
+            guard item.layoutAttribute == .right, !item.isHidden, !isTabBar(item) else { return width }
+            return width + item.view.frame.width
+        }
+    }
+
+    var titlebarTabStripLeadingSpace: CGFloat {
+        let controls = derivedConfig.macosWindowButtons == .hidden ? CGFloat.zero : TitlebarTabStripLayout.controlsSpace
+        let toggle = titlebarAccessoryViewControllers.contains { $0 === verticalTabsAccessory }
+        return controls + (toggle ? verticalTabsAccessory.view.frame.width : 0)
+    }
+
+    func refreshTitlebarTabStrip() {
+        guard !usesCustomTitlebarTabLayout else { return }
+        let embedded = titlebarAccessoryViewControllers.first { isTabBar($0) && $0.layoutAttribute == .right }
+        if embedded != nil && !usesVerticalTabs {
+            if previousTitleVisibility == nil { previousTitleVisibility = titleVisibility }
+            if titleVisibility != .hidden { titleVisibility = .hidden }
+        } else if let previousTitleVisibility {
+            titleVisibility = previousTitleVisibility
+            self.previousTitleVisibility = nil
+        }
+        guard let embedded, let clip = embedded.view.superview, let titlebarView,
+              clip.isDescendant(of: titlebarView) else { return }
+        let toolbar = titlebarView.firstDescendant(withClassName: "NSToolbarView") ?? titlebarView
+        titlebarTabStripLayout.apply(
+            to: clip, accessory: embedded.view, in: toolbar,
+            insets: NSEdgeInsets(top: 0, left: titlebarTabStripLeadingSpace, bottom: 0, right: titlebarTabStripTrailingSpace),
+            width: titlebarTabStripPreferredWidth)
+    }
+
+    func syncNativeTabBarVisibility() {
+        let position = terminalController == nil ? .top : TerminalTabBarPosition.preferred()
+        let changed = usesVerticalTabs != (position == .left)
+        usesVerticalTabs = position == .left
+        if supportsTitlebarTabs {
+            verticalTabsAccessory.sync(isVisible: usesVerticalTabs)
+        }
+        if usesVerticalTabs, let accessory = titlebarAccessoryViewControllers.first(where: isTabBar) {
+            accessory.identifier = Self.tabBarIdentifier
+            // Embedded tabs share the toolbar row. Keep their layout so AppKit does not
+            // force the tab bar's internal views into a zero-sized container.
+            hiddenNativeTabAccessory = accessory
+            let embedded = accessory.layoutAttribute == .right
+            if accessory.view.isHidden != embedded { accessory.view.isHidden = embedded }
+            if accessory.isHidden == embedded { accessory.isHidden = !embedded }
+        } else if let accessory = hiddenNativeTabAccessory {
+            hiddenNativeTabAccessory = nil
+            if titlebarAccessoryViewControllers.contains(where: { $0 === accessory }) {
+                accessory.view.isHidden = false
+                accessory.isHidden = false
+            }
+        }
+        if changed {
+            if usesVerticalTabs {
+                tabBarDidDisappear()
+            } else if tabBarView != nil {
+                tabBarDidAppear()
+            }
+            nativeTabBarPositionDidChange()
+        }
+        refreshTitlebarTabStrip()
+    }
+
+    func nativeTabBarPositionDidChange() {}
 
     // MARK: Tab Bar
 
@@ -319,6 +438,7 @@ class TerminalWindow: NSWindow {
     }
 
     private func tabBarDidAppear() {
+        guard !usesVerticalTabs else { return }
         // Remove our reset zoom accessory. For some reason having a SwiftUI
         // titlebar accessory causes our content view scaling to be wrong.
         // Removing it fixes it, we just need to remember to add it again later.
@@ -340,28 +460,34 @@ class TerminalWindow: NSWindow {
 
     // MARK: Tab Key Equivalents
 
-    var keyEquivalent: String? {
+    var showsTabShortcutHint = false {
         didSet {
-            // When our key equivalent is set, we must update the tab label.
-            guard let keyEquivalent else {
-                keyEquivalentLabel.attributedStringValue = NSAttributedString()
-                return
-            }
-
-            keyEquivalentLabel.attributedStringValue = NSAttributedString(
-                string: "\(keyEquivalent) ",
-                attributes: [
-                    .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
-                    .foregroundColor: isKeyWindow ? NSColor.labelColor : NSColor.secondaryLabelColor,
-                ])
+            if oldValue != showsTabShortcutHint { updateTabShortcutHint() }
         }
     }
 
-    /// The label that has the key equivalent for tab views.
+    var keyEquivalent: String? {
+        didSet {
+            if oldValue != keyEquivalent { updateTabShortcutHint() }
+        }
+    }
+
+    private func updateTabShortcutHint() {
+        let visible = showsTabShortcutHint && keyEquivalent != nil
+        let color: NSColor = visible ? (isKeyWindow ? .labelColor : .secondaryLabelColor) : .clear
+        keyEquivalentLabel.attributedStringValue = NSAttributedString(
+            string: keyEquivalent.map { "\($0) " } ?? "",
+            attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize), .foregroundColor: color])
+        keyEquivalentLabel.setAccessibilityHidden(!visible)
+        keyEquivalentLabel.setAccessibilityIdentifier(visible ? "topTabShortcutHint" : nil)
+    }
+
+    /// Retaining the label in the stack keeps the width of the tab stable.
     private lazy var keyEquivalentLabel: NSTextField = {
         let label = NSTextField(labelWithAttributedString: NSAttributedString())
         label.setContentCompressionResistancePriority(.windowSizeStayPut, for: .horizontal)
         label.postsFrameChangedNotifications = true
+        label.setAccessibilityHidden(true)
         return label
     }()
 
@@ -402,6 +528,37 @@ class TerminalWindow: NSWindow {
 
     // MARK: Title Text
 
+    private func updateNativeTabTitles() {
+        guard !usesVerticalTabs, let windows = tabGroup?.windows, windows.count > 1 else { return }
+        let buttons = tabButtonsInVisualOrder()
+        guard buttons.count == windows.count else { return }
+
+        for (button, window) in zip(buttons, windows) {
+            let title = window.tab.title ?? window.title
+            guard !title.isEmpty,
+                  let label = button.descendants(withClassName: "NSTextField")
+                    .compactMap({ $0 as? NSTextField })
+                    .first(where: { !$0.isEditable && !$0.isHiddenOrHasHiddenAncestor && $0.stringValue == title })
+            else { continue }
+
+            // AppKit assigns tail truncation in the rendered label's paragraph style.
+            let text = label.attributedStringValue
+            let style = text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle
+            if style?.lineBreakMode != .byTruncatingMiddle {
+                let paragraph = style?.mutableCopy() as? NSMutableParagraphStyle ?? NSMutableParagraphStyle()
+                paragraph.lineBreakMode = .byTruncatingMiddle
+                let updated = NSMutableAttributedString(attributedString: text)
+                updated.addAttribute(.paragraphStyle, value: paragraph, range: NSRange(location: 0, length: updated.length))
+                label.attributedStringValue = updated
+            }
+            if label.lineBreakMode != .byTruncatingMiddle { label.lineBreakMode = .byTruncatingMiddle }
+
+            let naturalWidth = label.cell?.cellSize.width ?? text.size().width
+            let toolTip = naturalWidth > label.bounds.width + 0.5 ? window.tab.toolTip ?? title : nil
+            if button.toolTip != toolTip { button.toolTip = toolTip }
+        }
+    }
+
     override var title: String {
         didSet {
             // Whenever we change the window title we must also update our
@@ -410,6 +567,9 @@ class TerminalWindow: NSWindow {
             guard title != oldValue else { return }
 
             syncWindowTitleAppearance()
+            if let windows = tabbedWindows, windows.count > 1 {
+                (tabGroup?.selectedWindow as? TerminalWindow)?.refreshTitlebarTabStrip()
+            }
         }
     }
 
@@ -703,10 +863,12 @@ class TerminalWindow: NSWindow {
 private final class UpdateAccessoryContainer: NSStackView {
     private let pill: NonDraggableHostingView<TerminalWindow.UpdateAccessoryView>
     private var stateObserver: AnyCancellable?
+    private let onWidthChange: () -> Void
 
-    init(model: UpdateViewModel, trailingInset: CGFloat) {
+    init(model: UpdateViewModel, trailingInset: CGFloat, onWidthChange: @escaping () -> Void) {
+        self.onWidthChange = onWidthChange
         pill = NonDraggableHostingView(rootView: TerminalWindow.UpdateAccessoryView(model: model, trailingInset: trailingInset))
-        super.init(frame: NSRect(x: 0, y: 0, width: 0, height: FileBrowserTitlebarAccessory.rowHeight))
+        super.init(frame: NSRect(x: 0, y: 0, width: 0, height: SidebarTitlebarAccessory.rowHeight))
         // AppKit stretches this native container to its titlebar row. A hosting
         // view used directly would retain its short height at the row's bottom.
         orientation = .horizontal
@@ -725,8 +887,11 @@ private final class UpdateAccessoryContainer: NSStackView {
 
     private func syncWidth() {
         pill.layoutSubtreeIfNeeded()
-        setFrameSize(NSSize(width: pill.fittingSize.width, height: frame.height))
+        let width = pill.fittingSize.width
+        guard width != frame.width else { return }
+        setFrameSize(NSSize(width: width, height: frame.height))
         invalidateIntrinsicContentSize()
+        onWidthChange()
     }
 }
 
@@ -812,6 +977,38 @@ extension TerminalWindow {
     private static let tabColorSeparatorIdentifier = NSUserInterfaceItemIdentifier("com.mitchellh.ghostty.tabColorSeparator")
 
     private static let tabColorPaletteIdentifier = NSUserInterfaceItemIdentifier("com.mitchellh.ghostty.tabColorPalette")
+
+    func verticalTabContextMenu(for targetWindow: NSWindow) -> NSMenu? {
+        let windows = tabGroup?.windows ?? [self]
+        guard let target = targetWindow.windowController as? TerminalController,
+              let index = windows.firstIndex(of: targetWindow) else { return nil }
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+
+        func add(_ title: String, action: Selector, target: AnyObject, enabled: Bool = true, icon: String? = nil) {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.identifier = NSUserInterfaceItemIdentifier("verticalTabMenu.\(NSStringFromSelector(action))")
+            item.target = target
+            item.isEnabled = enabled
+            if let icon { item.setImageIfDesired(systemSymbolName: icon) }
+            menu.addItem(item)
+        }
+
+        let hasMultipleTabs = windows.count > 1
+        add(String(localized: "Close Tab"), action: #selector(TerminalController.closeTab(_:)),
+            target: target, icon: "xmark")
+        add(String(localized: "Close Other Tabs"), action: #selector(TerminalController.closeOtherTabs(_:)),
+            target: target, enabled: hasMultipleTabs, icon: "xmark")
+        add(String(localized: "Close Tabs to the Right"), action: #selector(TerminalController.closeTabsOnTheRight(_:)),
+            target: target, enabled: index + 1 < windows.count, icon: "xmark")
+        add(String(localized: "Move Tab to New Window"), action: #selector(NSWindow.moveTabToNewWindow(_:)),
+            target: targetWindow, enabled: hasMultipleTabs && !styleMask.contains(.fullScreen))
+        menu.addItem(.separator())
+        add(String(localized: "Show All Tabs"), action: #selector(NSWindow.toggleTabOverview(_:)),
+            target: self, enabled: hasMultipleTabs)
+        appendTabModifierSection(to: menu, target: target)
+        return menu
+    }
 
     func configureTabContextMenuIfNeeded(_ menu: NSMenu) {
         guard isTabContextMenu(menu) else { return }
