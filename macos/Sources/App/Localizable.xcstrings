@@ -5561,6 +5561,16 @@
         }
       }
     },
+    "Vertical tab bar width": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "垂直标签栏宽度" } }
+      }
+    },
+    "Drag to resize the tab bar. Double-click to reset its width.": {
+      "localizations": {
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拖动以调整标签栏宽度，双击恢复默认宽度。" } }
+      }
+    },
     "File browser width": {
       "comment": "File browser resize handle accessibility",
       "localizations": {

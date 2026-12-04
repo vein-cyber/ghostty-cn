@@ -60,7 +60,9 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
 
     @StateObject private var fileBrowser = FileBrowserModel()
     @AppStorage(FileBrowserPreferences.widthKey, store: .ghostty)
-    private var fileBrowserWidth = FileBrowserPreferences.defaultWidth
+    private var fileBrowserWidth = TerminalSidebar.files.defaultWidth
+    @AppStorage(TerminalSidebar.tabsWidthKey, store: .ghostty)
+    private var verticalTabsWidth = TerminalSidebar.tabs.defaultWidth
 
     // This seems like a crutch after switching from SwiftUI to AppKit lifecycle.
     @FocusState private var focused: Bool
@@ -148,20 +150,19 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
     }
 
     private var terminalAndSidebars: some View {
-        GeometryReader { geometry in
-            let sidebarRoom = max(0, geometry.size.width - FileBrowserPreferences.minimumTerminalWidth - 1)
-            let tabRoom = viewModel.fileBrowserIsShowing ? sidebarRoom / 2 : sidebarRoom
-            let tabWidth = tabBarPosition == .left ? min(168, tabRoom) : 0
-            HStack(spacing: 0) {
-                if tabWidth > 0, let controller = viewModel as? TerminalController {
-                    VerticalTabList(model: controller.verticalTabList, controller: controller)
-                        .frame(width: tabWidth)
-                        .clipped()
-                }
-                FileBrowserSplitLayout(
-                    isVisible: viewModel.fileBrowserIsShowing,
-                    preferredWidth: $fileBrowserWidth, sidebar: fileBrowserPane, terminal: terminalPane)
-            }
+        TerminalSidebarsLayout(
+            tabsVisible: tabBarPosition == .left,
+            filesVisible: viewModel.fileBrowserIsShowing,
+            tabsPreference: $verticalTabsWidth,
+            filesPreference: $fileBrowserWidth,
+            tabs: verticalTabsPane,
+            files: fileBrowserPane,
+            terminal: terminalPane)
+    }
+
+    @ViewBuilder private var verticalTabsPane: some View {
+        if let controller = viewModel as? TerminalController {
+            VerticalTabList(model: controller.verticalTabList, controller: controller)
         }
     }
 
