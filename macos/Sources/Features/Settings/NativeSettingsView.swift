@@ -46,6 +46,13 @@ final class SettingsController: NSWindowController {
 
 final class NativeSettingsModel: ObservableObject {
     struct ActiveShortcut {
+        private static let commonActions: Set<String> = [
+            "new_window", "new_tab", "close_surface", "close_tab", "close_window",
+            "previous_tab", "next_tab", "toggle_fullscreen", "toggle_quick_terminal", "toggle_command_palette",
+            "new_split", "copy_to_clipboard", "paste_from_clipboard", "start_search",
+            "increase_font_size", "decrease_font_size", "reset_font_size",
+        ]
+
         enum Group: CaseIterable {
             case global, window, application, tabsAndSplits, terminal, other
 
@@ -103,6 +110,13 @@ final class NativeSettingsModel: ObservableObject {
                 return .terminal
             }
             return .other
+        }
+
+        var isCommon: Bool {
+            guard actions.count == 1, !trigger.contains(">"), let action = actions.first?.split(separator: ":").first else {
+                return false
+            }
+            return Self.commonActions.contains(String(action))
         }
 
         var displayTrigger: String {
@@ -351,6 +365,18 @@ final class NativeSettingsModel: ObservableObject {
     }
 
     func reload() {
+        if hasChanges, let snapshot {
+            do {
+                try snapshot.assertUnchanged()
+                error = nil
+            } catch NativeSettingsConfig.EditError.changedOnDisk {
+                error = String(localized: "The configuration changed on disk. Revert unsaved changes before reloading.")
+            } catch {
+                self.error = String(localized: "Could not read the configuration: \(error.localizedDescription)")
+            }
+            return
+        }
+
         snapshot = nil
         draft = [:]
         repeated = [:]
@@ -466,31 +492,47 @@ final class NativeSettingsModel: ObservableObject {
 }
 
 private struct NativeSettingsView: View {
+    private typealias Category = NativeSettingsSection.Category
+
+    private enum FileSetting: String, CaseIterable, Identifiable {
+        case defaultVisible, showsHidden
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .defaultVisible: String(localized: "Show file browser in new windows")
+            case .showsHidden: String(localized: "Show hidden files")
+            }
+        }
+
+        func matches(_ query: String) -> Bool {
+            [title, Category.files.title, String(localized: "File Browser")].contains { $0.localizedStandardContains(query) }
+        }
+    }
+
     @ObservedObject var model: NativeSettingsModel
-    @State private var category = NativeSetting.Category.sidebarGroups.first?.first ?? .application
+    @AppStorage("nativeSettings.showAdvanced", store: .ghostty) private var showsAdvanced = false
+    @AppStorage(FileBrowserPreferences.defaultVisibleKey, store: .ghostty) private var fileBrowserDefaultVisible = false
+    @AppStorage(FileBrowserPreferences.showsHiddenKey, store: .ghostty) private var fileBrowserShowsHidden = false
+    @State private var category: Category = .appearance
     @State private var search = ""
     @State private var shortcutFilter = ""
-    @State private var back: [NativeSetting.Category] = []
-    @State private var forward: [NativeSetting.Category] = []
-    @State private var confirmDiscard = false
+    @State private var back: [Category] = []
+    @State private var forward: [Category] = []
+    @State private var revealedMatch: String?
     @State private var showBackups = false
     @State private var chooseTheme = false
     @State private var shortcutEditor: NativeShortcutEditor.Target?
 
     private var theme: NativeSettingsAppearance { model.appearance }
     private var query: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var matchesShortcuts: Bool {
-        query.isEmpty ? category == .shortcuts :
-            shortcutCategoryMatches || !filteredShortcuts.isEmpty
-    }
-
-    private var shortcutCategoryMatches: Bool {
-        NativeSetting.Category.shortcuts.title.localizedStandardContains(query) || "keybind".localizedStandardContains(query)
-    }
-
-    private var filteredShortcuts: [NativeSettingsModel.ActiveShortcut] {
-        guard !query.isEmpty, !shortcutCategoryMatches else { return model.displayedShortcuts }
-        return model.displayedShortcuts.filter { $0.matches(query) }
+    private var matchingShortcuts: [NativeSettingsModel.ActiveShortcut] {
+        if query.isEmpty && category != .shortcuts { return [] }
+        let filter = query.isEmpty ? shortcutFilter.trimmingCharacters(in: .whitespacesAndNewlines) : query
+        let matchesCategory = !query.isEmpty &&
+            [Category.shortcuts.title, "keybind"].contains { $0.localizedStandardContains(query) }
+        return model.displayedShortcuts.filter { filter.isEmpty || matchesCategory || $0.matches(filter) }
     }
 
     var body: some View {
@@ -511,8 +553,9 @@ private struct NativeSettingsView: View {
         .foregroundStyle(theme.foreground)
         .tint(theme.accent)
         .environment(\.colorScheme, theme.scheme)
-        .confirmationDialog("Discard unsaved settings?", isPresented: $confirmDiscard, titleVisibility: .visible) {
-            Button("Discard Changes", role: .destructive, action: model.reload)
+        .onChange(of: query) { _ in revealedMatch = nil }
+        .onChange(of: showsAdvanced) { enabled in
+            if !enabled { revealedMatch = nil }
         }
         .sheet(isPresented: $chooseTheme) {
             NativeThemePicker(appearance: theme,
@@ -561,16 +604,20 @@ private struct NativeSettingsView: View {
                 .font(.system(size: 16, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
+            Toggle("Show Advanced Settings", isOn: $showsAdvanced)
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .fixedSize()
+                .accessibilityLabel("Show Advanced Settings")
+                .accessibilityIdentifier("settings.showAdvanced")
             Menu {
                 Button("Open Configuration File", action: model.openConfigFile)
                     .help(model.snapshot?.url.path ?? "")
-                Button("Reload from Disk") {
-                    if model.hasChanges { confirmDiscard = true } else { model.reload() }
-                }
+                Button("Reload from Disk", action: model.reload)
                 Button("Restore Configuration from Backup…") { showBackups = true }
                     .disabled(model.snapshot == nil)
             } label: {
-                Image("settings-more", label: Text("Configuration Actions"))
+                configurationActionsIcon
                     .resizable()
                     .scaledToFit()
                     .frame(width: 19, height: 19)
@@ -580,39 +627,49 @@ private struct NativeSettingsView: View {
             .menuIndicator(.hidden)
             .fixedSize()
             .accessibilityLabel("Configuration Actions")
+            .accessibilityIdentifier("settings.configurationActions")
         }
         .padding(.horizontal, 19)
         .frame(height: 54)
     }
 
+    private var configurationActionsIcon: Image {
+        guard let source = NSImage(named: "settings-more") else { return Image("settings-more") }
+        let color = NSColor(theme.secondary)
+        // The borderless menu can display the asset without the SwiftUI label tint.
+        let tinted = NSImage(size: source.size, flipped: false) { bounds in
+            source.draw(in: bounds, from: .zero, operation: .sourceOver, fraction: 1)
+            color.setFill()
+            bounds.fill(using: .sourceAtop)
+            return true
+        }
+        return Image(nsImage: tinted).renderingMode(.original)
+    }
+
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 12) {
-            searchField("Search Settings", text: $search).padding(.horizontal, 12)
+            searchField("Search Settings", text: $search, identifier: "settings.search").padding(.horizontal, 12)
 
             ScrollView {
-                VStack(spacing: 11) {
-                    ForEach(NativeSetting.Category.sidebarGroups.indices, id: \.self) { group in
-                        VStack(spacing: 2) {
-                            ForEach(NativeSetting.Category.sidebarGroups[group]) { item in
-                                sidebarItem(item)
-                            }
-                        }
+                VStack(spacing: 2) {
+                    ForEach(Category.allCases) { item in
+                        sidebarItem(item)
                     }
                 }
                 .padding(.horizontal, 12)
             }
-
         }
         .padding(.top, 58)
         .frame(width: 202)
         .background(theme.sidebar)
     }
 
-    private func searchField(_ title: LocalizedStringKey, text: Binding<String>) -> some View {
+    private func searchField(_ title: LocalizedStringKey, text: Binding<String>, identifier: String) -> some View {
         HStack(spacing: 8) {
             navigationIcon("search", size: 16).foregroundStyle(theme.secondary)
             TextField(title, text: text, prompt: Text(title).foregroundColor(theme.secondary))
                 .textFieldStyle(.plain)
+                .accessibilityIdentifier(identifier)
             if !text.wrappedValue.isEmpty {
                 Button { text.wrappedValue = "" } label: { navigationIcon("clear", size: 15) }
                     .buttonStyle(.plain)
@@ -634,7 +691,7 @@ private struct NativeSettingsView: View {
             .accessibilityHidden(true)
     }
 
-    private func sidebarItem(_ item: NativeSetting.Category) -> some View {
+    private func sidebarItem(_ item: Category) -> some View {
         let selected = query.isEmpty && item == category
         return Button {
             if category != item {
@@ -645,7 +702,7 @@ private struct NativeSettingsView: View {
             search = ""
         } label: {
             HStack(spacing: 10) {
-                Image(item.artwork)
+                (item == .files ? Image(systemName: item.artwork) : Image(item.artwork))
                     .resizable()
                     .scaledToFit()
                     .frame(width: 21, height: 21)
@@ -660,68 +717,120 @@ private struct NativeSettingsView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("settings.category.\(item.rawValue)")
     }
 
     private var settings: some View {
-        let sections = NativeSettingsSection.all.filter { section in
-            query.isEmpty ? section.category == category :
-                matchesSection(section) || section.settings.contains { $0.matches(query) } || section.repeated.contains { matches($0, section: section) }
-        }
-        return Group {
-            if sections.isEmpty && !matchesShortcuts {
+        let results = NativeSettingsSection.results(for: category, query: query, showsAdvanced: showsAdvanced)
+        let files = FileSetting.allCases.filter { query.isEmpty ? category == .files : $0.matches(query) }
+        let shortcuts = matchingShortcuts
+        let visibleShortcuts = showsAdvanced ? shortcuts : shortcuts.filter(\.isCommon)
+        let hiddenShortcuts = query.isEmpty || showsAdvanced ? [] : shortcuts.filter { !$0.isCommon }
+        let hiddenCount = results.hidden.count + hiddenShortcuts.count
+        let firstHiddenMatch = results.hidden.first ?? hiddenShortcuts.first.map(shortcutID)
+        let showShortcuts = query.isEmpty ? category == .shortcuts : !visibleShortcuts.isEmpty
+        let hasResults = !results.visible.isEmpty || !files.isEmpty || showShortcuts
+
+        return VStack(alignment: .leading, spacing: 0) {
+            if hiddenCount > 0 {
+                Button {
+                    revealedMatch = firstHiddenMatch
+                    showsAdvanced = true
+                } label: {
+                    Label("Show Matching Advanced Settings (\(hiddenCount))", systemImage: "chevron.down.circle")
+                }
+                .accessibilityIdentifier("settings.revealAdvanced")
+                .padding(.horizontal, 20)
+                .padding(.bottom, 10)
+            }
+
+            if hasResults {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 22) {
+                            Color.clear.frame(height: 0).id("settings.top").accessibilityHidden(true)
+                                .padding(.bottom, -22)
+                            if showShortcuts { shortcutSettings(visibleShortcuts) }
+                            ForEach(results.visible, id: \.section.id) { result in
+                                sectionPanel(result.section, rows: result.rows)
+                                    .disabled(model.snapshot == nil)
+                            }
+                            if !files.isEmpty { fileSettings(files) }
+
+                            if !results.visible.isEmpty || showShortcuts {
+                                Text("The settings editor shows local values and built-in defaults. Included files and launch arguments can override these values.")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(theme.secondary)
+                                    .padding(.horizontal, 4)
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+                        .padding(.bottom, 22)
+                    }
+                    .id(category)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .safeAreaInset(edge: .top, spacing: 0) {
+                        if query.isEmpty && category == .appearance {
+                            NativeSettingsPreview(model: model, kind: .terminal)
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 8)
+                                .background(theme.background)
+                        }
+                    }
+                    .onAppear { scrollToRevealedMatch(using: proxy) }
+                    .onChange(of: revealedMatch) { _ in scrollToRevealedMatch(using: proxy) }
+                    .onChange(of: query) { _ in proxy.scrollTo("settings.top", anchor: .top) }
+                }
+            } else if hiddenCount == 0 {
                 Text("No settings found.")
                     .foregroundStyle(theme.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        if matchesShortcuts { shortcutSettings }
-                        ForEach(sections) { section in
-                            if !query.isEmpty, section.id == sections.first(where: { $0.category == section.category })?.id,
-                               let kind = sharedPreview(for: section.category) {
-                                NativeSettingsPreview(model: model, kind: kind)
-                            }
-                            sectionPanel(section)
-                                .disabled(model.snapshot == nil)
-                        }
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
 
-                        Text("The settings editor shows local values and built-in defaults. Included files and launch arguments can override these values.")
-                            .font(.system(size: 11))
-                            .foregroundStyle(theme.secondary)
-                            .padding(.horizontal, 4)
+    private func scrollToRevealedMatch(using proxy: ScrollViewProxy) {
+        if showsAdvanced, let revealedMatch {
+            proxy.scrollTo(revealedMatch, anchor: .top)
+        }
+    }
+
+    private func fileSettings(_ fields: [FileSetting]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(query.isEmpty ? String(localized: "File Browser") :
+                    "\(Category.files.title)  /  \(String(localized: "File Browser"))")
+                .font(.system(size: 15, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
+            card {
+                ForEach(fields) { field in
+                    if field != fields.first { rowRule }
+                    LabeledContent(field.title) {
+                        switch field {
+                        case .defaultVisible:
+                            Toggle(field.title, isOn: $fileBrowserDefaultVisible).labelsHidden()
+                        case .showsHidden:
+                            Toggle(field.title, isOn: $fileBrowserShowsHidden).labelsHidden()
+                        }
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 10)
-                    .padding(.bottom, 22)
+                    .accessibilityIdentifier("settings.files.\(field.id)")
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
                 }
-                .id(category)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .safeAreaInset(edge: .top, spacing: 0) {
-                    if query.isEmpty, let kind = sharedPreview(for: category) {
-                        NativeSettingsPreview(model: model, kind: kind)
-                            .padding(.horizontal, 20)
-                            .padding(.vertical, 8)
-                            .background(theme.background)
-                    }
-                }
+            }
+            if query.isEmpty {
+                Text("The file browser follows the active terminal when its working directory is available.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(theme.secondary)
             }
         }
     }
 
-    private func matches(_ field: NativeSettingsSection.Repeated, section: NativeSettingsSection) -> Bool {
-        [field.id, field.title, section.title, section.category.title, NativeSetting.activationHint(for: field.id) ?? ""]
-            .contains { $0.localizedStandardContains(query) }
-    }
-
-    private func matchesSection(_ section: NativeSettingsSection) -> Bool {
-        [section.title, section.note ?? ""].contains { $0.localizedStandardContains(query) }
-    }
-
-    private func sectionPanel(_ section: NativeSettingsSection) -> some View {
-        let showAll = query.isEmpty || matchesSection(section)
-        let entries = section.settings.filter { showAll || $0.matches(query) }
-        let repeated = section.repeated.filter { showAll || matches($0, section: section) }
-        return VStack(alignment: .leading, spacing: 8) {
+    private func sectionPanel(_ section: NativeSettingsSection, rows: NativeSettingsSection.Rows) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
             Text(query.isEmpty ? section.title : "\(section.category.title)  /  \(section.title)")
                 .font(.system(size: 15, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
@@ -730,67 +839,55 @@ private struct NativeSettingsView: View {
             }
 
             card {
-                if let iconStyle = section.settings.first, iconStyle.id == "macos-icon" {
-                    appIconPanel(style: iconStyle, entries: entries)
-                } else {
-                    sectionRows(section, entries: entries, repeated: repeated)
-                }
+                sectionRows(section, rows: rows)
             }
         }
     }
 
     @ViewBuilder
-    private func sectionRows(_ section: NativeSettingsSection, entries: [NativeSetting],
-                             repeated: [NativeSettingsSection.Repeated]) -> some View {
+    private func sectionRows(_ section: NativeSettingsSection, rows: NativeSettingsSection.Rows) -> some View {
         if section.keys.first == "background-blur" {
             NativeSettingsBackgroundPreview(model: model)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 11)
             rowRule
         } else if section.keys.first == "cursor-color" {
-            NativeSettingsPreview(model: model, kind: .cursor)
+            sectionPreview(.cursor)
+        } else if section.keys.first == "font-size" ||
+                    (!query.isEmpty && rows.ids.contains { $0.hasPrefix("font-") || $0.hasPrefix("adjust-") }) {
+            sectionPreview(.typography)
+        } else if section.keys.first == "theme" && !query.isEmpty {
+            sectionPreview(.terminal)
+        }
+        ForEach(rows.settings) { setting in
+            if setting.id != rows.settings.first?.id { rowRule }
+            if setting.id == "macos-icon" {
+                HStack(spacing: 10) {
+                    NativeAppIconPreview(model: model, icon: model.value(for: setting))
+                        .padding(.leading, 12)
+                        .padding(.vertical, 12)
+                    row(for: setting)
+                }
+                .id(setting.id)
+            } else {
+                row(for: setting)
+                    .id(setting.id)
+            }
+        }
+        ForEach(rows.repeated) { field in
+            if !rows.settings.isEmpty || field.id != rows.repeated.first?.id { rowRule }
+            repeatedRow(field)
+                .accessibilityIdentifier("settings.option.\(field.id)")
+                .id(field.id)
+        }
+    }
+
+    private func sectionPreview(_ kind: NativeSettingsPreview.Kind) -> some View {
+        Group {
+            NativeSettingsPreview(model: model, kind: kind)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 11)
             rowRule
-        }
-        if !query.isEmpty, let visualChoice = section.settings.first(where: { $0.id == "macos-titlebar-style" }),
-           !entries.contains(where: { $0.id == visualChoice.id }) {
-            row(for: visualChoice)
-            rowRule
-        }
-        ForEach(entries.indices, id: \.self) { index in
-            if index > 0 { rowRule }
-            row(for: entries[index])
-        }
-        ForEach(repeated) { field in
-            if !entries.isEmpty || field.id != repeated.first?.id { rowRule }
-            repeatedRow(field)
-        }
-    }
-
-    private func appIconPanel(style: NativeSetting, entries: [NativeSetting]) -> some View {
-        let mode = model.value(for: style)
-        let details = mode == "custom-style" ? entries.filter { $0.id != style.id && $0.id != "macos-custom-icon" } : []
-        return HStack(spacing: 10) {
-            NativeAppIconPreview(model: model, icon: mode)
-                .padding(.leading, 12)
-                .padding(.vertical, 12)
-            VStack(alignment: .leading, spacing: 0) {
-                row(for: style)
-                ForEach(details) { setting in
-                    rowRule
-                    row(for: setting)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    private func sharedPreview(for category: NativeSetting.Category) -> NativeSettingsPreview.Kind? {
-        switch category {
-        case .fonts: .typography
-        case .colors: .terminal
-        default: nil
         }
     }
 
@@ -837,12 +934,14 @@ private struct NativeSettingsView: View {
         .padding(.vertical, 11)
     }
 
-    private var shortcutSettings: some View {
-        let filter = shortcutFilter.trimmingCharacters(in: .whitespacesAndNewlines)
-        let active = filteredShortcuts.filter { !query.isEmpty || filter.isEmpty || $0.matches(filter) }
-        return VStack(alignment: .leading, spacing: 18) {
+    private func shortcutID(_ shortcut: NativeSettingsModel.ActiveShortcut) -> String {
+        "shortcut/\(shortcut.identity)"
+    }
+
+    private func shortcutSettings(_ active: [NativeSettingsModel.ActiveShortcut]) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
             if query.isEmpty {
-                searchField("Filter Shortcuts", text: $shortcutFilter)
+                searchField("Filter Shortcuts", text: $shortcutFilter, identifier: "settings.shortcutFilter")
             }
             HStack {
                 Text("Select a key combination to edit its binding.")
@@ -852,10 +951,11 @@ private struct NativeSettingsView: View {
                 Button {
                     shortcutEditor = .init(binding: nil)
                 } label: { Label("Add Shortcut", systemImage: "plus") }
+                    .accessibilityIdentifier("settings.addShortcut")
                     .disabled(model.snapshot == nil)
             }
             if active.isEmpty {
-                Text(filter.isEmpty && query.isEmpty ? String(localized: "There are no active shortcuts.") :
+                Text(model.displayedShortcuts.isEmpty ? String(localized: "There are no active shortcuts.") :
                     String(localized: "No matching shortcuts."))
                     .font(.system(size: 13))
                     .foregroundStyle(theme.secondary)
@@ -870,6 +970,7 @@ private struct NativeSettingsView: View {
                                 ForEach(shortcuts.indices, id: \.self) { index in
                                     if index > 0 { rowRule }
                                     shortcutRow(shortcuts[index])
+                                        .id(shortcutID(shortcuts[index]))
                                 }
                             }
                         }
@@ -915,8 +1016,14 @@ private struct NativeSettingsView: View {
     }
 
     private func card<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        LazyVStack(alignment: .leading, spacing: 0, content: content)
-            .background(theme.card, in: RoundedRectangle(cornerRadius: 10))
+        Group {
+            if query.isEmpty {
+                LazyVStack(alignment: .leading, spacing: 0, content: content)
+            } else {
+                VStack(alignment: .leading, spacing: 0, content: content)
+            }
+        }
+        .background(theme.card, in: RoundedRectangle(cornerRadius: 10))
     }
 
     private var rowRule: some View {

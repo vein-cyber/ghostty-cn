@@ -1,6 +1,136 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Shortcuts": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
+        }
+      }
+    },
+    "Opening and Closing Windows": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开和关闭窗口"
+          }
+        }
+      }
+    },
+    "Windows & Tabs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "窗口与标签"
+          }
+        }
+      }
+    },
+    "File Management": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件管理"
+          }
+        }
+      }
+    },
+    "Layout": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "布局"
+          }
+        }
+      }
+    },
+    "Links": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链接"
+          }
+        }
+      }
+    },
+    "Secure Input": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全输入"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
+          }
+        }
+      }
+    },
+    "Custom Shaders": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义着色器"
+          }
+        }
+      }
+    },
+    "Show Advanced Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示高级设置"
+          }
+        }
+      }
+    },
+    "Show Matching Advanced Settings (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示匹配的高级设置（%lld 项）"
+          }
+        }
+      }
+    },
+    "The file browser follows the active terminal when its working directory is available.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前终端提供工作目录时，文件栏会自动跟随。"
+          }
+        }
+      }
+    },
+    "The configuration changed on disk. Revert unsaved changes before reloading.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磁盘上的配置已更改。请先还原未保存的更改，再重新载入。"
+          }
+        }
+      }
+    },
     "Takes effect after restarting PaneJet.": {
       "localizations": {
         "zh-Hans": {
@@ -5515,29 +5645,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "复制命令"
-          }
-        }
-      }
-    },
-    "Left side": {
-      "comment": "File browser sidebar position, not a mouse button",
-      "localizations": {
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "左侧" } }
-      }
-    },
-    "Right side": {
-      "comment": "File browser sidebar position, not a mouse button",
-      "localizations": {
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "右侧" } }
-      }
-    },
-    "Sidebar position": {
-      "comment": "File browser appearance and SSH following",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "侧栏位置"
           }
         }
       }
