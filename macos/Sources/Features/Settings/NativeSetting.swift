@@ -2,35 +2,6 @@ import Foundation
 import GhosttyKit
 
 struct NativeSetting: Identifiable {
-    enum Category: String, CaseIterable, Identifiable {
-        case application, terminal, clipboard, window, colors, fonts, shortcuts, mouse, advanced
-
-        var id: Self { self }
-
-        static let sidebarGroups: [[Self]] = [
-            [.application, .terminal, .clipboard], [.window, .colors, .fonts], [.shortcuts, .mouse], [.advanced],
-        ]
-
-        var artwork: String {
-            "settings-\(rawValue)"
-        }
-
-        var title: String {
-            switch self {
-            case .application: String(localized: "Application")
-            case .terminal: String(localized: "Terminal")
-            case .clipboard: String(localized: "Clipboard")
-            case .window: String(localized: "Window")
-            case .colors: String(localized: "Colors")
-            case .fonts: String(localized: "Fonts")
-            case .shortcuts: String(localized: "Keyboard Shortcuts")
-            case .mouse: String(localized: "Mouse")
-            case .advanced: String(localized: "Advanced")
-            }
-        }
-
-    }
-
     struct Choice: Identifiable {
         let id: String
         let title: String
@@ -47,18 +18,16 @@ struct NativeSetting: Identifiable {
     }
 
     let id: String
-    let category: Category
     let title: String
     private let format: Format
     let help: String?
     let choices: [Choice]
 
     init(
-        _ id: String, _ category: Category, _ title: String,
+        _ id: String, _ title: String,
         format: Format = .choice, help: String? = nil, choices: [Choice] = []
     ) {
         self.id = id
-        self.category = category
         self.title = title
         self.format = format
         self.help = help
@@ -128,7 +97,7 @@ struct NativeSetting: Identifiable {
     }
 
     func matches(_ query: String) -> Bool {
-        [id, id.replacingOccurrences(of: "-", with: " "), category.title, title, help ?? "", Self.activationHint(for: id) ?? ""]
+        [id, id.replacingOccurrences(of: "-", with: " "), title, help ?? "", Self.activationHint(for: id) ?? ""]
             .contains { $0.localizedStandardContains(query) }
     }
 
@@ -208,174 +177,166 @@ struct NativeSetting: Identifiable {
     }()
 
     static let all: [Self] = [
-        .init("initial-window", .application, String(localized: "Open a Window on Launch"), format: .toggle),
-        .init("quit-after-last-window-closed", .application, String(localized: "Quit After Closing the Last Window"),
+        .init("initial-window", String(localized: "Open a Window on Launch"), format: .toggle),
+        .init("quit-after-last-window-closed", String(localized: "Quit After Closing the Last Window"),
               format: .toggle),
-        .init("cursor-style", .colors, String(localized: "Cursor Style"), choices: [
+        .init("cursor-style", String(localized: "Cursor Style"), choices: [
             .init("block", String(localized: "Block")),
             .init("bar", String(localized: "Bar")),
             .init("underline", String(localized: "Underline")),
             .init("block_hollow", String(localized: "Hollow Block")),
         ]),
-        .init("cursor-style-blink", .colors, String(localized: "Blink Cursor"), format: .automaticToggle,
+        .init("cursor-style-blink", String(localized: "Blink Cursor"), format: .automaticToggle,
               help: String(localized: "In Automatic mode, the cursor blinks by default and terminal apps can control it.")),
-        .init("cursor-opacity", .colors, String(localized: "Cursor Opacity"), format: .double,
+        .init("cursor-opacity", String(localized: "Cursor Opacity"), format: .double,
               help: String(localized: "Enter a value from 0 to 1.")),
-        .init("cursor-click-to-move", .mouse, String(localized: "Option-Click to Move the Cursor"), format: .toggle),
-        .init("shell-integration", .terminal, String(localized: "Shell Integration"), choices: [
+        .init("cursor-click-to-move", String(localized: "Option-Click to Move the Cursor"), format: .toggle),
+        .init("shell-integration", String(localized: "Shell Integration"), choices: [
             .init("detect", String(localized: "Automatic")), .init("none", String(localized: "Off")),
             .init("bash", "Bash"), .init("elvish", "Elvish"), .init("fish", "fish"),
             .init("nushell", "Nushell"), .init("zsh", "Zsh"),
         ]),
-        .init("clipboard-read", .clipboard, String(localized: "Clipboard Read Access"), choices: clipboardAccess),
-        .init("clipboard-write", .clipboard, String(localized: "Clipboard Write Access"), choices: clipboardAccess),
-        .init("clipboard-paste-protection", .clipboard, String(localized: "Paste Protection"), format: .toggle),
-        .init("clipboard-trim-trailing-spaces", .clipboard, String(localized: "Trim Trailing Spaces When Copying"), format: .toggle),
-        .init("copy-on-select", .clipboard, String(localized: "Copy on Selection"), choices: [
+        .init("clipboard-read", String(localized: "Clipboard Read Access"), choices: clipboardAccess),
+        .init("clipboard-write", String(localized: "Clipboard Write Access"), choices: clipboardAccess),
+        .init("clipboard-paste-protection", String(localized: "Paste Protection"), format: .toggle),
+        .init("clipboard-trim-trailing-spaces", String(localized: "Trim Trailing Spaces When Copying"), format: .toggle),
+        .init("copy-on-select", String(localized: "Copy on Selection"), choices: [
             .init("none", String(localized: "Off")),
             .init("primary", String(localized: "Ghostty Selection")),
             .init("clipboard", String(localized: "System Clipboard")),
             .init("both", String(localized: "Both")),
         ]),
-        .init("window-padding-x", .window, String(localized: "Horizontal Padding"), format: .padding,
+        .init("window-padding-x", String(localized: "Horizontal Padding"), format: .padding,
               help: String(localized: "Enter one value or two separated by a comma, in points.")),
-        .init("window-padding-y", .window, String(localized: "Vertical Padding"), format: .padding,
+        .init("window-padding-y", String(localized: "Vertical Padding"), format: .padding,
               help: String(localized: "Enter one value or two separated by a comma, in points.")),
-        .init("window-inherit-font-size", .window, String(localized: "Inherit Font Size"), format: .toggle),
-        .init("window-inherit-working-directory", .window, String(localized: "Inherit Working Directory"), format: .toggle),
-        .init("maximize", .application, String(localized: "Maximize New Windows"), format: .toggle),
-        .init("window-step-resize", .window, String(localized: "Resize in Character Cells"), format: .toggle),
-        .init("window-save-state", .window, String(localized: "Restore Windows at Launch"), choices: [
+        .init("window-inherit-font-size", String(localized: "Inherit Font Size"), format: .toggle),
+        .init("window-inherit-working-directory", String(localized: "Inherit Working Directory"), format: .toggle),
+        .init("maximize", String(localized: "Maximize New Windows"), format: .toggle),
+        .init("window-step-resize", String(localized: "Resize in Character Cells"), format: .toggle),
+        .init("window-save-state", String(localized: "Restore Windows at Launch"), choices: [
             .init("default", String(localized: "System")), .init("never", String(localized: "Never")),
             .init("always", String(localized: "Always")),
         ]),
-        .init("window-new-tab-position", .window, String(localized: "New Tab Position"), choices: [
+        .init("window-new-tab-position", String(localized: "New Tab Position"), choices: [
             .init("current", String(localized: "After the Current Tab")), .init("end", String(localized: "At the End")),
         ]),
-        .init("theme", .colors, String(localized: "Theme"), format: .theme,
+        .init("theme", String(localized: "Theme"), format: .theme,
               help: String(localized: "Choose a built-in theme or enter a theme name or path.")),
-        .init("background", .colors, String(localized: "Background Color"), format: .color),
-        .init("foreground", .colors, String(localized: "Text Color"), format: .color),
-        .init("background-opacity", .window, String(localized: "Background Opacity"), format: .double,
+        .init("background", String(localized: "Background Color"), format: .color),
+        .init("foreground", String(localized: "Text Color"), format: .color),
+        .init("background-opacity", String(localized: "Background Opacity"), format: .double,
               help: String(localized: "Enter a value from 0 to 1.")),
-        .init("background-opacity-cells", .window, String(localized: "Apply Opacity to Colored Cells"), format: .toggle),
-        .init("font-style", .fonts, String(localized: "Regular Font Style")),
-        .init("font-style-bold", .fonts, String(localized: "Bold Font Style")),
-        .init("font-style-italic", .fonts, String(localized: "Italic Font Style")),
-        .init("font-style-bold-italic", .fonts, String(localized: "Bold Italic Font Style")),
-        .init("font-size", .fonts, String(localized: "Font Size"), format: .float,
+        .init("background-opacity-cells", String(localized: "Apply Opacity to Colored Cells"), format: .toggle),
+        .init("font-style", String(localized: "Regular Font Style")),
+        .init("font-style-bold", String(localized: "Bold Font Style")),
+        .init("font-style-italic", String(localized: "Italic Font Style")),
+        .init("font-style-bold-italic", String(localized: "Bold Italic Font Style")),
+        .init("font-size", String(localized: "Font Size"), format: .float,
               help: String(localized: "In points. Decimal values such as 13.5 are supported.")),
-        .init("font-thicken", .fonts, String(localized: "Thicken Font Strokes"), format: .toggle),
-        .init("font-thicken-strength", .fonts, String(localized: "Font Stroke Strength"), format: .unsigned,
+        .init("font-thicken", String(localized: "Thicken Font Strokes"), format: .toggle),
+        .init("font-thicken-strength", String(localized: "Font Stroke Strength"), format: .unsigned,
               help: String(localized: "Enter a value from 0 to 255.")),
-        .init("mouse-hide-while-typing", .mouse, String(localized: "Hide Pointer While Typing"), format: .toggle),
-        .init("focus-follows-mouse", .mouse, String(localized: "Focus Follows Pointer"), format: .toggle),
-        .init("mouse-reporting", .mouse, String(localized: "Allow Mouse Reporting"), format: .toggle),
-        .init("right-click-action", .mouse, String(localized: "Right-Click Action"), choices: [
+        .init("mouse-hide-while-typing", String(localized: "Hide Pointer While Typing"), format: .toggle),
+        .init("focus-follows-mouse", String(localized: "Focus Follows Pointer"), format: .toggle),
+        .init("mouse-reporting", String(localized: "Allow Mouse Reporting"), format: .toggle),
+        .init("right-click-action", String(localized: "Right-Click Action"), choices: [
             .init("context-menu", String(localized: "Show Context Menu")), .init("copy", String(localized: "Copy")),
             .init("paste", String(localized: "Paste")), .init("copy-or-paste", String(localized: "Copy or Paste")),
             .init("ignore", String(localized: "Ignore")),
         ]),
-        .init("macos-titlebar-style", .advanced, String(localized: "Title Bar Style"), choices: [
+        .init("macos-titlebar-style", String(localized: "Title Bar Style"), choices: [
             .init("native", String(localized: "System")),
             .init("transparent", String(localized: "Transparent")),
             .init("hidden", String(localized: "Hidden")),
         ]),
-        .init("macos-window-shadow", .advanced, String(localized: "Window Shadow"), format: .toggle),
-        .init("macos-window-buttons", .advanced, String(localized: "Window Buttons"), choices: [
+        .init("macos-window-shadow", String(localized: "Window Shadow"), format: .toggle),
+        .init("macos-window-buttons", String(localized: "Window Buttons"), choices: [
             .init("visible", String(localized: "Visible")), .init("hidden", String(localized: "Hidden")),
         ]),
-        .init("macos-auto-secure-input", .advanced, String(localized: "Automatic Secure Input"), format: .toggle),
-        .init("macos-secure-input-indication", .advanced, String(localized: "Show Secure Input Indicator"), format: .toggle),
-        .init("title", .application, String(localized: "Fixed Window Title")),
-        .init("desktop-notifications", .application, String(localized: "Desktop Notifications"), format: .toggle),
-        .init("link-url", .application, String(localized: "Detect URLs"), format: .toggle),
-        .init("wait-after-command", .application, String(localized: "Wait After the Command Exits"), format: .toggle),
-        .init("quick-terminal-autohide", .application, String(localized: "Automatically Hide the Quick Terminal"), format: .toggle),
-        .init("quick-terminal-animation-duration", .application, String(localized: "Quick Terminal Animation Duration"), format: .double),
-        .init("quick-terminal-position", .application, String(localized: "Quick Terminal Position"), choices: [
+        .init("macos-auto-secure-input", String(localized: "Automatic Secure Input"), format: .toggle),
+        .init("macos-secure-input-indication", String(localized: "Show Secure Input Indicator"), format: .toggle),
+        .init("title", String(localized: "Fixed Window Title")),
+        .init("desktop-notifications", String(localized: "Desktop Notifications"), format: .toggle),
+        .init("wait-after-command", String(localized: "Wait After the Command Exits"), format: .toggle),
+        .init("quick-terminal-autohide", String(localized: "Automatically Hide the Quick Terminal"), format: .toggle),
+        .init("quick-terminal-animation-duration", String(localized: "Quick Terminal Animation Duration"), format: .double),
+        .init("quick-terminal-position", String(localized: "Quick Terminal Position"), choices: [
             .init("top", String(localized: "Top")),
             .init("bottom", String(localized: "Bottom")),
             .init("left", String(localized: "Left")),
             .init("right", String(localized: "Right")),
             .init("center", String(localized: "Center")),
         ]),
-        .init("quick-terminal-screen", .application, String(localized: "Quick Terminal Screen"), choices: [
+        .init("quick-terminal-screen", String(localized: "Quick Terminal Screen"), choices: [
             .init("main", String(localized: "Main Display")),
             .init("mouse", String(localized: "Display with Pointer")),
             .init("macos-menu-bar", String(localized: "Display with Menu Bar")),
         ]),
-        .init("title-report", .terminal, String(localized: "Allow Terminal Title Queries"), format: .toggle),
-        .init("progress-style", .terminal, String(localized: "Show Terminal Progress"), format: .toggle),
-        .init("scrollback-compression", .terminal, String(localized: "Compress Scrollback"), format: .toggle),
-        .init("vt-window-resize-allowed", .terminal, String(localized: "Allow Terminal Apps to Resize the Window"), format: .toggle),
-        .init("notify-on-command-finish", .terminal, String(localized: "Notify When Commands Finish"), choices: [
+        .init("title-report", String(localized: "Allow Terminal Title Queries"), format: .toggle),
+        .init("progress-style", String(localized: "Show Terminal Progress"), format: .toggle),
+        .init("vt-window-resize-allowed", String(localized: "Allow Terminal Apps to Resize the Window"), format: .toggle),
+        .init("notify-on-command-finish", String(localized: "Notify When Commands Finish"), choices: [
             .init("never", String(localized: "Never")),
             .init("unfocused", String(localized: "When Unfocused")),
             .init("always", String(localized: "Always")),
         ]),
-        .init("clipboard-paste-bracketed-safe", .clipboard, String(localized: "Trust Bracketed Paste"), format: .toggle),
-        .init("window-title-font-family", .window, String(localized: "Window Title Font")),
-        .init("window-vsync", .window, String(localized: "Vertical Sync"), format: .toggle),
-        .init("tab-inherit-working-directory", .window, String(localized: "Tabs Inherit Working Directory"), format: .toggle),
-        .init("split-inherit-working-directory", .window, String(localized: "Splits Inherit Working Directory"), format: .toggle),
-        .init("window-colorspace", .window, String(localized: "Window Color Space"), choices: [
-            .init("srgb", String(localized: "sRGB")),
-            .init("display-p3", String(localized: "Display P3")),
-        ]),
-        .init("window-theme", .window, String(localized: "Window Appearance"),
+        .init("clipboard-paste-bracketed-safe", String(localized: "Trust Bracketed Paste"), format: .toggle),
+        .init("window-title-font-family", String(localized: "Window Title Font")),
+        .init("tab-inherit-working-directory", String(localized: "Tabs Inherit Working Directory"), format: .toggle),
+        .init("split-inherit-working-directory", String(localized: "Splits Inherit Working Directory"), format: .toggle),
+        .init("window-theme", String(localized: "Window Appearance"),
               help: String(localized: "Automatic follows the terminal background. System follows macOS. Transparent title bars and title-bar tabs follow the terminal theme."), choices: [
             .init("auto", String(localized: "Automatic")),
             .init("system", String(localized: "System")),
             .init("light", String(localized: "Light")),
             .init("dark", String(localized: "Dark")),
         ]),
-        .init("window-decoration", .window, String(localized: "Window Decorations"), choices: [
+        .init("window-decoration", String(localized: "Window Decorations"), choices: [
             .init("auto", String(localized: "Automatic")),
             .init("none", String(localized: "Off")),
         ]),
-        .init("window-padding-balance", .window, String(localized: "Balance Window Padding"), choices: [
+        .init("window-padding-balance", String(localized: "Balance Window Padding"), choices: [
             .init("false", String(localized: "Off")),
             .init("true", String(localized: "On")),
             .init("equal", String(localized: "Equal")),
         ]),
-        .init("window-width", .window, String(localized: "Initial Width in Columns"), format: .unsigned),
-        .init("window-height", .window, String(localized: "Initial Height in Rows"), format: .unsigned),
-        .init("resize-overlay", .window, String(localized: "Show Size While Resizing"), choices: [
+        .init("window-width", String(localized: "Initial Width in Columns"), format: .unsigned),
+        .init("window-height", String(localized: "Initial Height in Rows"), format: .unsigned),
+        .init("resize-overlay", String(localized: "Show Size While Resizing"), choices: [
             .init("after-first", String(localized: "After the First Resize")),
             .init("always", String(localized: "Always")),
             .init("never", String(localized: "Never")),
         ]),
-        .init("scrollbar", .window, String(localized: "Scroll Bar"), choices: [
+        .init("scrollbar", String(localized: "Scroll Bar"), choices: [
             .init("system", String(localized: "System")),
             .init("never", String(localized: "Never")),
         ]),
-        .init("unfocused-split-opacity", .window, String(localized: "Inactive Split Opacity"), format: .double),
-        .init("faint-opacity", .colors, String(localized: "Faint Text Opacity"), format: .double),
-        .init("minimum-contrast", .colors, String(localized: "Minimum Contrast"), format: .double),
-        .init("palette-generate", .colors, String(localized: "Generate Missing Palette Colors"), format: .toggle),
-        .init("palette-harmonious", .colors, String(localized: "Harmonious Palette"), format: .toggle),
-        .init("selection-clear-on-typing", .colors, String(localized: "Clear Selection When Typing"), format: .toggle),
-        .init("selection-clear-on-copy", .colors, String(localized: "Clear Selection When Copying"), format: .toggle),
-        .init("selection-background", .colors, String(localized: "Selection Background"), format: .terminalColor),
-        .init("selection-foreground", .colors, String(localized: "Selection Text Color"), format: .terminalColor),
-        .init("cursor-color", .colors, String(localized: "Cursor Color"), format: .terminalColor),
-        .init("cursor-text", .colors, String(localized: "Text Color Under Cursor"), format: .terminalColor),
-        .init("mouse-shift-capture", .mouse, String(localized: "Shift Key Mouse Capture"), choices: [
+        .init("unfocused-split-opacity", String(localized: "Inactive Split Opacity"), format: .double),
+        .init("faint-opacity", String(localized: "Faint Text Opacity"), format: .double),
+        .init("minimum-contrast", String(localized: "Minimum Contrast"), format: .double),
+        .init("palette-generate", String(localized: "Generate Missing Palette Colors"), format: .toggle),
+        .init("palette-harmonious", String(localized: "Harmonious Palette"), format: .toggle),
+        .init("selection-clear-on-typing", String(localized: "Clear Selection When Typing"), format: .toggle),
+        .init("selection-clear-on-copy", String(localized: "Clear Selection When Copying"), format: .toggle),
+        .init("selection-background", String(localized: "Selection Background"), format: .terminalColor),
+        .init("selection-foreground", String(localized: "Selection Text Color"), format: .terminalColor),
+        .init("cursor-color", String(localized: "Cursor Color"), format: .terminalColor),
+        .init("cursor-text", String(localized: "Text Color Under Cursor"), format: .terminalColor),
+        .init("mouse-shift-capture", String(localized: "Shift Key Mouse Capture"), choices: [
             .init("false", String(localized: "Off")),
             .init("true", String(localized: "On")),
             .init("never", String(localized: "Never")),
             .init("always", String(localized: "Always")),
         ]),
-        .init("middle-click-action", .mouse, String(localized: "Middle-Click Action"), choices: [
+        .init("middle-click-action", String(localized: "Middle-Click Action"), choices: [
             .init("primary-paste", String(localized: "Paste Selection")),
             .init("clipboard-paste", String(localized: "Paste")),
             .init("ignore", String(localized: "Ignore")),
         ]),
-        .init("macos-titlebar-proxy-icon", .advanced, String(localized: "Window Title Proxy Icon"), choices: [
+        .init("macos-titlebar-proxy-icon", String(localized: "Window Title Proxy Icon"), choices: [
             .init("visible", String(localized: "Visible")),
             .init("hidden", String(localized: "Hidden")),
         ]),
-        .init("macos-applescript", .advanced, String(localized: "Enable AppleScript"), format: .toggle),
     ] + NativeSettingsCatalog.groups.flatMap(\.settings)
 }
