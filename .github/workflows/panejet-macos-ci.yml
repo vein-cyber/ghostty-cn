@@ -77,8 +77,12 @@ jobs:
       - name: Verify Apple Silicon and Intel slices
         run: |
           binary=macos/build/ReleaseLocal/PaneJet.app/Contents/MacOS/ghostty
-          lipo -info "${binary}" | tee "${CI_LOG_DIR}/architectures.log"
-          lipo -verify_arch arm64 x86_64 "${binary}"
+          architectures=$(lipo -archs "${binary}")
+          printf '%s\n' "${architectures}" | tee "${CI_LOG_DIR}/architectures.log"
+          if [[ " ${architectures} " != *" arm64 "* || " ${architectures} " != *" x86_64 "* ]]; then
+            echo "PaneJet.app must contain both arm64 and x86_64 slices" >&2
+            exit 1
+          fi
 
       - name: Run macOS unit tests
         run: |
