@@ -17,6 +17,82 @@ final class PaneJetVerticalTabsUITests: GhosttyCustomConfigCase {
     }
 
     @MainActor
+    func testSidebarWidthsOpenResizeAndRestore() throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: home) }
+        func configure(width: Int) throws {
+            try updateConfig("""
+            command = /bin/sh
+            shell-integration = none
+            macos-titlebar-style = native
+            window-width = \(width)
+            window-height = 25
+            window-position-x = 100
+            window-position-y = 130
+            window-save-state = never
+            working-directory = \(home.path)
+            """)
+        }
+        try configure(width: 140)
+        let suite = "PaneJet.SidebarWidths." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let app = try ghosttyApplication(defaultsSuite: suite)
+        app.launchArguments += [
+            "-AppleLanguages", "(en)", "-terminal.tabBarPosition", "left", "-fileBrowser.defaultVisible", "YES",
+        ]
+        app.launchEnvironment["CFFIXED_USER_HOME"] = home.path
+        app.launch()
+        defer { app.terminate() }
+
+        let window = app.windows.firstMatch
+        let pane = window.groups["Terminal pane"].firstMatch
+        XCTAssertTrue(pane.waitForExistence(timeout: 5))
+        XCTAssertTrue(window.buttons["fileBrowserPathButton"].firstMatch.waitForExistence(timeout: 5))
+
+        func check(tabs: CGFloat, files: CGFloat) {
+            XCTAssertEqual(pane.frame.minX - window.frame.minX, tabs + 1, accuracy: 2)
+            XCTAssertEqual(window.frame.maxX - pane.frame.maxX, files + 1, accuracy: 2)
+        }
+
+        func divider(_ left: Bool) -> XCUICoordinate {
+            let frame = pane.frame
+            return coordinate(in: window, x: left ? frame.minX - 0.5 : frame.maxX + 0.5, y: frame.midY)
+        }
+
+        func drag(_ left: Bool, by distance: CGFloat) {
+            let handle = divider(left)
+            handle.click(forDuration: 0.1, thenDragTo: handle.withOffset(CGVector(dx: distance, dy: 0)))
+        }
+
+        check(tabs: 192, files: 280)
+        attachScreenshot(window, name: "sidebar-default-widths")
+        drag(true, by: -100)
+        drag(false, by: 100)
+        check(tabs: 144, files: 224)
+        drag(true, by: 250)
+        drag(false, by: -300)
+        check(tabs: 280, files: 480)
+        app.terminate()
+        try configure(width: 65)
+        app.launch()
+        XCTAssertTrue(pane.waitForExistence(timeout: 5))
+        XCTAssertLessThan(pane.frame.minX - window.frame.minX, 145)
+        XCTAssertLessThan(window.frame.maxX - pane.frame.maxX, 225)
+        XCTAssertGreaterThanOrEqual(pane.frame.width, 238)
+        attachScreenshot(window, name: "sidebar-narrow-window")
+        app.terminate()
+        try configure(width: 140)
+        app.launch()
+        XCTAssertTrue(pane.waitForExistence(timeout: 5))
+        check(tabs: 280, files: 480)
+        divider(true).doubleClick()
+        divider(false).doubleClick()
+        check(tabs: 192, files: 280)
+    }
+
+    @MainActor
     func testDoubleClickRenamesVerticalTabInline() throws {
         try updateConfig("""
         macos-titlebar-style = native
@@ -459,7 +535,7 @@ final class PaneJetVerticalTabsUITests: GhosttyCustomConfigCase {
         command = /bin/sh
         shell-integration = none
         macos-titlebar-style = \(titlebarStyle)
-        window-width = \(titlebarStyle == "tabs" ? 88 : 120)
+        window-width = \(titlebarStyle == "tabs" ? 110 : 120)
         window-height = 25
         window-position-x = 244
         window-position-y = 130
