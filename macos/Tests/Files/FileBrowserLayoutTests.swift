@@ -511,27 +511,64 @@ struct FileBrowserLayoutTests {
         let suite = "GhosttyCN-Sidebar-Layout-" + UUID().uuidString
         let preferences = try #require(UserDefaults(suiteName: suite))
         defer { preferences.removePersistentDomain(forName: suite) }
-        #expect(FileBrowserPreferences.savedWidth(in: preferences) == 300)
+        #expect(FileBrowserPreferences.savedWidth(in: preferences) == 280)
         FileBrowserPreferences.saveWidth(417, in: preferences)
         for side in ["left", "right"] {
             preferences.set(side, forKey: "fileBrowser.position")
             let newWindow = try #require(UserDefaults(suiteName: suite))
             #expect(FileBrowserPreferences.savedWidth(in: newWindow) == 417)
-            #expect(FileBrowserPreferences.effectiveWidth(417, available: 1000) == 417)
-            #expect(FileBrowserPreferences.effectiveWidth(417, available: 400) == 239)
+            #expect(TerminalSidebarWidths.fit(tabs: nil, files: 417, in: 1000).files == 417)
+            #expect(TerminalSidebarWidths.fit(tabs: nil, files: 417, in: 400).files == 159)
             #expect(FileBrowserPreferences.savedWidth(in: newWindow) == 417)
-            #expect(FileBrowserPreferences.effectiveWidth(FileBrowserPreferences.savedWidth(in: newWindow), available: 1000) == 417)
+            #expect(TerminalSidebarWidths.fit(tabs: nil, files: FileBrowserPreferences.savedWidth(in: newWindow), in: 1000).files == 417)
         }
     }
 
     @Test func invalidWidthsCannotBreakTheWindowLayout() {
-        #expect(FileBrowserPreferences.normalizedWidth(.nan) == 300)
-        #expect(FileBrowserPreferences.normalizedWidth(.infinity) == 300)
-        #expect(FileBrowserPreferences.normalizedWidth(-20) == 300)
-        #expect(FileBrowserPreferences.normalizedWidth(2) == 240)
-        #expect(FileBrowserPreferences.normalizedWidth(5000) == 600)
-        #expect(FileBrowserPreferences.effectiveWidth(400, available: 100) == 0)
-        #expect(FileBrowserPreferences.effectiveWidth(400, available: .infinity) == 0)
+        #expect(TerminalSidebar.files.normalizedWidth(.nan) == 280)
+        #expect(TerminalSidebar.files.normalizedWidth(.infinity) == 280)
+        #expect(TerminalSidebar.tabs.normalizedWidth(-20) == 192)
+        #expect(TerminalSidebar.files.normalizedWidth(2) == 224)
+        #expect(TerminalSidebar.tabs.normalizedWidth(2) == 144)
+        #expect(TerminalSidebar.files.normalizedWidth(5000) == 480)
+        #expect(TerminalSidebar.tabs.normalizedWidth(5000) == 280)
+        #expect(TerminalSidebarWidths.fit(tabs: 192, files: 400, in: 100) == .init(tabs: 0, files: 0))
+        #expect(TerminalSidebarWidths.fit(tabs: 192, files: 400, in: .infinity) == .init(tabs: 0, files: 0))
+    }
+
+    @Test func narrowWindowsShareSidebarSpaceAndProtectTheTerminal() {
+        #expect(TerminalSidebarWidths.fit(tabs: 192, files: 280, in: 800) == .init(tabs: 192, files: 280))
+        let constrained = TerminalSidebarWidths.fit(tabs: 192, files: 280, in: 700)
+        #expect(constrained.tabs >= 144 && constrained.files >= 224)
+        #expect(abs(constrained.tabs + constrained.files + 315 + 2 - 700) < 0.001)
+        let narrow = TerminalSidebarWidths.fit(tabs: 192, files: 280, in: 480)
+        #expect(narrow.tabs > 0 && narrow.files > narrow.tabs)
+        #expect(abs(narrow.tabs + narrow.files + 240 + 2 - 480) < 0.001)
+        #expect(TerminalSidebarWidths.fit(tabs: 192, files: nil, in: 480).tabs == 192)
+        #expect(TerminalSidebarWidths.fit(tabs: nil, files: 280, in: 480).files == 239)
+    }
+
+    @Test(arguments: [TerminalSidebar.tabs, .files])
+    func constrainedResizeKeepsTheDividerAtTheRequestedWidth(sidebar: TerminalSidebar) throws {
+        let tabs = TerminalSidebar.tabs.maximumWidth
+        let files = TerminalSidebar.files.maximumWidth
+        let initial = TerminalSidebarWidths.fit(tabs: tabs, files: files, in: 800)
+        let displayed = initial[sidebar] - 17
+        let otherPreference = sidebar == .tabs ? files : tabs
+        let preference = try #require(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: displayed, otherPreference: otherPreference, in: 800))
+        let updatedTabs = sidebar == .tabs ? preference : tabs
+        let updatedFiles = sidebar == .files ? preference : files
+        let fitted = TerminalSidebarWidths.fit(tabs: updatedTabs, files: updatedFiles, in: 800)
+        #expect(abs(fitted[sidebar] - displayed) < 0.001)
+        #expect(abs(fitted.tabs + fitted.files - initial.tabs - initial.files) < 0.001)
+        #expect(TerminalSidebarWidths.fit(tabs: updatedTabs, files: updatedFiles, in: 1200)
+            == .init(tabs: updatedTabs, files: updatedFiles))
+        #expect(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: initial[sidebar] + 17,
+            otherPreference: otherPreference, in: 800) == nil)
+        #expect(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: displayed, otherPreference: otherPreference, in: 480) == nil)
     }
 
     @Test func backgroundMatchesTerminalWithoutDoubleTintingGlass() throws {
@@ -566,9 +603,9 @@ struct FileBrowserLayoutTests {
         defer { model.disconnect() }
         model.selectedFileID = model.files.first?.id
         let background = light ? Color(red: 0.97, green: 0.95, blue: 0.91) : Color(red: 0.15, green: 0.11, blue: 0.18)
-        let view = FileBrowserSplitLayout(
-            isVisible: true, preferredWidth: .constant(320),
-            sidebar: FileBrowserView(model: model).background(background),
+        let view = TerminalSidebarsLayout(
+            tabsVisible: false, filesVisible: true, tabsPreference: .constant(192), filesPreference: .constant(320),
+            tabs: EmptyView(), files: FileBrowserView(model: model).background(background),
             terminal: background.overlay(Text(verbatim: "❯  cd ~/Projects\n❯  ").font(.system(.body, design: .monospaced)).padding(), alignment: .topLeading))
             .environment(\.locale, Locale(identifier: "zh-Hans"))
             .environment(\.colorScheme, light ? .light : .dark)

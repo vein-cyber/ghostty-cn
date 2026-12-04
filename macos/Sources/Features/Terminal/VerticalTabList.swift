@@ -138,9 +138,6 @@ struct VerticalTabList: View {
             }
         }
         .modifier(TerminalSidebarStyle())
-        .overlay(alignment: .trailing) {
-            Rectangle().fill(appearance?.border ?? Color.primary.opacity(0.18)).frame(width: 1)
-        }
     }
 
     private func row(_ tab: VerticalTabListModel.Tab) -> some View {
