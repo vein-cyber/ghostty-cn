@@ -93,6 +93,87 @@ final class PaneJetVerticalTabsUITests: GhosttyCustomConfigCase {
     }
 
     @MainActor
+    func testConstrainedSidebarDragKeepsBothDividersInPlaceOnRelease() throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: home) }
+        func configure(width: Int) throws {
+            try updateConfig("""
+            command = /bin/sh
+            shell-integration = none
+            macos-titlebar-style = native
+            window-width = \(width)
+            window-height = 25
+            window-position-x = 100
+            window-position-y = 130
+            window-save-state = never
+            working-directory = \(home.path)
+            """)
+        }
+        try configure(width: 140)
+        let suite = "PaneJet.ConstrainedSidebarWidths." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let app = try ghosttyApplication(defaultsSuite: suite)
+        app.launchArguments += [
+            "-AppleLanguages", "(en)", "-terminal.tabBarPosition", "left", "-fileBrowser.defaultVisible", "YES",
+        ]
+        app.launchEnvironment["CFFIXED_USER_HOME"] = home.path
+        app.launch()
+        defer { app.terminate() }
+
+        let window = app.windows.firstMatch
+        let pane = window.groups["Terminal pane"].firstMatch
+        XCTAssertTrue(pane.waitForExistence(timeout: 5))
+        let wide = pane.frame
+        let tabsHandle = coordinate(in: window, x: wide.minX - 0.5, y: wide.midY)
+        tabsHandle.click(forDuration: 0.1, thenDragTo: tabsHandle.withOffset(CGVector(dx: 100, dy: 0)))
+        let filesHandle = coordinate(in: window, x: wide.maxX + 0.5, y: wide.midY)
+        filesHandle.click(forDuration: 0.1, thenDragTo: filesHandle.withOffset(CGVector(dx: -250, dy: 0)))
+
+        app.terminate()
+        try configure(width: 99)
+        app.launch()
+        XCTAssertTrue(pane.waitForExistence(timeout: 5))
+        XCTAssertEqual(window.frame.width, 800, accuracy: 5)
+        XCTAssertEqual(pane.frame.minX - window.frame.minX, 183, accuracy: 3)
+        XCTAssertEqual(window.frame.maxX - pane.frame.maxX, 297, accuracy: 3)
+
+        func dragAndCheck(left: Bool, by distance: CGFloat) throws {
+            let before = pane.frame
+            let handle = coordinate(in: window, x: left ? before.minX - 0.5 : before.maxX + 0.5, y: before.midY)
+            var heldFrame: CGRect?
+            // XCTest runs the main run loop while the synthesized mouse button is held.
+            let timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+                MainActor.assumeIsolated {
+                    guard heldFrame == nil, NSEvent.pressedMouseButtons & 1 != 0 else { return }
+                    let frame = pane.frame
+                    let activeChange = left ? frame.minX - before.minX : frame.maxX - before.maxX
+                    guard NSEvent.pressedMouseButtons & 1 != 0, abs(activeChange - distance) <= 2 else { return }
+                    heldFrame = frame
+                }
+            }
+            defer { timer.invalidate() }
+            handle.click(forDuration: 0.1, thenDragTo: handle.withOffset(CGVector(dx: distance, dy: 0)),
+                         withVelocity: .default, thenHoldForDuration: 3)
+            let held = try XCTUnwrap(heldFrame, "Expected a terminal frame while the mouse button was still down")
+            let after = pane.frame
+            let frames = XCTAttachment(string: "Before \(before)\nHeld \(held)\nReleased \(after)")
+            frames.name = left ? "left-divider-drag-frames" : "right-divider-drag-frames"
+            frames.lifetime = .keepAlways
+            add(frames)
+            XCTAssertEqual(after.minX, held.minX, accuracy: 2)
+            XCTAssertEqual(after.maxX, held.maxX, accuracy: 2)
+            XCTAssertEqual(held.minX - before.minX, distance, accuracy: 2)
+            XCTAssertEqual(held.maxX - before.maxX, distance, accuracy: 2)
+        }
+
+        try dragAndCheck(left: true, by: -17)
+        try dragAndCheck(left: false, by: 20)
+        attachScreenshot(window, name: "sidebar-constrained-drag-after-release")
+    }
+
+    @MainActor
     func testDoubleClickRenamesVerticalTabInline() throws {
         try updateConfig("""
         macos-titlebar-style = native

@@ -548,6 +548,29 @@ struct FileBrowserLayoutTests {
         #expect(TerminalSidebarWidths.fit(tabs: nil, files: 280, in: 480).files == 239)
     }
 
+    @Test(arguments: [TerminalSidebar.tabs, .files])
+    func constrainedResizeKeepsTheDividerAtTheRequestedWidth(sidebar: TerminalSidebar) throws {
+        let tabs = TerminalSidebar.tabs.maximumWidth
+        let files = TerminalSidebar.files.maximumWidth
+        let initial = TerminalSidebarWidths.fit(tabs: tabs, files: files, in: 800)
+        let displayed = initial[sidebar] - 17
+        let otherPreference = sidebar == .tabs ? files : tabs
+        let preference = try #require(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: displayed, otherPreference: otherPreference, in: 800))
+        let updatedTabs = sidebar == .tabs ? preference : tabs
+        let updatedFiles = sidebar == .files ? preference : files
+        let fitted = TerminalSidebarWidths.fit(tabs: updatedTabs, files: updatedFiles, in: 800)
+        #expect(abs(fitted[sidebar] - displayed) < 0.001)
+        #expect(abs(fitted.tabs + fitted.files - initial.tabs - initial.files) < 0.001)
+        #expect(TerminalSidebarWidths.fit(tabs: updatedTabs, files: updatedFiles, in: 1200)
+            == .init(tabs: updatedTabs, files: updatedFiles))
+        #expect(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: initial[sidebar] + 17,
+            otherPreference: otherPreference, in: 800) == nil)
+        #expect(TerminalSidebarWidths.resizePreference(
+            for: sidebar, from: initial[sidebar], to: displayed, otherPreference: otherPreference, in: 480) == nil)
+    }
+
     @Test func backgroundMatchesTerminalWithoutDoubleTintingGlass() throws {
         let color = Color(red: 0.18, green: 0.12, blue: 0.23)
         let plain = FileBrowserAppearance(color: color, opacity: 1, usesWindowGlass: false, forceOpaque: false)
