@@ -15,7 +15,7 @@ defaults:
 jobs:
   panejet-macos:
     name: PaneJet macOS Build and Unit Tests
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 90
     steps:
       - name: Prepare log directory
@@ -90,8 +90,9 @@ jobs:
             -project macos/Ghostty.xcodeproj \
             -scheme Ghostty \
             -configuration Debug \
-            -destination 'platform=macOS,arch=x86_64' \
+            -destination 'platform=macOS,arch=arm64' \
             "SYMROOT=${GITHUB_WORKSPACE}/macos/build" \
+            -parallel-testing-enabled NO \
             -only-testing:GhosttyTests \
             -resultBundlePath "${CI_LOG_DIR}/unit-tests.xcresult" \
             test 2>&1 | tee "${CI_LOG_DIR}/unit-tests.log"
