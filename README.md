@@ -39,23 +39,6 @@ PaneJet 支持 **macOS 13 及以上版本**。通用版安装包适用于 Apple 
 - 在终端中用 `ssh` 连接远程主机后，可在侧栏浏览远程文件。远程目录跟随依赖远程 shell 报告当前目录，自动设置支持 Bash 4 及以上版本和 Zsh。没有目录报告时，仍可在已连接的侧栏中手动浏览和传输文件。
 - 如需单独为 PaneJet 选择简体中文，在“系统设置 → 通用 → 语言与地区 → 应用程序”中设置语言，然后重新启动 PaneJet。
 
-### 配置文件与命令
-
-PaneJet 按以下顺序读取配置。两处都设定了同一个配置项时，Application Support 中的值优先。
-
-1. `$XDG_CONFIG_HOME/panejet/config.panejet`，默认是 `~/.config/panejet/config.panejet`
-2. `~/Library/Application Support/com.vein-cyber.panejet/config.panejet`
-
-自定义主题放在 `$XDG_CONFIG_HOME/panejet/themes`，默认是 `~/.config/panejet/themes`。升级后，如果目标配置目录尚未创建，PaneJet 会尝试导入旧配置和自定义主题。
-
-从终端编辑配置时，可调用应用包内的命令：
-
-```sh
-/Applications/PaneJet.app/Contents/MacOS/ghostty +edit-config
-```
-
-命令使用 `$VISUAL` 或 `$EDITOR` 指定的编辑器。保存后，在 PaneJet 中选择“重新加载配置”使修改生效。
-
 ## 许可证与署名
 
 PaneJet 基于 [Ghostty](https://github.com/ghostty-org/ghostty) 开发，项目采用 [MIT 许可证](LICENSE)。
