@@ -179,7 +179,7 @@ struct NativeSettingsConfigTests {
         #expect(Bundle.main.url(forResource: "ghostty-config", withExtension: nil) == nil)
         try withTemporaryDirectory { directory in
             let url = directory.appendingPathComponent("config.ghostty")
-            let original = Data("title = Initial settings page\n".utf8)
+            let original = Data("theme = Catppuccin Mocha\n".utf8)
             try original.write(to: url)
             let ghostty = Ghostty.App(configPath: url.path)
             ghostty.openConfig()
@@ -188,7 +188,7 @@ struct NativeSettingsConfigTests {
             let content = try #require(window.contentView)
             #expect(window.isVisible)
             content.layoutSubtreeIfNeeded()
-            #expect(hasEditableField(in: content, value: "Initial settings page"))
+            #expect(hasEditableField(in: content, value: "Catppuccin Mocha"))
             #expect(try Data(contentsOf: url) == original)
         }
     }
@@ -302,6 +302,99 @@ struct NativeSettingsConfigTests {
         #expect(Set(grouped).union(NativeSettingsConfig.repeatedKeys) == expected)
     }
 
+    @Test func settingsVisibilityFiltersWithinCategoriesAndSearch() {
+        typealias Category = NativeSettingsSection.Category
+        let expectedCommon: [Category: Set<String>] = [
+            .appearance: ["theme", "font-family", "font-size", "background-opacity"],
+            .window: ["window-new-tab-position", "window-save-state", "macos-titlebar-style"],
+            .terminal: ["command", "scrollback-limit-lines", "copy-on-select", "clipboard-paste-protection"],
+            .application: ["auto-update"],
+        ]
+        for (category, keys) in expectedCommon {
+            let visible = NativeSettingsSection.results(for: category, query: "", showsAdvanced: false)
+            #expect(keys.isSubset(of: Set(visible.visible.flatMap { $0.rows.ids })))
+            #expect(visible.hidden.isEmpty)
+        }
+
+        let allIDs = Category.allCases.flatMap { category in
+            NativeSettingsSection.results(for: category, query: "", showsAdvanced: true).visible.flatMap { $0.rows.ids }
+        }
+        #expect(allIDs.count == Set(allIDs).count)
+        #expect(Set(allIDs) == Set(NativeSetting.all.map(\.id)).union(NativeSettingsConfig.repeatedKeys.subtracting(["keybind"])))
+
+        let mixed = NativeSettingsSection.results(for: .terminal, query: "font-family", showsAdvanced: false)
+        #expect(mixed.visible.flatMap { $0.rows.ids } == ["font-family"])
+        #expect(Set(mixed.hidden) == ["font-family-bold", "font-family-italic", "font-family-bold-italic", "window-title-font-family"])
+
+        let hidden = NativeSettingsSection.results(for: .appearance, query: "window-position-x", showsAdvanced: false)
+        #expect(hidden.visible.isEmpty)
+        #expect(hidden.hidden == ["window-position-x"])
+        let revealed = NativeSettingsSection.results(for: .appearance, query: "window-position-x", showsAdvanced: true)
+        #expect(revealed.visible.first?.section.category == .window)
+        #expect(revealed.visible.flatMap { $0.rows.ids } == hidden.hidden)
+        #expect(revealed.hidden.isEmpty)
+
+        let empty = NativeSettingsSection.results(for: .appearance, query: "no-such-setting", showsAdvanced: true)
+        #expect(empty.visible.isEmpty)
+        #expect(empty.hidden.isEmpty)
+    }
+
+    @Test func commonShortcutClassificationUsesTheActionAndIncludesDisabledBindings() {
+        typealias Shortcut = NativeSettingsModel.ActiveShortcut
+        #expect(Shortcut(entries: ["super+d=new_split:right"]).isCommon)
+        #expect(Shortcut(entries: ["super+c=copy_to_clipboard"], disabled: true).isCommon)
+        #expect(!Shortcut(entries: ["super+shift+j=write_scrollback_file:copy"]).isCommon)
+        #expect(!Shortcut(entries: ["super+k>super+t=new_tab"]).isCommon)
+        #expect(!Shortcut(entries: ["super+t=new_tab", "chain=toggle_fullscreen"]).isCommon)
+    }
+
+    @MainActor @Test func savingFromCommonSettingsKeepsHiddenValuesAndDrafts() throws {
+        try withTemporaryDirectory { directory in
+            let url = directory.appendingPathComponent("config.ghostty")
+            let original = "# keep the spacing\n window-position-x  = 35\nwindow-vsync = false\nfont-feature = -liga\n"
+            try Data(original.utf8).write(to: url)
+            let app = Ghostty.App(configPath: url.path)
+            let model = NativeSettingsModel()
+            model.open(for: app)
+
+            let byID = Dictionary(uniqueKeysWithValues: NativeSetting.all.map { ($0.id, $0) })
+            let position = try #require(byID["window-position-x"])
+            let size = try #require(byID["font-size"])
+            let common = NativeSettingsSection.results(for: .appearance, query: "", showsAdvanced: false)
+            #expect(!common.visible.flatMap { $0.rows.ids }.contains(position.id))
+            #expect(!common.visible.flatMap { $0.rows.ids }.contains("font-feature"))
+
+            model.setValue("60", for: position)
+            let feature = try #require(model.entries(for: "font-feature").first)
+            model.setEntries([.init(originalIndex: feature.originalIndex, value: "+liga")], for: "font-feature")
+            model.setValue("17", for: size)
+            model.reload()
+            #expect(model.hasChanges)
+            #expect(model.value(for: position) == "60")
+            #expect(model.entries(for: "font-feature").map(\.value) == ["+liga"])
+            #expect(try String(contentsOf: url, encoding: .utf8) == original)
+
+            model.save()
+            #expect(model.saved)
+            let expected = original.replacingOccurrences(of: "= 35", with: "= 60").replacingOccurrences(of: "-liga", with: "+liga")
+            #expect(try String(contentsOf: url, encoding: .utf8) == expected + "font-size = 17\n")
+            model.reload()
+            #expect(!model.hasChanges)
+            #expect(model.value(for: position) == "60")
+            #expect(model.entries(for: "font-feature").map(\.value) == ["+liga"])
+            #expect(model.localValue("window-vsync") == "false")
+
+            model.setValue("80", for: position)
+            let external = expected + "font-size = 20\n"
+            try Data(external.utf8).write(to: url)
+            model.reload()
+            #expect(model.error != nil)
+            #expect(model.value(for: position) == "80")
+            model.save()
+            #expect(try String(contentsOf: url, encoding: .utf8) == external)
+        }
+    }
+
     @Test func customBellSettingsReachTheMacOSConfiguration() throws {
         try withTemporaryDirectory { directory in
             let url = directory.appendingPathComponent("config.ghostty")
@@ -374,10 +467,11 @@ struct NativeSettingsConfigTests {
     }
 
     @MainActor @Test func bundledSettingsArtworkAndPreviewThemeColorsAreAvailable() throws {
-        for category in NativeSetting.Category.allCases {
+        for category in NativeSettingsSection.Category.allCases where category != .files {
             let artwork = try #require(NSImage(named: category.artwork))
             #expect(!artwork.isTemplate)
         }
+        #expect(NSImage(systemSymbolName: NativeSettingsSection.Category.files.artwork, accessibilityDescription: nil) != nil)
         for control in ["back", "forward", "more", "search", "clear"] {
             let artwork = try #require(NSImage(named: "settings-\(control)"))
             #expect(artwork.isTemplate)

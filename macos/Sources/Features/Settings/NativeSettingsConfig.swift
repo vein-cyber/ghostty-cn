@@ -148,7 +148,7 @@ struct NativeSettingsConfig {
         return try Self(url: url)
     }
 
-    private func assertUnchanged() throws {
+    func assertUnchanged() throws {
         guard url.resolvingSymlinksInPath() == target, try Self.read(target) == original else {
             throw EditError.changedOnDisk
         }
