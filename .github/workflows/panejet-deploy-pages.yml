@@ -1,0 +1,55 @@
+name: Deploy PaneJet Pages
+
+on:
+  workflow_call:
+    inputs:
+      requested-tag:
+        description: "If set, require this tag to be the current published release"
+        type: string
+
+permissions: {}
+
+jobs:
+  prepare:
+    if: github.repository == 'vein-cyber/panejet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout current homepage source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A queued tag, push or manual run must not redeploy an old homepage.
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/pages/
+            /.github/scripts/prepare-panejet-pages.py
+
+      - name: Stage the homepage and published appcast
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.requested-tag }}
+        run: python3 .github/scripts/prepare-panejet-pages.py "$RUNNER_TEMP/panejet-pages"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: ${{ runner.temp }}/panejet-pages
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy homepage and appcast to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

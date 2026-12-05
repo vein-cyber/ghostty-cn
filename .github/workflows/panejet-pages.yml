@@ -1,0 +1,50 @@
+name: PaneJet Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  changes:
+    name: Check for homepage changes
+    if: github.repository == 'vein-cyber/panejet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      deploy: ${{ steps.diff.outputs.deploy }}
+    steps:
+      - name: Fetch main push history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: .github/workflows
+
+      - name: Compare the complete push diff
+        id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Refresh from main if the previous commit is unavailable.
+          if git diff --quiet --no-renames "${BEFORE}" "${GITHUB_SHA}" -- .github/pages; then
+            echo 'deploy=false' >> "${GITHUB_OUTPUT}"
+          else
+            echo 'deploy=true' >> "${GITHUB_OUTPUT}"
+          fi
+
+  deploy-pages:
+    needs: changes
+    if: needs.changes.outputs.deploy == 'true'
+    concurrency:
+      # Shared with PaneJet Release, including artifact preparation.
+      group: panejet-pages
+      queue: max
+    uses: ./.github/workflows/panejet-deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

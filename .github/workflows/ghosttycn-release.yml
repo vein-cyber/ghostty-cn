@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       appcast_only:
-        description: "Redeploy the appcast from an already published release"
+        description: "Redeploy the website and appcast for the current published release"
         type: boolean
         default: false
 
@@ -24,16 +24,15 @@ concurrency:
   group: ghosttycn-release
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 jobs:
   release:
     if: github.repository == 'vein-cyber/panejet' && !inputs.appcast_only
     runs-on: macos-26
     timeout-minutes: 90
+    permissions:
+      contents: write
     environment:
       name: github-pages
     outputs:
@@ -283,47 +282,20 @@ jobs:
             release/appcast.xml
           retention-days: 7
 
-  prepare-appcast:
+  deploy-pages:
     needs: release
     if: |
-      always() && github.repository == 'vein-cyber/panejet' &&
+      !cancelled() && github.repository == 'vein-cyber/panejet' &&
       ((needs.release.result == 'success' && needs.release.outputs.publish == 'true') ||
         (needs.release.result == 'skipped' && inputs.appcast_only))
-    runs-on: ubuntu-latest
+    concurrency:
+      # Shared with the main-branch Pages workflow, including artifact preparation.
+      group: panejet-pages
+      queue: max
+    uses: ./.github/workflows/panejet-deploy-pages.yml
+    with:
+      requested-tag: ${{ inputs.appcast_only && inputs.tag || needs.release.outputs.tag }}
     permissions:
       contents: read
-    steps:
-      - name: Checkout homepage source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download the published appcast
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.release.outputs.tag || inputs.tag }}
-        run: |
-          set -euo pipefail
-          [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-cn\.[0-9]+$ ]]
-          test "$(gh release view "${TAG}" -R "${GITHUB_REPOSITORY}" --json isDraft --jq .isDraft)" = false
-          mkdir -p pages
-          cp -R .github/pages/. pages/
-          gh release download "${TAG}" -R "${GITHUB_REPOSITORY}" --pattern appcast.xml --dir pages
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: pages
-
-  deploy-appcast:
-    needs: prepare-appcast
-    if: always() && needs.prepare-appcast.result == 'success'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
       pages: write
       id-token: write
-    steps:
-      - name: Deploy homepage and appcast to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
